@@ -9,5 +9,8 @@ def logo(m):
     if 'fill=' not in v.split('>')[0]: v=v.replace('<svg','<svg fill="currentColor"',1)
     return v
 s=re.sub(r'\{\{L_(\w+)\}\}',logo,s)
+fc=(R/'src/fonts.css').read_text(encoding='utf-8')
+fc=re.sub(r'url\(assets/fonts/([^)]+)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode((R/'assets/fonts'/m.group(1)).read_bytes()).decode()+')',fc)
+s=re.sub(r'<link rel="preconnect"[^>]*>\n<link href="https://fonts.googleapis.com[^>]*>','<style>'+fc+'</style>',s)
 (R/'index.html').write_text(s,encoding='utf-8')
 print(len(s))
