@@ -7,3 +7,8 @@ Dijital Çağda Yapay Zekâ Destekli Sunum Stratejileri ve Etkili İletişim · 
 - `assets/` – fotoğraf ve araç logoları (ChatGPT, Claude, NotebookLM, ElevenLabs, Gemini, Canva, PowerPoint).
 
 Kısayollar: ← → / boşluk: ilerle · dönem slaytlarında → dönemleri gezer, 1–4 doğrudan seçer · Esc: yapay zekâ sahnesinden çık · F: tam ekran
+
+## Ders 2 · Yapay zekâyla sunum kurmak
+
+- `ders2/index.html` – 2. hafta sunumu (tek dosya, internetsiz çalışır).
+- `ders2/src/` – kaynak; `python3 ders2/build.py` ile yeniden üretilir.

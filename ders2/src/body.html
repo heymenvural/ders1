@@ -1,0 +1,493 @@
+<style>
+/* ===== ders 2 ===== */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;margin-top:10px}
+.pipe::before{content:"";position:absolute;left:40px;right:40px;top:44px;height:3px;background:var(--line);z-index:0}
+.pn{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.pn .dot{width:88px;height:88px;border-radius:24px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;box-shadow:0 14px 30px -18px rgba(31,42,55,.4);transition:all .4s}
+.pn .dot b{font:800 30px Sora;color:var(--mute)}
+.pn.in .dot{border-color:var(--c);background:var(--c)}
+.pn.in .dot b{color:#fff}
+.pn.cur .dot{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent),0 18px 36px -18px rgba(31,42,55,.5)}
+.pn h3{font-size:22px}
+.pn p{font-size:15.5px;color:var(--ink2);line-height:1.45;margin:0}
+.lgs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lg2{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 13px Inter}
+.lg2 svg{width:18px;height:18px}
+.lg2 i{font-style:normal;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font:800 11px Sora;color:#fff;background:#6E56CF}
+.pipe .pn.bi{opacity:1;transform:none}
+.pipe .pn:not(.in) h3,.pipe .pn:not(.in) p,.pipe .pn:not(.in) .lgs{opacity:.25}
+.pipe .pn h3,.pipe .pn p,.pipe .pn .lgs{transition:opacity .4s}
+/* prompt compare */
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.pcb{border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line)}
+.pcb.bad{border-color:rgba(242,120,106,.45)}
+.pcb.good{border-color:rgba(43,181,176,.55)}
+.pcb .tg{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase}
+.pcb.bad .tg{color:var(--co2)}.pcb.good .tg{color:var(--tq2)}
+.pq{font:500 16.5px/1.55 "JetBrains Mono",monospace;background:#1F2A37;color:#E8EEF2;border-radius:14px;padding:16px 18px;margin:0;white-space:pre-wrap}
+.pq em{font-style:normal;color:var(--ye)}
+.out{font-size:15.5px;line-height:1.5;color:var(--ink2);border-left:3px solid var(--line);padding-left:14px}
+.pcb.bad .out{border-color:rgba(242,120,106,.5)}.pcb.good .out{border-color:rgba(43,181,176,.6)}
+.out b{color:var(--ink)}
+/* formula */
+.fx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.fxc{border-radius:18px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.fxc b{font:800 22px Sora}
+.fxc span{font-size:14.5px;line-height:1.45;opacity:.95}
+.fxc small{font:500 13px "JetBrains Mono";background:rgba(255,255,255,.2);border-radius:8px;padding:8px;margin-top:auto;line-height:1.4}
+.fx .fxc.bi{transform:translateY(30px) rotate(-3deg)}.fx .fxc.bi.in{transform:none}
+/* prompt builder */
+.pbd{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+.pbd .grp{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.pbd .grp label{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pbd .chips button{font-size:14px;padding:7px 13px}
+.pbd .pq{min-height:330px;font-size:16px}
+.pbd .pq .hl{color:#7FE0DA}
+/* demo step */
+.ds{display:grid;grid-template-columns:330px minmax(0,1fr);gap:30px;align-items:center}
+.dsl{display:flex;flex-direction:column;gap:14px}
+.dsn{font:800 120px/0.9 Sora;letter-spacing:-.05em;-webkit-text-stroke:3px var(--c);color:transparent}
+.dsl h2{font-size:42px}
+.dsl .lgs .lg2{font-size:14px;padding:7px 12px 7px 8px}
+.dsl .lgs .lg2 svg,.dsl .lgs .lg2 i{width:22px;height:22px}
+.dsr{display:flex;flex-direction:column;gap:12px}
+.dsr .todo{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.dsr .todo li{position:relative;padding-left:30px;font-size:17.5px;color:var(--ink2)}
+.dsr .todo li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;background:var(--c);color:#fff;font:800 12px Sora;display:grid;place-items:center}
+.dsr .todo li b{color:var(--ink)}
+.cpw{position:relative}
+.cpw .pq{padding-right:110px}
+.cpb{position:absolute;right:12px;top:12px;font:600 13px Inter;border:0;border-radius:99px;padding:8px 14px;background:var(--tq);color:#fff;cursor:pointer}
+.cpb.ok{background:#5FB89A}
+.tipline{font-size:15px;color:var(--ink2);padding:10px 14px;border-radius:12px;background:var(--bg2)}
+.tipline b{color:var(--co2)}
+/* hallucination */
+.hal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.aib{border-radius:20px;background:#fff;border:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px -26px rgba(31,42,55,.45)}
+.aib .who2{display:flex;align-items:center;gap:10px;font:700 14px Inter;color:var(--mute)}
+.aib .who2 i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--tq),var(--co));display:block}
+.aib p{font-size:18px;line-height:1.6;margin:0}
+.aib .bad2{transition:background .4s,color .4s;border-radius:6px;padding:1px 3px;cursor:pointer}
+.hal.rev .aib .bad2{background:rgba(242,120,106,.2);color:var(--co2);text-decoration:line-through;text-decoration-color:var(--co)}
+.fix{border-radius:20px;padding:22px 24px;background:rgba(43,181,176,.08);border:2px solid rgba(43,181,176,.4);display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.hal.rev .fix{opacity:1;transform:none}
+.fix small{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--tq2)}
+.fix b{font:800 24px/1.3 Sora}
+.fix p{font-size:16px;color:var(--ink2);margin:0}
+/* checklist 6 */
+.ck6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ck6 .card{flex-direction:row;gap:14px;align-items:flex-start}
+.ck6 .card i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;color:#fff;font:800 18px Sora}
+.ck6 .card h3{font-size:19px}
+.ck6 .card p{font-size:15px!important}
+.ck6 .card.bi{transform:translateY(24px) scale(.97)}.ck6 .card.bi.in{transform:none}
+/* stopwatch */
+.sw{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:center}
+.swd{font:800 170px/1 "JetBrains Mono",monospace;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.swd.run{color:var(--tq2)}
+.swbar{height:14px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:14px}
+.swbar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1s linear}
+.swc{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.swc button{font:700 16px Inter;border:0;border-radius:99px;padding:13px 22px;cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.swc button.pri{background:linear-gradient(90deg,var(--tq),var(--co));color:#fff;border:0}
+.stp5{display:flex;flex-direction:column;gap:10px}
+.stp5 button{display:flex;align-items:center;gap:12px;text-align:left;font:600 17px Inter;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink2);transition:all .3s}
+.stp5 button b{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font:800 14px Sora;color:#fff;background:var(--mute)}
+.stp5 button.done{opacity:.55}
+.stp5 button.done b{background:#5FB89A}
+.stp5 button.now{border-color:var(--tq);box-shadow:0 0 0 4px rgba(43,181,176,.15);color:var(--ink)}
+.stp5 button.now b{background:var(--tq)}
+.swt{font:700 18px Inter;color:var(--mute);display:flex;gap:14px;align-items:center}
+.swt input{font:700 18px Inter;width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;text-align:center}
+/* stats editable */
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.st3 .card{gap:8px;padding:26px}
+.ed{font:800 64px/1 Sora;outline:none;border-radius:10px;min-width:60px;display:inline-block;padding:0 6px;margin-left:-6px;transition:background .2s}
+.ed:hover,.ed:focus{background:var(--bg2)}
+.st3 small{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.st3 .u{font:700 22px Sora;color:var(--mute)}
+.edhint{font-size:13px;color:var(--mute)}
+/* compare */
+.cmpw{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:34px;align-items:center}
+.bars2{display:flex;flex-direction:column;gap:22px}
+.br{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center}
+.br label{font:700 18px Sora}
+.br .tr{height:64px;border-radius:16px;background:var(--bg2);position:relative;overflow:hidden}
+.br .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:16px;transition:width 1.2s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;font:800 24px Sora;color:#fff;font-style:normal;white-space:nowrap}
+.cin{display:flex;flex-direction:column;gap:14px}
+.cin .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.cin input{font:800 26px Sora;width:100px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;text-align:center;color:var(--ink)}
+.bigpct{font:800 96px/1 Sora;letter-spacing:-.04em}
+/* plan */
+.plan4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plan4 .card{gap:10px}
+.plan4 .tm{font:800 30px Sora}
+.plan4 small{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase}
+/* recap */
+.rc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rc3 .card{padding:26px;gap:12px}
+.rc3 .q{font:800 26px/1.25 Sora}
+.dqs{display:flex;flex-direction:column;gap:14px}
+.dq{display:flex;gap:18px;align-items:center;padding:20px 24px;border-radius:20px;background:#fff;border:1px solid var(--line);font:700 26px/1.3 Sora}
+.dq i{flex:none;font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 20px Sora}
+.dq.bi{transform:translateX(-30px)}.dq.bi.in{transform:none}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lab .card{flex-direction:row;gap:16px;align-items:flex-start;padding:22px}
+.lab .card .num{flex:none}
+.lab .card h3{font-size:21px}
+.formbox{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:var(--ink);color:#fff;font:600 17px Inter}
+.formbox b{font:800 20px "JetBrains Mono";color:#7FE0DA}
+</style>
+</head>
+<body>
+<div class="bgx"></div>
+<div class="prog" id="prog"></div>
+<div class="rot" id="rot">En iyi görünüm için telefonu yan çevir <button id="rotx">Tamam</button></div>
+
+<div class="stage" id="stage">
+
+<!-- 1 COVER -->
+<section class="slide">
+<p class="kick r">Aydın Adnan Menderes Üniversitesi · Buharkent MYO</p>
+<h1 class="r" style="font-size:56px;max-width:22ch">Dijital Çağda Yapay Zekâ Destekli <span class="g">Sunum Stratejileri ve Etkili İletişim</span></h1>
+<div class="wkbadge r"><span>2. Hafta</span><b>Yapay zekâyla sunum kurmak</b></div>
+<div class="who-row r"><div class="ph-s"><img src="{{PHOTO}}" alt="Harun Eymen Vural"></div><div class="who-line"><b>Harun Eymen Vural</b><span>Bilgisayar Mühendisi · BUHARYEG Müdürü</span></div></div>
+</section>
+
+<!-- 2 RECAP -->
+<section class="slide">
+<p class="kick r">Geçen hafta</p>
+<h2 class="r">Üç fikirle <span class="g">kaldığımız yer</span></h2>
+<div class="rc3">
+<div class="card r"><div class="bar"></div><small style="font:700 12px Inter;letter-spacing:.14em;color:var(--tq2)">DİNLEYİCİ</small><p class="q">Kime anlatıyorum, başarımı neyle ölçeceğim?</p></div>
+<div class="card r"><div class="bar"></div><small style="font:700 12px Inter;letter-spacing:.14em;color:#C98A14">TASARIM</small><p class="q">Bir slayt, bir mesaj. Gerisini konuşmacı anlatır.</p></div>
+<div class="card r"><div class="bar"></div><small style="font:700 12px Inter;letter-spacing:.14em;color:var(--co2)">YAPAY ZEKÂ</small><p class="q">Yapay zekânın ilk çıktısı bir taslaktır.</p></div>
+</div>
+</section>
+
+<!-- 3 HOMEWORK STATS -->
+<section class="slide">
+<p class="kick r">Ödevin sonuçları</p>
+<h2 class="r">Elle hazırladığınız sunumlar <span class="g">ne kadar sürdü?</span></h2>
+<div class="st3">
+<div class="card r"><small>Teslim edilen sunum</small><div><span class="ed" contenteditable="true" data-k="d2_teslim">0</span></div></div>
+<div class="card r"><small>Ortalama süre</small><div><span class="ed" contenteditable="true" data-k="d2_elle">0</span><span class="u"> dk</span></div></div>
+<div class="card r"><small>En çok vakit alan</small><div><span class="ed" contenteditable="true" data-k="d2_kisim" style="font-size:34px;line-height:1.2">Görsel bulma</span></div></div>
+</div>
+<p class="lead r" style="color:var(--ink2);font-weight:500">Bugün <b>aynı konuyu</b> yapay zekâyla hazırlayacağız ve süreyi yine tutacağız.</p>
+</section>
+
+<!-- 4 PLAN -->
+<section class="slide">
+<p class="kick r">Bugünün planı</p>
+<h2 class="r">Önce birlikte, <span class="g">sonra kendi başınıza</span></h2>
+<div class="plan4">
+<div class="card r"><div class="bar"></div><small style="color:var(--tq2)">1. bölüm</small><p class="tm">İş akışı</p><p>Yapay zekâ bir sunumu beş adımda nasıl kurar?</p></div>
+<div class="card r"><div class="bar"></div><small style="color:#C98A14">2. bölüm</small><p class="tm">İyi istem</p><p>Yapay zekâya ne, nasıl söylenir?</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--co2)">3. bölüm</small><p class="tm">Canlı demo</p><p>Bir sunumu baştan sona birlikte kuruyoruz.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--ink)">4. bölüm</small><p class="tm">Laboratuvar</p><p>Siz kendi konunuzu yapay zekâyla, süre tutarak hazırlıyorsunuz.</p></div>
+</div>
+</section>
+
+<!-- SEC 01 -->
+<section class="slide sec"><div class="secn">01</div><p class="kick r">Bölüm 01</p><h2 class="r sech">Yapay zekâ bir sunumu nasıl kurar?</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Tek bir araç değil, birbirine bağlanan beş adım.</p><div class="secline"></div></section>
+
+<!-- 6 PIPELINE -->
+<section class="slide build">
+<p class="kick r">İş akışı</p>
+<h2 class="r">Beş adımda <span class="g">yapay zekâ destekli sunum</span></h2>
+<div class="pipe">
+<div class="pn bi" style="--c:#2BB5B0"><div class="dot"><b>1</b></div><h3>Kaynak</h3><p>Güvenilir kaynakları topla, yapay zekâya özetlet.</p><div class="lgs"><span class="lg2">{{L_notebooklm}}NotebookLM</span><span class="lg2">{{L_gemini}}Gemini</span></div></div>
+<div class="pn bi" style="--c:#5FB89A"><div class="dot"><b>2</b></div><h3>Metin</h3><p>Ana mesaj, slayt başlıkları ve konuşmacı notları.</p><div class="lgs"><span class="lg2">{{L_claude}}Claude</span><span class="lg2">{{L_chatgpt}}ChatGPT</span></div></div>
+<div class="pn bi" style="--c:#E9A93A"><div class="dot"><b>3</b></div><h3>Görsel</h3><p>Her slayt için tek, güçlü bir görsel.</p><div class="lgs"><span class="lg2">{{L_chatgpt}}ChatGPT</span><span class="lg2">{{L_gemini}}Gemini</span></div></div>
+<div class="pn bi" style="--c:#F2786A"><div class="dot"><b>4</b></div><h3>Slayt</h3><p>Metni ve görseli tasarıma dökmek.</p><div class="lgs"><span class="lg2"><i>G</i>Gamma</span><span class="lg2">{{L_canva}}Canva</span></div></div>
+<div class="pn bi" style="--c:#8C7BC2"><div class="dot"><b>5</b></div><h3>Ses</h3><p>İsteğe bağlı: seslendirme ya da sesli özet.</p><div class="lgs"><span class="lg2">{{L_elevenlabs}}ElevenLabs</span></div></div>
+</div>
+</section>
+
+<!-- SEC 02 -->
+<section class="slide sec"><div class="secn">02</div><p class="kick r">Bölüm 02</p><h2 class="r sech">İyi bir istem yazmak</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Yapay zekâdan aldığınız cevap, sorduğunuz soru kadar iyidir.</p><div class="secline"></div></section>
+
+<!-- 8 BAD VS GOOD -->
+<section class="slide build">
+<p class="kick r">Aynı konu, iki istem</p>
+<h2 class="r">Neden biri işe yarar, <span class="g">diğeri yaramaz?</span></h2>
+<div class="pc">
+<div class="pcb bad r"><span class="tg">Zayıf istem</span><pre class="pq">Kâğıtsız ofis hakkında sunum yap.</pre><div class="out bi"><b>Sonuç:</b> 12 slayt, her slaytta 8 madde, kime anlatıldığı belli değil, kaynaksız rakamlar.</div></div>
+<div class="pcb good r"><span class="tg">Güçlü istem</span><pre class="pq"><em>Sen deneyimli bir sunum tasarımcısısın.</em> Büro Yönetimi öğrencilerine "kâğıtsız ofis" anlatan <em>6 slaytlık</em> bir sunum taslağı hazırla. Her slaytta <em>en fazla 3 madde</em> ve konuşmacı notu olsun. <em>Soruyla aç.</em> Emin olmadığın bilgiyi işaretle.</pre><div class="out bi"><b>Sonuç:</b> 6 sade slayt, hedef kitleye uygun dil, konuşmacı notları hazır, şüpheli bilgiler işaretli.</div></div>
+</div>
+</section>
+
+<!-- 9 FORMULA -->
+<section class="slide build">
+<p class="kick r">İstem formülü</p>
+<h2 class="r">İyi bir istemin <span class="g">altı parçası</span></h2>
+<div class="fx">
+<div class="fxc bi" style="background:#2BB5B0"><b>Rol</b><span>Yapay zekâ kim gibi düşünsün?</span><small>Sen deneyimli bir sunum tasarımcısısın.</small></div>
+<div class="fxc bi" style="background:#4FAFA0"><b>Görev</b><span>Tam olarak ne üretecek?</span><small>6 slaytlık bir sunum taslağı hazırla.</small></div>
+<div class="fxc bi" style="background:#C98A14"><b>Kitle</b><span>Kime anlatılacak?</span><small>Büro Yönetimi öğrencileri için.</small></div>
+<div class="fxc bi" style="background:#E9734F"><b>Bağlam</b><span>Elindeki bilgi ne?</span><small>Şu notları kullan: …</small></div>
+<div class="fxc bi" style="background:#D9564A"><b>Biçim</b><span>Çıktı nasıl görünsün?</span><small>Başlık + 3 madde + konuşmacı notu.</small></div>
+<div class="fxc bi" style="background:#1F2A37"><b>Sınır</b><span>Neyi yapmasın?</span><small>Kaynaksız rakam verme, Türkçe yaz.</small></div>
+</div>
+</section>
+
+<!-- 10 BUILDER -->
+<section class="slide">
+<p class="kick r">Birlikte kuralım</p>
+<h2 class="r">Seçin, <span class="g">istem kendiliğinden oluşsun</span></h2>
+<div class="pbd r">
+<div>
+<div class="grp"><label>Konu</label><div class="chips" id="pbT"></div></div>
+<div class="grp"><label>Kitle</label><div class="chips" id="pbK"></div></div>
+<div class="grp"><label>Biçim</label><div class="chips" id="pbF"></div></div>
+</div>
+<div class="cpw"><pre class="pq" id="pbOut"></pre><button class="cpb" data-copy="pbOut">Kopyala</button></div>
+</div>
+</section>
+
+<!-- SEC 03 -->
+<section class="slide sec"><div class="secn">03</div><p class="kick r">Bölüm 03</p><h2 class="r sech">Canlı demo</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Konu: Dijital dönüşüm ve kâğıtsız ofis. Beş adımı birlikte yapıyoruz.</p><div class="secline"></div></section>
+
+<!-- 12 STEP 1 -->
+<section class="slide" style="--c:#2BB5B0">
+<div class="ds">
+<div class="dsl r"><span class="dsn">01</span><h2>Kaynak</h2><div class="lgs"><span class="lg2">{{L_notebooklm}}NotebookLM</span></div></div>
+<div class="dsr r">
+<ul class="todo"><li data-n="1">Yeni bir not defteri aç, <b>2–3 güvenilir kaynak</b> ekle (web sayfası, PDF).</li><li data-n="2">Aşağıdaki istemi yapıştır.</li><li data-n="3">Çıktıyı kopyala, bir sonraki adımda kullanacağız.</li></ul>
+<div class="cpw"><pre class="pq" id="p1">Bu kaynaklara dayanarak kâğıtsız ofisin bir kurum için en önemli 5 faydasını ve 3 zorluğunu madde madde çıkar. Her maddenin hangi kaynaktan geldiğini belirt.</pre><button class="cpb" data-copy="p1">Kopyala</button></div>
+<p class="tipline"><b>Neden NotebookLM?</b> Sadece sizin verdiğiniz kaynaklardan cevap verir ve her bilginin kaynağını gösterir.</p>
+</div>
+</div>
+</section>
+
+<!-- 13 STEP 2 -->
+<section class="slide" style="--c:#5FB89A">
+<div class="ds">
+<div class="dsl r"><span class="dsn">02</span><h2>Metin</h2><div class="lgs"><span class="lg2">{{L_claude}}Claude</span><span class="lg2">{{L_chatgpt}}ChatGPT</span></div></div>
+<div class="dsr r">
+<div class="cpw"><pre class="pq" id="p2" style="font-size:15px">Sen deneyimli bir sunum tasarımcısısın. Konu: Dijital dönüşüm ve kâğıtsız ofis. Kitle: Büro Yönetimi bölümündeki üniversite öğrencileri. Aşağıdaki notlarla 6 slaytlık bir sunum taslağı hazırla. Her slayt için en fazla 6 kelimelik bir başlık, en fazla 3 kısa madde ve 2–3 cümlelik konuşmacı notu yaz. İlk slayt bir soruyla açılsın, son slayt akılda kalacak tek bir cümleyle bitsin. Emin olmadığın bilgiyi [kontrol et] diye işaretle.
+Notlar: (NotebookLM çıktısını buraya yapıştır)</pre><button class="cpb" data-copy="p2">Kopyala</button></div>
+<p class="tipline"><b>İkinci tur:</b> Çıktı uzun mu? "Daha sade yaz, her maddeyi 6 kelimeye indir" deyin. İlk çıktı bir taslaktır.</p>
+</div>
+</div>
+</section>
+
+<!-- 14 STEP 3 -->
+<section class="slide" style="--c:#E9A93A">
+<div class="ds">
+<div class="dsl r"><span class="dsn">03</span><h2>Görsel</h2><div class="lgs"><span class="lg2">{{L_chatgpt}}ChatGPT</span><span class="lg2">{{L_gemini}}Gemini</span></div></div>
+<div class="dsr r">
+<p style="font:700 18px Sora;margin:0">Görsel istemi = <span class="g">konu + ortam + stil + renk + oran + "yazı olmasın"</span></p>
+<div class="cpw"><pre class="pq" id="p3">Modern bir ofiste bilgisayar başında çalışan genç bir çalışan, masada hiç kâğıt yok. Aydınlık ve sade; turkuaz ve krem tonları. Gerçekçi fotoğraf, 16:9 yatay. Görselde yazı olmasın.</pre><button class="cpb" data-copy="p3">Kopyala</button></div>
+<p class="tipline"><b>Dikkat:</b> Gerçek kişilerin ya da markaların görselini üretmeyin. Yapay zekâ görsellerindeki yazılar çoğu zaman bozuk çıkar; yazıyı slayta siz ekleyin.</p>
+</div>
+</div>
+</section>
+
+<!-- 15 STEP 4 -->
+<section class="slide" style="--c:#F2786A">
+<div class="ds">
+<div class="dsl r"><span class="dsn">04</span><h2>Slayt</h2><div class="lgs"><span class="lg2"><i>G</i>Gamma</span><span class="lg2">{{L_canva}}Canva</span><span class="lg2">{{L_claude}}Claude</span></div></div>
+<div class="dsr r">
+<ul class="todo"><li data-n="A"><b>Gamma:</b> "Metinden oluştur"a 2. adımın taslağını yapıştır, temayı seç.</li><li data-n="B"><b>Canva:</b> Sunum şablonu seç, başlık ve maddeleri yerleştir, görselleri yükle.</li><li data-n="C"><b>Claude:</b> Taslağı animasyonlu bir HTML sunumuna çevirt (bu dersin sunumu böyle hazırlandı).</li></ul>
+<div class="cpw"><pre class="pq" id="p4">Bu taslağı tek dosyalık, animasyonlu bir HTML sunumuna çevir. Açık renkli ve sade olsun, her slaytta büyük bir başlık olsun, ok tuşlarıyla ilerlesin.</pre><button class="cpb" data-copy="p4">Kopyala</button></div>
+</div>
+</div>
+</section>
+
+<!-- 16 STEP 5 -->
+<section class="slide" style="--c:#8C7BC2">
+<div class="ds">
+<div class="dsl r"><span class="dsn">05</span><h2>Ses</h2><div class="lgs"><span class="lg2">{{L_elevenlabs}}ElevenLabs</span><span class="lg2">{{L_notebooklm}}NotebookLM</span></div></div>
+<div class="dsr r">
+<ul class="todo"><li data-n="1"><b>ElevenLabs:</b> Konuşmacı notlarını yapıştır, bir ses seç, dinle. Video sunumlar için seslendirme hazır.</li><li data-n="2"><b>NotebookLM:</b> "Sesli Özet" ile konunuzu iki kişinin sohbeti gibi dinleyin; prova öncesi konuyu oturtmak için ideal.</li></ul>
+<p class="tipline"><b>İsteğe bağlı adım.</b> Bu hafta zorunlu değil; 3. haftada sunum provasında kullanacağız.</p>
+<p class="tipline"><b>Unutmayın:</b> Kendi sesinizi ya da başkasının sesini izinsiz kopyalamayın.</p>
+</div>
+</div>
+</section>
+
+<!-- SEC 04 -->
+<section class="slide sec"><div class="secn">04</div><p class="kick r">Bölüm 04</p><h2 class="r sech">Yapay zekâya güvenmeden önce</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Hızlıdır, kendinden emindir ve bazen yanılır.</p><div class="secline"></div></section>
+
+<!-- 18 HALLUCINATION -->
+<section class="slide">
+<p class="kick r">Hatayı bulun</p>
+<h2 class="r">Bu cevapta <span class="g">bir yanlış var</span></h2>
+<div class="hal r" id="hal">
+<div class="aib"><div class="who2"><i></i>Yapay zekâ cevabı · örnek</div><p>Buharkent Meslek Yüksekokulu, Aydın Adnan Menderes Üniversitesi'ne bağlı bir okuldur. <span class="bad2" id="hbad">Okul 2001 yılında eğitime başlamıştır</span> ve bugün Büro Yönetimi, Çağrı Merkezi Hizmetleri, Çocuk Gelişimi gibi programlarda eğitim vermektedir.</p><button class="btn ghost" id="hgo" style="align-self:flex-start">Doğrusunu göster</button></div>
+<div class="fix"><small>Kontrol ettik</small><b>Eğitim 2016–2017'de başladı.</b><p>2001, okul binasının yapımına başlandığı yıl. Yapay zekâ iki tarihi karıştırıp kendinden emin bir cümle kurdu. Kaynak: okulun resmî web sitesi.</p></div>
+</div>
+</section>
+
+<!-- 19 CHECKLIST -->
+<section class="slide build">
+<p class="kick r">Kontrol listesi</p>
+<h2 class="r">Yapay zekâ çıktısını <span class="g">kullanmadan önce</span></h2>
+<div class="ck6">
+<div class="card bi"><i style="background:var(--tq)">1</i><div><h3>Doğru mu?</h3><p>Tarih, rakam ve isimleri kaynağından kontrol et.</p></div></div>
+<div class="card bi"><i style="background:#5FB89A">2</i><div><h3>Kaynağı var mı?</h3><p>Kaynağını bulamadığın bilgi slayta girmez.</p></div></div>
+<div class="card bi"><i style="background:#E9A93A">3</i><div><h3>Senin sesin mi?</h3><p>Kendi örneğini ve cümlelerini ekle.</p></div></div>
+<div class="card bi"><i style="background:var(--co)">4</i><div><h3>Sade mi?</h3><p>Bir slayt, bir mesaj; fazlasını sil.</p></div></div>
+<div class="card bi"><i style="background:#8C7BC2">5</i><div><h3>Kişisel veri var mı?</h3><p>Kendinin ya da başkasının kişisel bilgisini yapay zekâya yazma.</p></div></div>
+<div class="card bi"><i style="background:var(--ink)">6</i><div><h3>Kullanım hakkı var mı?</h3><p>Görsel ve logoların kullanım iznine dikkat et.</p></div></div>
+</div>
+</section>
+
+<!-- SEC 05 -->
+<section class="slide sec"><div class="secn">05</div><p class="kick r">Bölüm 05</p><h2 class="r sech">Laboratuvar: aynı konu, yapay zekâyla</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Geçen haftaki sunumunuzu şimdi yeniden hazırlıyorsunuz.</p><div class="secline"></div></section>
+
+<!-- 21 LAB RULES -->
+<section class="slide">
+<p class="kick r">Kurallar</p>
+<h2 class="r">Süre başlamadan önce <span class="g">dört kural</span></h2>
+<div class="lab">
+<div class="card r"><span class="num">1</span><div><h3>Aynı konu</h3><p>Geçen hafta elle hazırladığınız konuyla aynı.</p></div></div>
+<div class="card r"><span class="num">2</span><div><h3>En fazla 6 sayfa</h3><p>Geçen haftaki sınırla aynı.</p></div></div>
+<div class="card r"><span class="num">3</span><div><h3>Saati yazın</h3><p>Başlama ve bitiş saatinizi not edin.</p></div></div>
+<div class="card r"><span class="num">4</span><div><h3>Beş adımı izleyin</h3><p>Kaynak, metin, görsel, slayt; ses isteğe bağlı.</p></div></div>
+</div>
+<div class="formbox r">Bitince bu forma yükleyin: <b class="ed" contenteditable="true" data-k="d2_form" style="font:800 20px 'JetBrains Mono';min-width:200px">forms.gle/…</b></div>
+</section>
+
+<!-- 22 STOPWATCH -->
+<section class="slide">
+<p class="kick r">Laboratuvar</p>
+<div class="sw">
+<div>
+<div class="swd" id="swd">00:00</div>
+<div class="swbar"><i id="swbar"></i></div>
+<div class="swc"><button class="pri" id="swgo">Başlat</button><button id="swrs">Sıfırla</button><span class="swt">Hedef <input id="swtg" type="number" min="5" max="120" value="40"> dk</span></div>
+</div>
+<div class="stp5" id="stp5">
+<button data-i="0"><b>1</b>Kaynak</button><button data-i="1"><b>2</b>Metin</button><button data-i="2"><b>3</b>Görsel</button><button data-i="3"><b>4</b>Slayt</button><button data-i="4"><b>5</b>Forma yükle</button>
+</div>
+</div>
+</section>
+
+<!-- 23 COMPARE -->
+<section class="slide">
+<p class="kick r">Karşılaştırma</p>
+<h2 class="r">Elle mi, <span class="g">yapay zekâyla mı?</span></h2>
+<div class="cmpw r">
+<div class="bars2">
+<div class="br"><label>Elle</label><div class="tr"><i id="bm" style="background:#8FA7CC"></i></div></div>
+<div class="br"><label>Yapay zekâyla</label><div class="tr"><i id="ba" style="background:linear-gradient(90deg,var(--tq),var(--co))"></i></div></div>
+<p class="lead" id="cmpTxt" style="color:var(--ink2);font-weight:500"></p>
+</div>
+<div class="cin">
+<div class="row2"><span style="font:700 17px Inter">Elle ortalama (dk)</span><input id="im" type="number" min="1" max="600"></div>
+<div class="row2"><span style="font:700 17px Inter">Yapay zekâ ortalama (dk)</span><input id="ia" type="number" min="1" max="600"></div>
+<div class="card" style="align-items:center;text-align:center;gap:4px"><span class="bigpct g" id="pct">%0</span><span class="src" style="font-size:15px">daha az süre</span></div>
+</div>
+</div>
+</section>
+
+<!-- 24 DISCUSSION -->
+<section class="slide build">
+<p class="kick r">Tartışalım</p>
+<h2 class="r">Süre kısaldı. <span class="g">Peki kalite?</span></h2>
+<div class="dqs">
+<div class="dq bi"><i style="background:var(--tq)">1</i>Hangi versiyon daha iyi oldu, neden?</div>
+<div class="dq bi"><i style="background:#E9A93A">2</i>Yapay zekâ neyi yaptı, siz neyi değiştirdiniz?</div>
+<div class="dq bi"><i style="background:var(--co)">3</i>Yapay zekâda bir hata yakaladınız mı?</div>
+</div>
+</section>
+
+<!-- 25 NEXT -->
+<section class="slide">
+<p class="kick r">Gelecek hafta</p>
+<h2 class="r" style="font-size:58px">Hazırladınız. <span class="g">Şimdi sunacaksınız.</span></h2>
+<div class="row c3">
+<div class="card r"><span class="num">1</span><h3>2 dakikalık sunum</h3><p>Bugünkü sunumunuzu sınıf önünde <b>2 dakikada</b> anlatacaksınız.</p></div>
+<div class="card r"><span class="num">2</span><h3>Ses, beden, göz</h3><p>Etkili konuşmanın tekniklerini ve <b>kamera karşısını</b> çalışacağız.</p></div>
+<div class="card r"><span class="num">3</span><h3>Yapay zekâyla prova</h3><p>Sesli mod ile prova ve <b>zor sorulara</b> hazırlık.</p></div>
+</div>
+</section>
+
+<!-- 26 END -->
+<section class="slide" style="justify-content:center">
+<p class="endq r">Araçlar hızlandırır.<br><span class="g">Kararı siz verirsiniz.</span></p>
+<p class="r" style="font:700 22px Sora;margin-top:24px">Harun Eymen Vural</p>
+<p class="r" style="font-size:16px;color:var(--mute);margin-top:-8px">Teşekkürler.</p>
+</section>
+
+</div>
+
+<nav class="nav"><button id="prev" aria-label="Önceki">←</button><span id="cnt">1</span><button id="next" aria-label="Sonraki">→</button><button id="fs" aria-label="Tam ekran">⤢</button></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const stage=$('stage');
+const S=[...stage.querySelectorAll(':scope > section.slide')];
+const fit=()=>stage.style.setProperty('--k',Math.min(innerWidth/1280,innerHeight/720));
+addEventListener('resize',fit);fit();
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+const splitH=h=>{let d=0;const walk=(node,g)=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';const wi=document.createElement('span');wi.className='wi'+(g?' g':'');wi.style.setProperty('--d',d++);wi.textContent=p;w.appendChild(wi);f.appendChild(w)});n.replaceWith(f)}else if(n.nodeType===1&&n.tagName!=='BR'){if(n.classList.contains('g')){walk(n,true);n.replaceWith(...n.childNodes)}else walk(n,g)}})};walk(h,false);h.classList.add('sp')};
+const prep=root=>{root.querySelectorAll('.r').forEach((e,i)=>e.style.setProperty('--i',i));root.querySelectorAll('h1,h2,.endq').forEach(h=>{if(!h.closest('.dsl'))splitH(h)})};
+S.forEach(prep);
+
+/* navigation + build steps */
+let cur=-1;
+const biList=s=>[...s.querySelectorAll('.bi')].map((x,i)=>[x,+(x.dataset.o||i)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+const markCur=s=>{const it=biList(s);it.forEach(x=>x.classList.remove('cur'));const ins=it.filter(x=>x.classList.contains('in'));if(ins.length)ins[ins.length-1].classList.add('cur')};
+const show=(i,dir)=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const d=dir||(i>cur?1:-1);stage.style.setProperty('--from',(d*60)+'px');stage.style.setProperty('--to',(-d*60)+'px');const old=S[cur];S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.remove('leave')});if(old){old.classList.add('leave');setTimeout(()=>old.classList.remove('leave'),700)}cur=i;$('cnt').textContent=(cur+1)+' / '+S.length;$('prog').style.width=((cur+1)/S.length*100)+'%';const s=S[cur];if(s.classList.contains('build')){biList(s).forEach(x=>x.classList.toggle('in',d<0));markCur(s)}onEnter(s);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}};
+const step=d=>{const s=S[cur];if(s.classList.contains('build')){const it=biList(s);if(d>0){const nx=it.find(x=>!x.classList.contains('in'));if(nx){nx.classList.add('in');markCur(s);return}}else{const ins=it.filter(x=>x.classList.contains('in'));if(ins.length){ins[ins.length-1].classList.remove('in');markCur(s);return}}}show(cur+d,d)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2';
+document.addEventListener('click',e=>{if(e.button!==0||e.target.closest(NOCLK))return;if(String(getSelection()||'').trim())return;step(1)});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.pq,.ed,input'))return;e.preventDefault();if(e.target.closest('.nav,.rot'))return;step(-1)});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}else if(e.key==='f'||e.key==='F')$('fs').click()});
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);tx=null},{passive:true});
+$('fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('rotx').onclick=()=>$('rot').classList.add('x');
+
+/* editable values (remembered in this browser) */
+document.querySelectorAll('.ed[data-k]').forEach(el=>{const v=LS.get(el.dataset.k);if(v)el.textContent=v;el.addEventListener('input',()=>LS.set(el.dataset.k,el.textContent.trim()));el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}})});
+
+/* copy buttons */
+const copyTxt=t=>{try{if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t)}catch(e){}return new Promise((res,rej)=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}ta.remove()})};
+document.querySelectorAll('.cpb').forEach(b=>b.onclick=()=>{copyTxt($(b.dataset.copy).textContent).then(()=>{b.textContent='Kopyalandı';b.classList.add('ok')},()=>{b.textContent='Seçip kopyalayın'}).finally(()=>setTimeout(()=>{b.textContent='Kopyala';b.classList.remove('ok')},1800))});
+
+/* prompt builder */
+const PB={T:['Dijital dönüşüm ve kâğıtsız ofis','Buharkent MYO tanıtımı','Dijital dolandırıcılıktan korunma','Zaman yönetimi'],K:['Üniversite öğrencileri','Aday lise öğrencileri','Kurum yöneticileri','Yatırımcılar'],F:['6 slayt + konuşmacı notu','2 dakikalık konuşma metni','Tek sayfalık özet']};
+const FD={'6 slayt + konuşmacı notu':'6 slaytlık bir sunum taslağı hazırla. Her slayt için en fazla 6 kelimelik bir başlık, en fazla 3 kısa madde ve 2–3 cümlelik konuşmacı notu yaz','2 dakikalık konuşma metni':'yaklaşık 2 dakikada okunacak (250–280 kelime) bir konuşma metni yaz. Soruyla aç, tek bir ana mesaj ver, akılda kalacak bir cümleyle bitir','Tek sayfalık özet':'tek sayfalık, en fazla 5 maddelik bir özet hazırla'};
+const KD={'Üniversite öğrencileri':'Sade ve günlük bir dil kullan, gençlerin hayatından örnek ver.','Aday lise öğrencileri':'Merak uyandır, kısa ve enerjik cümleler kur.','Kurum yöneticileri':'Resmî ve sonuç odaklı ol, maliyet ve verimliliği öne çıkar.','Yatırımcılar':'Net ve güven veren bir dil kullan; sorun, çözüm ve fayda sırasıyla ilerle.'};
+const pbS={T:0,K:0,F:0};
+const pbR=()=>{const t=PB.T[pbS.T],k=PB.K[pbS.K],f=PB.F[pbS.F];$('pbOut').innerHTML='<span class="hl">Rol:</span> Sen deneyimli bir sunum tasarımcısı ve iletişim uzmanısın.\n<span class="hl">Görev:</span> "'+esc(t)+'" konusunda '+esc(FD[f])+'.\n<span class="hl">Kitle:</span> '+esc(k)+'. '+esc(KD[k])+'\n<span class="hl">Bağlam:</span> Aşağıdaki notları kullan: (notlarınızı buraya yapıştırın)\n<span class="hl">Sınır:</span> Kaynaksız rakam verme, emin olmadığın bilgiyi [kontrol et] diye işaretle. Türkçe yaz.'};
+[['T','pbT'],['K','pbK'],['F','pbF']].forEach(([k,id])=>{const el=$(id);el.innerHTML=PB[k].map((x,i)=>'<button data-i="'+i+'">'+esc(x)+'</button>').join('');const sel=i=>{pbS[k]=i;[...el.children].forEach((b,j)=>b.classList.toggle('on',j===i));pbR()};el.onclick=e=>{const b=e.target.closest('button');if(b)sel(+b.dataset.i)};sel(0)});
+
+/* hallucination reveal */
+const hal=$('hal');$('hgo').onclick=()=>{hal.classList.toggle('rev');$('hgo').textContent=hal.classList.contains('rev')?'Gizle':'Doğrusunu göster'};$('hbad').onclick=()=>$('hgo').click();
+
+/* stopwatch */
+let swT=null,swStart=0,swAcc=+(LS.get('d2_sw')||0);
+const swFmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const swNow=()=>swAcc+(swT?Date.now()-swStart:0);
+const swR=()=>{const ms=swNow();$('swd').textContent=swFmt(ms);const tg=Math.max(1,+$('swtg').value||40)*60000;$('swbar').style.width=Math.min(100,ms/tg*100)+'%';$('swd').classList.toggle('run',!!swT)};
+$('swgo').onclick=()=>{if(swT){swAcc=swNow();clearInterval(swT);swT=null;$('swgo').textContent='Devam et';LS.set('d2_sw',swAcc)}else{swStart=Date.now();swT=setInterval(()=>{swR();LS.set('d2_sw',swNow())},250);$('swgo').textContent='Duraklat'}swR()};
+$('swrs').onclick=()=>{clearInterval(swT);swT=null;swAcc=0;LS.set('d2_sw',0);$('swgo').textContent='Başlat';swR()};
+$('swtg').oninput=swR;swR();if(swAcc)$('swgo').textContent='Devam et';
+const stp=[...$('stp5').children];const stpSet=n=>{stp.forEach((b,i)=>{b.classList.toggle('done',i<n);b.classList.toggle('now',i===n)});LS.set('d2_stp',n)};
+$('stp5').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;stpSet(b.classList.contains('now')?i+1:i)};stpSet(+(LS.get('d2_stp')||0));
+
+/* compare */
+const cmpR=()=>{const m=+$('im').value||0,a=+$('ia').value||0;LS.set('d2_im',$('im').value);LS.set('d2_ia',$('ia').value);const mx=Math.max(m,a,1);const bm=$('bm'),ba=$('ba');bm.style.width=(m/mx*100)+'%';ba.style.width=(a/mx*100)+'%';bm.textContent=m?m+' dk':'';ba.textContent=a?a+' dk':'';const p=m&&a?Math.round((m-a)/m*100):0;$('pct').textContent=(p<0?'+%':'%')+Math.abs(p);$('pct').nextElementSibling.textContent=p<0?'daha fazla süre':'daha az süre';$('cmpTxt').innerHTML=m&&a?(p>0?'Yapay zekâyla aynı sunumu <b>'+(m-a)+' dakika</b> daha kısa sürede hazırladınız.':'Yapay zekâyla hazırlamak bu kez daha uzun sürdü. Neden?'):'Ortalama süreleri sağdaki kutulara yazın.'};
+$('im').value=LS.get('d2_im')||LS.get('d2_elle')||'';$('ia').value=LS.get('d2_ia')||'';$('im').oninput=cmpR;$('ia').oninput=cmpR;
+[$('im'),$('ia'),$('swtg')].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')el.blur()}));
+
+/* on enter */
+const onEnter=s=>{if(s.contains($('bm'))){$('bm').style.width='0';$('ba').style.width='0';setTimeout(cmpR,450)}if(s.contains($('hal'))){hal.classList.remove('rev');$('hgo').textContent='Doğrusunu göster'}};
+
+const h=parseInt(location.hash.slice(1),10);
+show(h>0&&h<=S.length?h-1:0,1);
+}
+</script>
+</body>
+</html>
