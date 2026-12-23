@@ -2,6 +2,7 @@ import base64,re,pathlib
 D=pathlib.Path(__file__).resolve().parent; R=D.parent
 s=(D/'src/head.html').read_text(encoding='utf-8')+(D/'src/body.html').read_text(encoding='utf-8')
 s=s.replace('{{PHOTO}}','data:image/jpeg;base64,'+base64.b64encode((R/'assets/hev.jpg').read_bytes()).decode())
+s=re.sub(r'\{\{IMG_(\w+)\}\}',lambda m:'data:image/jpeg;base64,'+base64.b64encode((R/f'assets/odev/{m.group(1)}.jpg').read_bytes()).decode(),s)
 def logo(m):
     v=(R/f'assets/logos/{m.group(1)}.svg').read_text(encoding='utf-8')
     v=re.sub(r'\s(width|height|style)="[^"]*"','',v,count=3)

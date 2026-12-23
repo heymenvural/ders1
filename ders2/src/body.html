@@ -195,83 +195,11 @@ h2{text-wrap:balance}
 .lpn i{width:12px;height:12px;border-radius:4px}
 .lpn b{font:700 17px Sora}
 .lpn span{grid-column:2;font-size:14.5px;color:var(--ink2);line-height:1.35}
-/* blind test */
-.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.btc{display:flex;flex-direction:column;gap:14px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
-.btw{position:relative;width:357px;height:201px;border-radius:16px;overflow:hidden;background:var(--ink);box-shadow:0 24px 46px -26px rgba(31,42,55,.7);transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.btc:hover .btw{transform:translateY(-6px)}
-.btw iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform:scale(.279);transform-origin:0 0;pointer-events:none;background:#fff}
-.btw .bl{position:absolute;inset:0;display:grid;place-items:center;font:800 110px Sora;color:rgba(255,255,255,.92);background:linear-gradient(135deg,#1F2A37,#33465A)}
-.btn2{display:flex;align-items:center;gap:12px;font:800 26px Sora;min-height:44px}
-.btn2 svg{width:30px;height:30px}
-.btn2 em{font:500 15px Inter;font-style:normal;color:var(--mute)}
-.btb:empty{display:none}
-#btov{position:absolute;inset:0;z-index:60;background:#0E151E;display:flex;flex-direction:column}
-#btov .tb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font:800 18px Sora}
-#btov .tb button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:16px;cursor:pointer}
-#btov iframe{flex:1;width:100%;border:0;background:#fff}
 .grid3.big{grid-template-columns:260px repeat(3,minmax(0,1fr))}
 .grid3.big>div{padding:15px 16px;font-size:17px}
 .grid3.big .gh{font-size:21px;min-height:62px}
 .grid3.big .gh svg{width:28px;height:28px}
 .grid3.big .gc{gap:6px}.grid3.big .gc i{width:22px;height:22px;border-radius:7px}
-.grid3 .gh.rv{animation:flipin .7s cubic-bezier(.16,1,.3,1) both}
-@keyframes flipin{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
-/* simulation */
-.simS{padding:0!important}
-.sim{position:absolute;inset:0;padding:34px 44px 62px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;background:#101924;color:#E8EEF2}
-.smh{display:flex;align-items:center;gap:30px}
-.smc{font:700 46px "JetBrains Mono";color:#7FE0DA;letter-spacing:-.03em}
-.smt{flex:1;font:700 23px/1.3 Sora}
-.sms{text-align:right;font:600 14px Inter;color:#9DB0C2}
-.sms b{display:block;font:800 34px/1 Sora;color:#fff}
-.sms.hot b{color:#FF8E80}
-.smb{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:26px;min-height:0}
-.flo{border-radius:20px;background:#0B121B;border:1px solid #243446;overflow:hidden;position:relative}
-.flo svg{width:100%;height:100%;display:block}
-.pc-d{fill:#1C2B3B;stroke:#34495E;stroke-width:1.5}
-.pc-s{fill:#2BB5B0;transition:fill .5s}
-.pc-g.bad .pc-s{fill:#F2786A}
-.pc-g.bad .pc-d{stroke:#F2786A}
-.pc-g .rp{fill:none;stroke:#F2786A;stroke-width:2;opacity:0}
-.pc-g.bad .rp{animation:rp 1.1s ease-out 1}
-@keyframes rp{0%{opacity:1;r:8}100%{opacity:0;r:52}}
-.pc-g.off .pc-s{fill:#5B6B7A}
-.lnk{stroke:#F2786A;stroke-width:2;stroke-dasharray:6 6;opacity:0}
-.lnk.go{animation:lnk 1.2s ease forwards}
-@keyframes lnk{0%{opacity:0;stroke-dashoffset:60}30%{opacity:.9}100%{opacity:.28;stroke-dashoffset:0}}
-.smp{display:flex;flex-direction:column;gap:12px;min-height:0}
-.smq{font:600 20px/1.45 Inter;margin:0}
-.smo{font:600 17px/1.4 Inter;text-align:left;color:#E8EEF2;background:#1A2736;border:1.5px solid #33485D;border-radius:16px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s}
-.smo:hover{border-color:#7FE0DA;background:#20313F}
-.smo:disabled{cursor:default}
-.smo.pk{border-color:#fff}
-.smo.ok{border-color:#2BB5B0;background:#143B3E}
-.smo.no{border-color:#F2786A;background:#43262A}
-.smo:disabled:not(.pk):not(.ok){opacity:.45}
-.smr{border-radius:16px;padding:16px 18px;background:#1A2736;font-size:17px;line-height:1.5}
-.smr b{display:block;font:800 20px Sora;margin-bottom:4px}
-.smr.ok b{color:#7FE0DA}.smr.no b{color:#FF8E80}
-.smg{align-self:flex-start;font:700 17px Inter;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;color:#0B121B;background:#7FE0DA}
-.sml{border-radius:20px;background:#fff;color:#1F2A37;padding:30px 36px;display:flex;flex-direction:column;gap:18px;font-size:21px;line-height:1.5}
-.sml .mh{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;font-size:19px;padding-bottom:14px;border-bottom:1px solid #E3E8ED}
-.sml .mh span:nth-child(odd){color:#5B6B7A}
-.sml p{margin:0}
-.clu{cursor:pointer;border-radius:6px;padding:2px 4px;margin:0 -4px;transition:background .25s}
-.clu.f{background:#FFD9D3;box-shadow:0 0 0 2px #F2786A}
-.sml .lk{color:#1A5FB4;text-decoration:underline}
-.sml .att{align-self:flex-start;border:1px solid #CBD5DE;border-radius:12px;padding:10px 16px;font:600 16px "JetBrains Mono";margin:0}
-.cls{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
-.cls li{border-radius:13px;padding:11px 15px;border:1.5px dashed #33485D;color:#5F7489;font-size:16px;line-height:1.4;min-height:47px}
-.cls li.f{border:1.5px solid #F2786A;background:#2C2228;color:#fff;animation:fade .4s ease}
-.enda{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 60px;background:linear-gradient(90deg,#0B121B 54%,rgba(11,18,27,.5) 68%,rgba(11,18,27,0) 85%);animation:fade .8s ease}
-.enda h3{font:800 56px/1.08 Sora;color:#fff;margin:0}
-.enda p{font-size:21px;line-height:1.5;color:#C6D3DF;margin:0;max-width:34ch}
-/* apps */
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.app{border-radius:20px;padding:24px;background:var(--c);color:#fff;display:flex;flex-direction:column;gap:10px;min-height:170px}
-.app b{font:800 23px/1.2 Sora}.app span{font-size:16.5px;line-height:1.45}
-.app.bi{transform:translateY(40px) rotate(3deg)}.app.bi.in{transform:none}
 /* journey */
 .jr{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:62px;perspective:1200px}
 .jl{position:absolute;left:23px;right:0;top:21px;height:5px;border-radius:5px;background:var(--line)}
@@ -295,12 +223,44 @@ h2{text-wrap:balance}
 .jf small,.jk small{color:inherit;opacity:.8}
 .jf em{font:800 100px/1 Sora;font-style:normal;color:#7FE0DA}
 .jk{transform:rotateY(180deg);background:linear-gradient(150deg,#D9564A,#F2786A);color:#fff}
-/* slot */
-.slot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:26px;border-radius:28px;background:var(--ink)}
-.rl small{display:block;font:600 16px Inter;color:#9FE6E2;margin:0 0 10px 6px}
-.rw{height:210px;overflow:hidden;border-radius:18px;background:#fff;position:relative}
-.rw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(31,42,55,.28),transparent 30%,transparent 70%,rgba(31,42,55,.28));pointer-events:none}
-.rs div{height:210px;display:grid;place-items:center;text-align:center;padding:0 22px;font:800 31px/1.2 Sora}
+/* homework */
+.hw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hw3 figure{margin:0;display:flex;flex-direction:column;gap:9px}
+.hwi{height:204px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -26px rgba(31,42,55,.6)}
+.hwi img{width:100%;height:100%;object-fit:cover;display:block}
+.hw3 b{font:800 23px Sora;margin-top:8px}.hw3 span{font-size:17.5px;line-height:1.45;color:var(--ink2)}
+.tz{display:flex;flex-direction:column;gap:11px}
+.tz>div{display:grid;grid-template-columns:470px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 24px 0 0;overflow:hidden;min-height:66px}
+.tz q{quotes:none;align-self:stretch;display:flex;align-items:center;font:600 18px "JetBrains Mono";background:var(--ink);color:#fff;padding:12px 22px}
+.tz p{margin:0;font-size:19px;color:var(--ink)}
+.dts{gap:26px}.dts i{width:24px;height:24px;border-radius:50%;background:#2BB5B0}.dts i:nth-child(2){background:#F6C770}.dts i:nth-child(3){background:#F2786A}.dts i:nth-child(4){background:#8FA7CC}
+.go3{display:flex;flex-direction:column;gap:16px}
+.go3 a{flex:1;display:flex;align-items:center;gap:18px;padding:0 26px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .3s,border-color .3s}
+.go3 a:hover{transform:translateX(-6px);border-color:var(--tq)}
+.go3 svg{width:42px;height:42px}.go3 b{font:800 25px Sora}
+.tps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tps button{min-height:158px;text-align:left;border:1.5px solid var(--line);border-radius:20px;background:#fff;padding:22px 24px;font:700 23px/1.3 Sora;color:var(--ink);cursor:pointer;transition:all .45s cubic-bezier(.16,1,.3,1)}
+.tps button:hover{border-color:var(--tq)}
+.tps.sel button{opacity:.35}
+.tps.sel button.on{opacity:1;background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.04)}
+.stg{display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
+.cd{width:100%;height:330px;border:0;border-radius:28px;background:var(--ink);color:#fff;font:700 128px "JetBrains Mono";letter-spacing:-.05em;cursor:pointer;transition:background .6s}
+.cd.run{background:#17766F}.cd.end{background:#D9564A}
+.stq{display:flex;flex-direction:column;gap:24px}
+.stq>div{display:grid;grid-template-columns:14px 1fr;column-gap:20px;align-items:center}
+.stq i{width:14px;height:100%;border-radius:7px;grid-row:1/3}
+.stq b{font:800 27px/1.25 Sora}.stq span{font-size:19px;color:var(--ink2)}
+/* voice */
+.vo{height:310px;border-radius:26px;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:6px 16px;padding:0 60px}
+.vo span{font:500 30px/1.3 Inter;opacity:0;transition:opacity .25s,transform .5s cubic-bezier(.16,1,.3,1);transform:translateY(8px)}
+.vo.flat span{font-size:26px;color:#A9B8C6}
+.vo span.s{opacity:1;transform:none}
+.vo.str span.k{font:800 68px/1.1 Sora;color:#7FE0DA}
+.vo.str span.k2{color:#F6C770}
+.vo .br{flex-basis:100%;height:0}
+.vob{display:flex;gap:14px}
+.vob button{font:700 18px Inter;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:13px 28px;cursor:pointer}
+.vob button.on{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -332,13 +292,37 @@ h2{text-wrap:balance}
 <!-- 3 HOMEWORK STATS -->
 <section class="slide">
 <p class="kick r">Ödevin sonuçları</p>
-<h2 class="r">Elle hazırladığınız sunumlar <span class="g">ne kadar sürdü?</span></h2>
+<h2 class="r">Ödev sunumlarınız <span class="g">ne kadar sürdü?</span></h2>
 <div class="st3">
 <div class="card r"><small>Teslim edilen sunum</small><div><span class="ed" contenteditable="true" data-k="d2b_teslim">19</span></div></div>
 <div class="card r"><small>Ortalama süre</small><div><span class="ed" contenteditable="true" data-k="d2b_elle">70</span><span class="u"> dk</span></div><p style="font-size:16px">1 saat 10 dakika</p></div>
 <div class="card r"><small>En çok vakit alan</small><div><span class="ed" contenteditable="true" data-k="d2b_kisim" style="font-size:34px;line-height:1.2">Tasarım ve düzen</span></div></div>
 </div>
-<p class="lead r" style="color:var(--ink2);font-weight:500">En çok vaktinizi alan işi, <b>tasarımı</b>, bugün yapay zekâya devrediyoruz. Konu aynı, kronometre yine açık.</p>
+<p class="lead r" style="color:var(--ink2);font-weight:500">En çok vakti <b>tasarım</b> almış. Bugün o işi doğru yöntemle kısaltacağız.</p>
+</section>
+
+<!-- HW GOOD -->
+<section class="slide build">
+<p class="kick r">Ödevlerinizden</p>
+<h2 class="r">Üç slayt <span class="g">işini iyi yapmış</span></h2>
+<div class="hw3">
+<figure class="bi"><div class="hwi"><img src="{{IMG_a}}" alt="Dijital dolandırıcılık sunumunun kapağı"></div><b>Kapakta merak</b><span>Konuyu anlatmadan önce sahte mesajı gösteriyor.</span></figure>
+<figure class="bi"><div class="hwi"><img src="{{IMG_b}}" alt="Yüzde 28 sayısını gösteren slayt"></div><b>Tek slayt, tek sayı</b><span>Göz nereye bakacağını biliyor, kaynağı da altında.</span></figure>
+<figure class="bi"><div class="hwi"><img src="{{IMG_c}}" alt="Günlük hayattan iletişim örnekleri slaytı"></div><b>Hayattan örnek</b><span>Tanım yerine, hepimizin duyduğu cümleler.</span></figure>
+</div>
+</section>
+
+<!-- HW TRACES -->
+<section class="slide build">
+<p class="kick r">Ödevlerinizden</p>
+<h2 class="r">Yapay zekâ kullanmak sorun değil. <span class="g">Kontrol etmemek sorun.</span></h2>
+<div class="tz">
+<div class="bi"><q>Hazırlayan: ……………………</q><p>Boşluk doldurulmadan teslim edilmiş.</p></div>
+<div class="bi"><q>Üniversite düzeyi sunum</q><p>İsteme yazılan cümle, her slaytın altında kalmış.</p></div>
+<div class="bi"><q>…iki rakamı yan yana kullanmıyoruz.</q><p>Yapay zekânın hazırlayana notu, dinleyicinin önüne çıkmış.</p></div>
+<div class="bi"><q class="dts"><i></i><i></i><i></i><i></i></q><p>Yazılar kaybolmuş, slaytta sadece daireler kalmış.</p></div>
+<div class="bi"><q>155 Polis İmdat</q><p>Bilgi eski. Acil numaralar 2021'de 112'de birleşti.</p></div>
+</div>
 </section>
 
 <!-- 4 PLAN -->
@@ -347,9 +331,9 @@ h2{text-wrap:balance}
 <h2 class="r">Önce birlikte, <span class="g">sonra kendi başınıza</span></h2>
 <div class="plan4">
 <div class="card r"><div class="bar"></div><small style="color:var(--tq2)">1. bölüm</small><p class="tm">Araçları tanı</p><p>ChatGPT, Claude, Gemini, Canva: hangisi ne işe yarar?</p></div>
-<div class="card r"><div class="bar"></div><small style="color:#C98A14">2. bölüm</small><p class="tm">Kör test</p><p>Üç yapay zekâ, tek istem. Hangi sunumu hangisi yaptı?</p></div>
-<div class="card r"><div class="bar"></div><small style="color:var(--co2)">3. bölüm</small><p class="tm">Saldırı altında</p><p>Bir kurumun başına gelenleri siz yöneteceksiniz.</p></div>
-<div class="card r"><div class="bar"></div><small style="color:var(--ink)">4. bölüm</small><p class="tm">Laboratuvar</p><p>Kendi konunuzu yapay zekâyla, süre tutarak hazırlıyorsunuz.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:#C98A14">2. bölüm</small><p class="tm">Karşılaştır</p><p>Üç yapay zekâya aynı sunumu yaptırıyor, birlikte puanlıyoruz.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--co2)">3. bölüm</small><p class="tm">Hazırla</p><p>Ortak bir konu seçiyoruz. Herkes kendi sunumunu yapıyor.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--ink)">4. bölüm</small><p class="tm">Sun</p><p>Aynı konudan çıkan farklı sunumları birlikte izliyoruz.</p></div>
 </div>
 </section>
 
@@ -419,59 +403,46 @@ h2{text-wrap:balance}
 
 
 <!-- SEC 02 -->
-<section class="slide sec"><div class="secn">02</div><p class="kick r">Bölüm 02</p><h2 class="r sech">Kör test: hangisi hangisi?</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Üç yapay zekâ aynı istemi aldı. İsimleri saklıyoruz, kararı siz veriyorsunuz.</p><div class="secline"></div></section>
+<section class="slide sec"><div class="secn">02</div><p class="kick r">Bölüm 02</p><h2 class="r sech">Aynı istem, üç yapay zekâ</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Sunumu şimdi, burada yaptırıyoruz.</p><div class="secline"></div></section>
 
 <!-- PROMPT -->
 <section class="slide" style="gap:16px">
-<p class="kick r">Üçüne de verilen istem</p>
-<h2 class="r" style="font-size:40px">Tek istem, <span class="g">sekiz slaytlık etkileşimli sunum</span></h2>
+<p class="kick r">Canlı deneme</p>
+<h2 class="r" style="font-size:40px">Üçünden de <span class="g">aynı sunumu istiyoruz</span></h2>
 <div class="lp r">
-<div class="cpw"><pre class="pq" id="cmpP">Sen, kurumlara siber güvenlik eğitimi hazırlayan kıdemli bir eğitmen ve etkileşimli web tasarımcısısın.
+<div class="cpw"><pre class="pq" id="cmpP">Sen, kurumlara eğitim hazırlayan kıdemli bir eğitmen ve etkileşimli sunum tasarımcısısın.
 
 <span class="hl">GÖREV</span>
-"Siber saldırılar: Bir tıkla ne kaybederiz?" başlıklı, 8 slaytlık, etkileşimli bir sunum hazırla. Çıktı tek bir HTML dosyası olsun: HTML, CSS ve JavaScript aynı dosyada. Dış kütüphane, internet bağlantısı ve hazır görsel kullanma.
+"Siber saldırılar: Bir tıkla ne kaybederiz?" başlıklı, 6 slaytlık, etkileşimli bir sunum hazırla. Çıktı tek bir HTML dosyası olsun: HTML, CSS ve JavaScript aynı dosyada. Dış kütüphane ve hazır görsel kullanma.
 
 <span class="hl">KİTLE</span>
-Büro Yönetimi ve Yönetici Asistanlığı okuyan üniversite öğrencileri. Teknik bilgileri yok. Yakında bir kurumda e-posta, evrak ve kişisel veriyle çalışacaklar. Sade konuş, küçümseme.
+Büro Yönetimi ve Yönetici Asistanlığı okuyan üniversite öğrencileri. Teknik bilgileri yok, ama yakında bir kurumda e-posta, evrak ve kişisel veriyle çalışacaklar. Sade konuş, küçümseme.
 
 <span class="hl">SLAYTLAR</span>
-1. Açılış: "Bugün kaç bağlantıya tıkladınız?" sorusu. Arka planda kodla çizilmiş, hareket eden bir ağ olsun.
-2. Dört saldırı türü: oltalama, fidye yazılımı, parola saldırısı, sosyal mühendislik. Tıklanınca dönen kartlar; ön yüzde ad ve ikon, arka yüzde ofisten bir örnek.
-3. Bir saldırının anatomisi: hazırlık, yem, tıklama, yayılma, zarar. Adım adım ilerleyen bir zaman çizelgesi.
-4. Fidye yazılımı nasıl yayılır: 12 bilgisayarlık bir ağ şeması. "Başlat" düğmesiyle bulaşma yayılsın, "Ağı kes" düğmesiyle dursun; kurtulan bilgisayar sayısı yazsın.
-5. Parola ölçer: yazılan örnek parolanın gücünü anlık göstersin ve nedenini açıklasın. "Gerçek parolanızı yazmayın" uyarısı olsun; yazılan hiçbir yere kaydedilmesin.
-6. Doğru mu, yanlış mı: dört yaygın inanış. Seçim yapılınca kısa bir açıklama çıksın.
-7. Saldırı anında ilk üç adım: ağdan ayır, bilgi işlemi ara, kimseden gizleme. Büyük ve akılda kalıcı.
-8. Kapanış: tek ve güçlü bir cümle.
+1. Açılış: tek ve çarpıcı bir soru. Arka planda kodla çizilmiş, hareket eden bir ağ.
+2. Dört saldırı türü: oltalama, fidye yazılımı, parola saldırısı, sosyal mühendislik. Tıklanınca dönen kartlar; arkada ofisten bir örnek.
+3. Bir saldırı nasıl ilerler: yem, tıklama, yayılma, zarar. Adım adım açılan zaman çizelgesi.
+4. Yayılma benzetimi: 12 bilgisayarlık ağ. "Başlat" ile bulaşma yayılsın, "Ağı kes" ile dursun; kurtulan bilgisayar sayısı yazsın.
+5. Saldırı anında ilk üç adım: ağdan ayır, bilgi işlemi ara, kimseden gizleme.
+6. Kapanış: akılda kalan tek cümle.
 
 <span class="hl">TASARIM</span>
-Koyu lacivert zemin, turkuaz vurgu, tehlike için mercan. Büyük tipografi, bol boşluk, slayt başına en fazla 25 kelime. İkonları SVG ile kendin çiz, emoji kullanma. Slayt geçişleri akıcı, animasyonlar anlamlı olsun; süs için animasyon ekleme. Her ekran boyutuna ölçeklensin, hiçbir yazı taşmasın.
+Koyu lacivert zemin, turkuaz vurgu, tehlike için mercan. Büyük tipografi, bol boşluk, slayt başına en fazla 25 kelime. İkonları SVG ile çiz, emoji kullanma. Geçişler akıcı olsun, hiçbir yazı taşmasın.
 
 <span class="hl">KULLANIM</span>
-Ok tuşları, boşluk ve tıklama ile ilerlesin. Üstte ilerleme çubuğu, altta sayfa numarası olsun. F tuşu tam ekran yapsın.
+Ok tuşları ve tıklama ile ilerlesin. Üstte ilerleme çubuğu, altta sayfa numarası olsun.
 
 <span class="hl">SINIRLAR</span>
-Kaynağını gösteremediğin istatistiği yazma. Saldırı yapmayı öğreten teknik ayrıntı verme; yalnızca korunmayı anlat. Gerçek kurum ve marka adı kullanma. Türkçe karakterler ve yazım kusursuz olsun.
+Kaynağını gösteremediğin istatistiği yazma. Yalnızca korunmayı anlat, saldırı yapmayı öğretme. Gerçek kurum adı kullanma. Türkçe yazım kusursuz olsun.
 
 <span class="hl">TESLİMDEN ÖNCE KONTROL ET</span>
-Sekiz slaytın hepsi var mı? Bütün düğmeler çalışıyor mu? Taşan yazı var mı? Kodu kısaltma, "devamı buraya gelecek" yazma; doğrudan açılıp çalışan tam dosyayı ver.</pre><button class="cpb" data-copy="cmpP">Kopyala</button></div>
-<div class="lpn">
-<div><i style="background:#2BB5B0"></i><b>Rol ve görev</b><span>Kim, neyi, hangi biçimde?</span></div>
-<div><i style="background:#E9A93A"></i><b>Kitle</b><span>Kim dinleyecek, ne biliyor?</span></div>
-<div><i style="background:#5FB89A"></i><b>Slayt slayt içerik</b><span>Tahmine yer bırakmıyor.</span></div>
-<div><i style="background:#8C7BC2"></i><b>Tasarım ve kullanım</b><span>Renk, yazı, tuşlar.</span></div>
-<div><i style="background:#F2786A"></i><b>Sınırlar</b><span>Neyi yapmayacak?</span></div>
-<div><i style="background:#1F2A37"></i><b>Kontrol</b><span>Teslimden önce kendini denetle.</span></div>
+Altı slayt da var mı? Bütün düğmeler çalışıyor mu? Taşan yazı var mı? Kodu kısaltma; doğrudan açılıp çalışan tam dosyayı ver.</pre><button class="cpb" data-copy="cmpP">Kopyala</button></div>
+<div class="go3">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">{{L_chatgpt}}<b>ChatGPT</b></a>
+<a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<b>Claude</b></a>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener">{{L_gemini}}<b>Gemini</b></a>
 </div>
 </div>
-</section>
-
-<!-- BLIND VIEW -->
-<section class="slide">
-<p class="kick r">Siber saldırılar sunumu</p>
-<h2 class="r">Üç sunum, <span class="g">üç gizli yazar</span></h2>
-<div class="bt r" id="bt"></div>
-<div class="btb r"><button class="btn ghost" id="btl">Dosyaları yükle</button><input type="file" id="btf" accept=".html,.htm" multiple hidden></div>
 </section>
 
 <!-- T5 COMPARE GRID -->
@@ -479,7 +450,6 @@ Sekiz slaytın hepsi var mı? Bütün düğmeler çalışıyor mu? Taşan yazı 
 <p class="kick r">Karar sizin</p>
 <h2 class="r">Hangisini <span class="g">sınıfta gösterirdiniz?</span></h2>
 <div class="grid3 big r" id="grid3"></div>
-<div class="r" style="display:flex;gap:12px;align-items:center"><button class="btn" id="btr">Kim hangisi?</button></div>
 </section>
 
 <!-- T6 TAKEAWAY -->
@@ -568,49 +538,38 @@ Sekiz slaytın hepsi var mı? Bütün düğmeler çalışıyor mu? Taşan yazı 
 </div>
 </section>
 
-<!-- SEC 06 APP -->
-<section class="slide sec"><div class="secn">06</div><p class="kick r">Bölüm 06</p><h2 class="r sech">Saldırı altındayız</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Saat 09.14. Kurumunuza bir e-posta geldi.</p><div class="secline"></div></section>
+<!-- SEC 06 -->
+<section class="slide sec"><div class="secn">06</div><p class="kick r">Bölüm 06</p><h2 class="r sech">Sıra sizde</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Tek konu. Herkesten farklı bir sunum.</p><div class="secline"></div></section>
 
-<!-- SIM -->
-<section class="slide simS"><div class="sim" id="sim"></div></section>
-
-<!-- REVEAL -->
-<section class="slide build">
-<p class="kick r">Az önce oynadığınız uygulama</p>
-<h2 class="r" style="font-size:58px;max-width:19ch">Bunu bir yazılımcı değil, <span class="g">yapay zekâ yazdı.</span></h2>
-<p class="lead r" style="color:var(--ink2);font-weight:500">Ne istediğimizi tarif ettik, kodu o yazdı. Siz de kendi ofisiniz için aynısını yapabilirsiniz:</p>
-<div class="apps">
-<div class="app bi" style="--c:#2BB5B0"><b>Evrak takip ekranı</b><span>Gelen evrak kimde, kaç gündür bekliyor?</span></div>
-<div class="app bi" style="--c:#E9A93A"><b>Toplantı planlayıcı</b><span>Gündem, katılımcı ve karar listesi tek sayfada.</span></div>
-<div class="app bi" style="--c:#F2786A"><b>Ziyaretçi kaydı</b><span>Kim, ne zaman, kiminle görüştü?</span></div>
-<div class="app bi" style="--c:#8C7BC2"><b>Yeni personel eğitimi</b><span>Az önceki gibi, karar verdiren bir senaryo.</span></div>
-</div>
+<!-- TOPIC -->
+<section class="slide">
+<p class="kick r">Ortak konu</p>
+<h2 class="r">Bugün hepimiz <span class="g">hangisini anlatıyoruz?</span></h2>
+<div class="tps r" id="tps"></div>
 </section>
-
-<!-- SEC 05 -->
-<section class="slide sec"><div class="secn">07</div><p class="kick r">Bölüm 07</p><h2 class="r sech">Laboratuvar: aynı konu, yapay zekâyla</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Geçen haftaki sunumunuzu şimdi yeniden hazırlıyorsunuz.</p><div class="secline"></div></section>
 
 <!-- 21 LAB RULES -->
 <section class="slide">
-<p class="kick r">Kurallar</p>
-<h2 class="r">Süre başlamadan önce <span class="g">dört kural</span></h2>
+<p class="kick r">Hazırlık</p>
+<h2 class="r">Konu aynı, <span class="g">fark sizde</span></h2>
 <div class="lab">
-<div class="card r"><span class="num">1</span><div><h3>Aynı konu</h3><p>Geçen hafta elle hazırladığınız konuyla aynı.</p></div></div>
-<div class="card r"><span class="num">2</span><div><h3>En fazla 6 sayfa</h3><p>Geçen haftaki sınırla aynı.</p></div></div>
-<div class="card r"><span class="num">3</span><div><h3>Saati yazın</h3><p>Başlama ve bitiş saatinizi not edin.</p></div></div>
-<div class="card r"><span class="num">4</span><div><h3>Beş adımı izleyin</h3><p>Kaynak, metin, görsel, slayt; ses isteğe bağlı.</p></div></div>
+<div class="card r"><span class="num">1</span><div><h3>Önce ana mesaj</h3><p>Dinleyicinin aklında kalacak tek cümleyi siz yazın.</p></div></div>
+<div class="card r"><span class="num">2</span><div><h3>En fazla 5 slayt</h3><p>Araç serbest: Canva, Claude, ChatGPT, Gemini.</p></div></div>
+<div class="card r"><span class="num">3</span><div><h3>İz bırakmayın</h3><p>Boş alan, eski bilgi, size yazılmış not kalmasın.</p></div></div>
+<div class="card r"><span class="num">4</span><div><h3>2 dakikada anlatın</h3><p>Slaytı okumadan, kendi cümlelerinizle.</p></div></div>
 </div>
 <div class="formbox r">Bitince bu forma yükleyin: <b class="ed" contenteditable="true" data-k="d2_form" style="font:800 20px 'JetBrains Mono';min-width:200px">forms.gle/…</b></div>
 </section>
 
 <!-- 22 STOPWATCH -->
 <section class="slide">
-<p class="kick r">Laboratuvar</p>
+<p class="kick r">Hazırlık</p>
+<h2 class="r" id="swT" style="font-size:36px"></h2>
 <div class="sw">
 <div>
 <div class="swd" id="swd">00:00</div>
 <div class="swbar"><i id="swbar"></i></div>
-<div class="swc"><button class="pri" id="swgo">Başlat</button><button id="swrs">Sıfırla</button><span class="swt">Hedef <input id="swtg" type="number" min="5" max="120" value="30"> dk</span></div>
+<div class="swc"><button class="pri" id="swgo">Başlat</button><button id="swrs">Sıfırla</button><span class="swt">Hedef <input id="swtg" type="number" min="5" max="120" value="25"> dk</span></div>
 </div>
 <div class="stp5" id="stp5">
 <button data-i="0"><b>1</b>Kaynak</button><button data-i="1"><b>2</b>Metin</button><button data-i="2"><b>3</b>Görsel</button><button data-i="3"><b>4</b>Slayt</button><button data-i="4"><b>5</b>Forma yükle</button>
@@ -618,19 +577,33 @@ Sekiz slaytın hepsi var mı? Bütün düğmeler çalışıyor mu? Taşan yazı 
 </div>
 </section>
 
+<!-- STAGE -->
+<section class="slide">
+<p class="kick r">Sunumlar</p>
+<h2 class="r">Aynı konu, <span class="g">farklı bakışlar</span></h2>
+<div class="stg">
+<div class="r"><button class="cd" id="cd">2:00</button></div>
+<div class="stq">
+<div class="r"><i style="background:var(--tq)"></i><b>Ana mesaj neydi?</b><span>Tek cümleyle söyleyebiliyor musunuz?</span></div>
+<div class="r"><i style="background:#E9A93A"></i><b>En güçlü slayt hangisiydi?</b><span>Neden o?</span></div>
+<div class="r"><i style="background:var(--co)"></i><b>Siz olsanız neyi değiştirirdiniz?</b><span>Bir öneri yeter.</span></div>
+</div>
+</div>
+</section>
+
 <!-- 23 COMPARE -->
 <section class="slide">
 <p class="kick r">Karşılaştırma</p>
-<h2 class="r">Elle mi, <span class="g">yapay zekâyla mı?</span></h2>
+<h2 class="r">Ödevde <span class="g">70 dakika. Bugün?</span></h2>
 <div class="cmpw r">
 <div class="bars2">
-<div class="br"><label>Elle</label><div class="tr"><i id="bm" style="background:#8FA7CC"></i></div></div>
-<div class="br"><label>Yapay zekâyla</label><div class="tr"><i id="ba" style="background:linear-gradient(90deg,var(--tq),var(--co))"></i></div></div>
+<div class="br"><label>Ödev</label><div class="tr"><i id="bm" style="background:#8FA7CC"></i></div></div>
+<div class="br"><label>Bugün</label><div class="tr"><i id="ba" style="background:linear-gradient(90deg,var(--tq),var(--co))"></i></div></div>
 <p class="lead" id="cmpTxt" style="color:var(--ink2);font-weight:500"></p>
 </div>
 <div class="cin">
-<div class="row2"><span style="font:700 17px Inter">Elle ortalama (dk)</span><input id="im" type="number" min="1" max="600"></div>
-<div class="row2"><span style="font:700 17px Inter">Yapay zekâ ortalama (dk)</span><input id="ia" type="number" min="1" max="600"></div>
+<div class="row2"><span style="font:700 17px Inter">Ödev ortalaması (dk)</span><input id="im" type="number" min="1" max="600"></div>
+<div class="row2"><span style="font:700 17px Inter">Bugünkü ortalama (dk)</span><input id="ia" type="number" min="1" max="600"></div>
 <div class="card" style="align-items:center;text-align:center;gap:4px"><span class="bigpct g" id="pct">%0</span><span class="src" style="font-size:15px">daha az süre</span></div>
 </div>
 </div>
@@ -641,7 +614,7 @@ Sekiz slaytın hepsi var mı? Bütün düğmeler çalışıyor mu? Taşan yazı 
 <p class="kick r">Tartışalım</p>
 <h2 class="r">Süre kısaldı. <span class="g">Peki kalite?</span></h2>
 <div class="dqs">
-<div class="dq bi"><i style="background:var(--tq)">1</i>Hangi versiyon daha iyi oldu, neden?</div>
+<div class="dq bi"><i style="background:var(--tq)">1</i>Bugünkü sunumunuz ödevinizden iyi mi, neden?</div>
 <div class="dq bi"><i style="background:#E9A93A">2</i>Yapay zekâ neyi yaptı, siz neyi değiştirdiniz?</div>
 <div class="dq bi"><i style="background:var(--co)">3</i>Yapay zekâda bir hata yakaladınız mı?</div>
 </div>
@@ -653,23 +626,19 @@ Sekiz slaytın hepsi var mı? Bütün düğmeler çalışıyor mu? Taşan yazı 
 <h2 class="r">Üçüncü haftada <span class="g">eksik parça geliyor</span></h2>
 <div class="jr" id="jr">
 <div class="jl"><i></i></div>
-<div class="jc r done"><span class="jd">1</span><small>1. hafta</small><b>Elle hazırladınız</b><p class="jv" id="jv1"></p></div>
-<div class="jc r done"><span class="jd">2</span><small>2. hafta</small><b>Yapay zekâyla hazırladınız</b><p class="jv" id="jv2"></p></div>
+<div class="jc r done"><span class="jd">1</span><small>1. hafta</small><b>İlk sunumunuzu hazırladınız</b><p class="jv" id="jv1"></p></div>
+<div class="jc r done"><span class="jd">2</span><small>2. hafta</small><b>Yapay zekâyı doğru kullandınız</b><p class="jv" id="jv2"></p></div>
 <button class="jc r lock" id="jlock"><span class="jd">3</span><span class="jin"><span class="jf"><small>3. hafta</small><em>?</em><span>Yapay zekânın yapamadığı kısım</span></span><span class="jk"><small>3. hafta</small><b>Anlatan sizsiniz</b><span>Ses, bakış, hikâye. Slaytı makine yapar, insanı insan ikna eder.</span></span></span></button>
 <div class="jc r"><span class="jd">4</span><small>4. hafta</small><b>Final</b><p>Üç haftanın hepsi tek sahnede.</p></div>
 </div>
 </section>
 
-<!-- SLOT -->
+<!-- VOICE -->
 <section class="slide">
-<p class="kick r">Gelecek haftanın fragmanı</p>
-<h2 class="r">Çevirin, <span class="g">göreviniz çıksın</span></h2>
-<div class="slot r" id="slot">
-<div class="rl"><small>Konu</small><div class="rw"><div class="rs"></div></div></div>
-<div class="rl"><small>Kime</small><div class="rw"><div class="rs"></div></div></div>
-<div class="rl"><small>Nasıl</small><div class="rw"><div class="rs"></div></div></div>
-</div>
-<div class="r" style="display:flex;align-items:center;gap:22px"><button class="btn" id="slgo" style="font-size:20px;padding:16px 34px">Çevir</button><p class="lead" id="slt" style="color:var(--ink2);font-weight:600;max-width:50ch">Gelecek hafta gruplar hâlinde: 60 saniye, tek görev.</p></div>
+<p class="kick r">Gelecek haftanın sorusu</p>
+<h2 class="r">Cümle aynı. <span class="g">Fark nerede?</span></h2>
+<div class="vo r" id="vo"></div>
+<div class="vob r" id="vob"><button>Okuyarak</button><button>Duraklayarak</button><button>Vurgulayarak</button></div>
 </section>
 
 <!-- 26 END -->
@@ -702,13 +671,13 @@ let cur=-1;
 const biList=s=>[...s.querySelectorAll('.bi')].map((x,i)=>[x,+(x.dataset.o||i)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
 const markCur=s=>{const it=biList(s);it.forEach(x=>x.classList.remove('cur'));const ins=it.filter(x=>x.classList.contains('in'));if(ins.length)ins[ins.length-1].classList.add('cur')};
 const show=(i,dir)=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const d=dir||(i>cur?1:-1);stage.style.setProperty('--from',(d*60)+'px');stage.style.setProperty('--to',(-d*60)+'px');const old=S[cur];S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.remove('leave')});if(old){old.classList.add('leave');setTimeout(()=>old.classList.remove('leave'),700)}cur=i;$('cnt').textContent=(cur+1)+' / '+S.length;$('prog').style.width=((cur+1)/S.length*100)+'%';const s=S[cur];if(s.classList.contains('build')){biList(s).forEach(x=>x.classList.toggle('in',d<0));markCur(s)}onEnter(s);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}};
-const step=d=>{if($('btov')){btClose();return}const s=S[cur];if(s.classList.contains('build')){const it=biList(s);if(d>0){const nx=it.find(x=>!x.classList.contains('in'));if(nx){nx.classList.add('in');markCur(s);return}}else{const ins=it.filter(x=>x.classList.contains('in'));if(ins.length){ins[ins.length-1].classList.remove('in');markCur(s);return}}}show(cur+d,d)};
+const step=d=>{const s=S[cur];if(s.classList.contains('build')){const it=biList(s);if(d>0){const nx=it.find(x=>!x.classList.contains('in'));if(nx){nx.classList.add('in');markCur(s);return}}else{const ins=it.filter(x=>x.classList.contains('in'));if(ins.length){ins[ins.length-1].classList.remove('in');markCur(s);return}}}show(cur+d,d)};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2,.sc,.grid3,.bt,.sim,.slot,.jc';
+const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2,.sc,.grid3,.jc,.cpw';
 const inNo=e=>e.composedPath().some(el=>el.matches&&el.matches(NOCLK));
 document.addEventListener('click',e=>{if(e.button!==0||inNo(e))return;if(String(getSelection()||'').trim())return;step(1)});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.pq,.ed,input'))return;e.preventDefault();if(e.target.closest('.nav,.rot'))return;step(-1)});
-document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}else if(e.key==='Escape'&&$('btov'))btClose();else if(e.key==='f'||e.key==='F')$('fs').click()});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}else if(e.key==='f'||e.key==='F')$('fs').click()});
 let tx=null,ty=null;
 addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);tx=null},{passive:true});
@@ -736,73 +705,33 @@ const SCN=[['Hocanın verdiği 3 PDF\'ten sunum hazırlayacağım.','Gemini Note
 $('scn').innerHTML=SCN.map(x=>'<div class="sc"><div class="in2"><div class="fa"><b>'+esc(x[0])+'</b><span>Çevirmek için tıklayın</span></div><div class="fb"><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p></div></div></div>').join('');
 $('scn').onclick=e=>{const c=e.target.closest('.sc');if(c)c.classList.toggle('flip')};
 
-/* blind test: three HTML files, hidden authors */
+/* 3-way scoring */
 const G3T=[['ChatGPT','{{L_chatgpt}}'],['Claude','{{L_claude}}'],['Gemini','{{L_gemini}}']];
 const G3C=['Tasarım','Animasyon ve etkileşim','İçerik doğruluğu','Türkçe','Sorunsuz çalışması'];
-const AB=['A','B','C'];
-let BT={files:null,order:[0,1,2],rev:false};
-const idb=(mode,fn)=>new Promise(res=>{try{const o=indexedDB.open('ders2',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>res(null);o.onsuccess=()=>{try{const r=fn(o.result.transaction('k',mode).objectStore('k'));r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
-const btSave=()=>idb('readwrite',st=>st.put(BT,'bt'));
-const nameOf=k=>BT.files&&!BT.rev?AB[k]:G3T[BT.order[k]][0];
-const headOf=k=>BT.files&&!BT.rev?AB[k]:G3T[BT.order[k]][1]+esc(G3T[BT.order[k]][0]);
-/* some generated pages use localStorage; give them a harmless one so that none fails for that reason */
-const SHIM='<script>try{localStorage.length}catch(e){for(const n of ["localStorage","sessionStorage"]){const m={};try{Object.defineProperty(window,n,{value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear(){}}})}catch(_){}}}<\/script>';
-const withShim=h=>/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+SHIM):SHIM+h;
-const frame=h=>{const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','fullscreen');f.srcdoc=withShim(h);return f};
-const btR=()=>{const el=$('bt');el.innerHTML='';AB.forEach((l,k)=>{const c=document.createElement('button');c.className='btc';const w=document.createElement('span');w.className='btw';if(BT.files)w.appendChild(frame(BT.files[BT.order[k]]));else w.innerHTML='<span class="bl">'+l+'</span>';const n=document.createElement('span');n.className='btn2';n.innerHTML=BT.files?headOf(k):'Sunum '+l;c.append(w,n);c.onclick=()=>{if(BT.files)btOpen(k)};el.appendChild(c)});$('btl').textContent=BT.files?'Dosyaları değiştir':'Dosyaları yükle';$('btr').style.visibility=BT.files?'visible':'hidden';$('btr').textContent=BT.rev?'İsimleri gizle':'Kim hangisi?'};
-const btOpen=k=>{btClose();const o=document.createElement('div');o.id='btov';o.innerHTML='<div class="tb"><span>'+esc(nameOf(k))+'</span><button aria-label="Kapat">✕</button></div>';o.querySelector('button').onclick=e=>{e.stopPropagation();btClose()};const f=frame(BT.files[BT.order[k]]);o.appendChild(f);stage.appendChild(o);f.onload=()=>f.focus()};
-function btClose(){const o=$('btov');if(o)o.remove()}
-$('btl').onclick=()=>$('btf').click();
-$('btf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(fs.length!==3){$('btl').textContent='Üç HTML dosyası seçin';return}const t=await Promise.all(fs.map(f=>f.text()));const out=[null,null,null],rest=[];fs.forEach((f,i)=>{const n=f.name.toLowerCase();const a=/gpt|openai/.test(n)?0:/claude/.test(n)?1:/gemini/.test(n)?2:-1;if(a>=0&&!out[a])out[a]=t[i];else rest.push(t[i])});for(let a=0;a<3;a++)if(!out[a])out[a]=rest.shift();const o=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}BT={files:out,order:o,rev:false};g3=G3C.map(()=>[0,0,0]);btSave();btR();g3R()};
-let g3=[];try{g3=JSON.parse(LS.get('d2b_g3')||'[]')}catch(e){g3=[]}
+let g3=[];try{g3=JSON.parse(LS.get('d2c_g3')||'[]')}catch(e){g3=[]}
 if(!Array.isArray(g3)||g3.length!==G3C.length)g3=G3C.map(()=>[0,0,0]);
-const g3R=rv=>{let h='<div class="gh"></div>'+AB.map((l,k)=>'<div class="gh'+(rv?' rv':'')+'" style="animation-delay:'+k*.35+'s">'+headOf(k)+'</div>').join('');G3C.forEach((c,r)=>{h+='<div class="gk">'+esc(c)+'</div>';for(let k=0;k<3;k++)h+='<div class="gc" data-r="'+r+'" data-k="'+k+'">'+[1,2,3,4,5].map(n=>'<i data-n="'+n+'" class="'+(n<=g3[r][k]?'on':'')+'"></i>').join('')+'</div>'});const tot=[0,1,2].map(k=>g3.reduce((a,row)=>a+row[k],0));const mx=Math.max(...tot);h+='<div class="gk gt" style="font:700 17px Inter">Toplam</div>'+tot.map(v=>'<div class="gt'+(mx>0&&v===mx?' win':'')+'">'+v+'</div>').join('');$('grid3').innerHTML=h;LS.set('d2b_g3',JSON.stringify(g3))};
-$('grid3').onclick=e=>{const i=e.target.closest('.gc i');if(!i)return;const c=i.parentNode,r=+c.dataset.r,k=+c.dataset.k,n=+i.dataset.n;g3[r][k]=g3[r][k]===n?n-1:n;g3R()};
-$('btr').onclick=()=>{BT.rev=!BT.rev;btSave();btR();g3R(BT.rev)};
-btR();g3R();
-idb('readonly',st=>st.get('bt')).then(v=>{if(v&&v.files&&!BT.files){BT=v;btR();g3R()}});
+const g3R=()=>{let h='<div class="gh"></div>'+G3T.map(t=>'<div class="gh">'+t[1]+t[0]+'</div>').join('');G3C.forEach((c,r)=>{h+='<div class="gk">'+esc(c)+'</div>';for(let k=0;k<3;k++)h+='<div class="gc" data-r="'+r+'" data-k="'+k+'">'+[1,2,3,4,5].map(n=>'<i data-n="'+n+'" class="'+(n<=g3[r][k]?'on':'')+'"></i>').join('')+'</div>'});const tot=[0,1,2].map(k=>g3.reduce((a,row)=>a+row[k],0));const mx=Math.max(...tot);h+='<div class="gk gt" style="font:700 17px Inter">Toplam</div>'+tot.map(v=>'<div class="gt'+(mx>0&&v===mx?' win':'')+'">'+v+'</div>').join('');$('grid3').innerHTML=h;LS.set('d2c_g3',JSON.stringify(g3))};
+$('grid3').onclick=e=>{const i=e.target.closest('.gc i');if(!i)return;const c=i.parentNode,r=+c.dataset.r,k=+c.dataset.k,n=+i.dataset.n;g3[r][k]=g3[r][k]===n?n-1:n;g3R()};g3R();
 
-/* attack simulation */
-{
-const CL=[['Gönderen adresi: "destek" yerine "dest3k" yazıyor.'],['Adınızla değil, "Sayın Personel" diye sesleniyor.'],['Süre baskısı kuruyor, düşünmenizi istemiyor.'],['Bağlantı kurumun sitesine değil, başka bir adrese gidiyor.'],['Ek bir belge değil, program: sonu ".exe".']];
-const ST=[
-{t:'09.16',q:'E-posta gişedeki Elif\'in önünde. Elif sizsiniz. Ne yaparsınız?',o:['E-postayı yanıtlayıp "Gerçek mi?" diye sorarım.','Bildiğim dahili numaradan bilgi işlemi ararım.','Bağlantıyı açıp parolamı yenilerim.'],a:1,
- ok:'Doğru kanal. Ama aynı e-posta herkese gitti ve muhasebede biri çoktan tıkladı.',no:['Cevabı saldırgan yazdı: "Evet, gerçek." Parola artık onda.','','Parola saldırgana gitti. Onun hesabıyla herkese yeni e-postalar gönderiliyor.'],g:1,b:4},
-{t:'09.40',q:'Muhasebedeki bilgisayarda dosyalar açılmıyor. Ekranda para isteyen bir not var. İlk hamle?',o:['Ağ kablosunu çeker, Wi-Fi\'ı kapatır, bilgi işlemi ararım.','Dosyaları hemen USB belleğe kopyalarım.','Kapatıp açarım, belki düzelir.'],a:0,
- ok:'Bilgisayar ağdan koptu, yayılma yavaşladı. Cihaz açık kaldığı için izler de duruyor.',no:['','USB belleğe zararlı da kopyalandı. Bellek takıldığı her bilgisayara taşıdı.','Yeniden açılınca zararlı yazılım kaldığı yerden devam etti, izlerin bir kısmı da silindi.'],g:1,b:4},
-{t:'10.30',q:'Saldırgan yazdı: "Kimseye söylemeyin, parayı bugün gönderin." Müdür size bakıyor.',o:['Ödeyelim, iş dursun istemeyiz.','Duyulmasın, kendi aramızda çözelim.','Yöneticilere ve yetkililere bildirelim, yedekten dönelim.'],a:2,
- ok:'Doğru. Kişisel veri sızdıysa KVKK\'ya en geç 72 saat içinde bildirim de gerekir.',no:['Para gitti, dosyaların geri geleceğinin garantisi yok. Kurum artık "ödeyen" listesinde.','Saat işliyor. Kimse uyarılmadığı için diğer birimler de tıklamaya devam etti.',''],g:0,b:3},
-{t:'Ertesi gün',q:'Kurum toparlanıyor. Bir daha yaşanmaması için ilk iş?',o:['Herkese aynı, çok güçlü parolayı verelim.','İki adımlı doğrulama, çevrimdışı yedek ve düzenli eğitim.','E-posta kullanımını yasaklayalım.'],a:1,
- ok:'Parola çalınsa bile kapı açılmaz, dosya gitse bile yedek durur, insan da ne yapacağını bilir.',no:['Bir kişi kaptırınca bütün kurumun kapısı açılır.','','İş durur, insanlar kendi kişisel hesaplarını kullanmaya başlar. Risk büyür.'],g:0,b:2}];
-const RM=[['Gişe',30,30,300,170],['Muhasebe',350,30,300,170],['İnsan kaynakları',30,220,300,170],['Müdürlük',350,220,300,170]];
-const PCs=[];RM.forEach((r,i)=>[[75,75],[215,75],[75,132],[215,132]].forEach(p=>PCs.push([r[1]+p[0]+5,r[2]+p[1]-4,i])));
-const ORD=[5,4,7,1,6,0,9,3,12,8,2,13,10,11,14,15];
-const el=$('sim');let bad=0,si=-1,found=new Set(),tm=[];
-const floor=()=>'<div class="flo"><svg viewBox="0 0 680 420"><g id="lks"></g>'+RM.map(r=>'<rect x="'+r[1]+'" y="'+r[2]+'" width="'+r[3]+'" height="'+r[4]+'" rx="14" fill="none" stroke="#243446" stroke-width="2"/><text x="'+(r[1]+16)+'" y="'+(r[2]+28)+'" fill="#7E93A8" font-family="Inter" font-size="15" font-weight="600">'+r[0]+'</text>').join('')+PCs.map((p,i)=>'<g class="pc-g" data-i="'+i+'"><circle class="rp" cx="'+p[0]+'" cy="'+p[1]+'" r="8"/><rect class="pc-d" x="'+(p[0]-34)+'" y="'+(p[1]-20)+'" width="68" height="40" rx="8"/><rect class="pc-s" x="'+(p[0]-20)+'" y="'+(p[1]-12)+'" width="40" height="22" rx="4"/></g>').join('')+'</svg></div>';
-const head=(t,m)=>'<div class="smh"><span class="smc">'+t+'</span><span class="smt">'+m+'</span><span class="sms" id="sms"><b id="smn">'+bad+' / 16</b>etkilenen bilgisayar</span></div>';
-const paint=()=>{ORD.slice(0,bad).forEach(i=>el.querySelector('.pc-g[data-i="'+i+'"]').classList.add('bad'));$('smn').textContent=bad+' / 16';$('sms').classList.toggle('hot',bad>0)};
-const infect=n=>{const from=bad;const to=Math.min(16,bad+n);for(let k=from;k<to;k++)tm.push(setTimeout(()=>{const i=ORD[k],p=PCs[i];if(k>0){const q=PCs[ORD[Math.max(0,k-1-(k%2))]];const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',q[0]);l.setAttribute('y1',q[1]);l.setAttribute('x2',p[0]);l.setAttribute('y2',p[1]);l.setAttribute('class','lnk go');const L=el.querySelector('#lks');if(L)L.appendChild(l)}bad=k+1;paint()},350+(k-from)*420));return (to-from)*420+500};
-const mail=()=>{tm.forEach(clearTimeout);tm=[];bad=0;si=-1;found=new Set();
-el.innerHTML=head('09.14','Bu e-postada beş uyarı işareti var. Bulun.')+'<div class="smb"><div class="sml"><div class="mh"><span>Kimden</span><span><span class="clu" data-c="0">Bilgi İşlem &lt;bilgiislem@kurumnet-dest3k.com&gt;</span></span><span>Konu</span><b>Parolanızın süresi doldu</b></div><p><span class="clu" data-c="1">Sayın Personel,</span></p><p>Kurum hesabınızın parolası bugün sona eriyor. <span class="clu" data-c="2">Saat 10.00\'a kadar yenilemezseniz hesabınız kapatılacaktır.</span></p><p>Yenilemek için: <span class="clu lk" data-c="3">kurumnet-dest3k.com/parola</span></p><p>Ayrıntılar ekteki kılavuzda yer almaktadır.</p><p class="clu att" data-c="4">Parola_Kilavuzu.pdf.exe</p><p style="color:#5B6B7A">Bilgi İşlem Müdürlüğü</p></div><div class="smp"><ul class="cls">'+CL.map((c,i)=>'<li data-l="'+i+'">'+(i+1)+'</li>').join('')+'</ul><button class="smg" id="smgo">Devam</button></div></div>';
-el.querySelectorAll('.clu').forEach(c=>c.onclick=()=>{const i=+c.dataset.c;if(found.has(i))return;found.add(i);c.classList.add('f');const l=el.querySelector('li[data-l="'+(found.size-1)+'"]');l.className='f';l.textContent=CL[i][0];if(found.size===5)$('smgo').textContent='Saldırı başlıyor'});
-$('smgo').onclick=()=>stage2(0)};
-const stage2=i=>{si=i;const s=ST[i];el.innerHTML=head(s.t,'Karar '+(i+1)+' / 4')+'<div class="smb">'+floor()+'<div class="smp"><p class="smq">'+esc(s.q)+'</p>'+s.o.map((o,k)=>'<button class="smo" data-k="'+k+'">'+esc(o)+'</button>').join('')+'<div id="smx"></div></div></div>';paint();
-el.querySelectorAll('.smo').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===s.a;el.querySelectorAll('.smo').forEach(x=>{x.disabled=true;if(+x.dataset.k===s.a)x.classList.add('ok')});b.classList.add('pk');if(!ok)b.classList.add('no');const w=infect(ok?s.g:s.b);
-el.querySelectorAll('.smo').forEach(x=>{if(!x.classList.contains('pk')&&!x.classList.contains('ok'))x.style.display='none'});
-$('smx').innerHTML='<div class="smr fade '+(ok?'ok':'no')+'"><b>'+(ok?'Doğru hamle':'Yanlış hamle')+'</b>'+esc(ok?s.ok:s.no[k])+'</div>';
-tm.push(setTimeout(()=>{const g=document.createElement('button');g.className='smg fade';g.textContent=i<3?'Sonraki karar':'Sonucu gör';g.onclick=()=>i<3?stage2(i+1):end();$('smx').parentNode.appendChild(g)},Math.max(700,w)))})};
-const end=()=>{const e=bad<=3?['Kurumu kurtardınız.','Biri tıkladı ama kurum ayakta kaldı. Farkı antivirüs değil, doğru kişiyi arayan insan yarattı.']:bad<=9?['Yaralı atlattınız.','Kurumun bir kısmı durdu. Tek bir doğru telefon, zararın çoğunu önlerdi.']:['Kurum durdu.','Bütün bunlar tek bir tıkla başladı. Baştan alın, bu kez farklı karar verin.'];el.innerHTML=head('Sonuç','Bir e-postadan buraya')+'<div class="smb" style="grid-template-columns:1fr">'+floor().replace('<svg ','<svg preserveAspectRatio="xMaxYMid meet" ')+'</div>';paint();const o=document.createElement('div');o.className='enda';o.innerHTML='<h3>'+e[0]+'</h3><p>'+e[1]+'</p><button class="smg">Baştan oyna</button>';o.querySelector('button').onclick=mail;tm.push(setTimeout(()=>el.querySelector('.flo').appendChild(o),900))};
-mail();
-}
+/* common topic */
+const TP=['Uzaktan çalışma kalıcı mı?','Kötü giden bir toplantı nasıl kurtarılır?','Dört kuşak aynı ofiste nasıl anlaşır?','Bir kurumun itibarı bir günde nasıl çöker?','İş görüşmesinde ilk beş dakika','Buharkent\'e bir yatırımcı nasıl çağrılır?'];
+const tpS=i=>{const b=[...$('tps').children];$('tps').classList.toggle('sel',i>=0);b.forEach((x,j)=>x.classList.toggle('on',j===i));LS.set('d2_tp',i);$('swT').textContent=i>=0?TP[i]:'Sunumunuzu hazırlayın'};
+$('tps').innerHTML=TP.map((t,i)=>'<button data-i="'+i+'">'+esc(t)+'</button>').join('');
+$('tps').onclick=e=>{const b=e.target.closest('button');if(b)tpS(b.classList.contains('on')?-1:+b.dataset.i)};
+{const v=LS.get('d2_tp');tpS(v===null||v===undefined||v===''?-1:+v)}
 
-/* journey + slot machine */
+/* two minutes on stage */
+{let t=null,left=120;const cd=$('cd'),draw=()=>{cd.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');cd.classList.toggle('run',!!t);cd.classList.toggle('end',left===0)};
+cd.onclick=()=>{if(t){clearInterval(t);t=null;left=120}else{left=120;const end=Date.now()+120000;t=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){clearInterval(t);t=null}draw()},250)}draw()}}
+
 $('jlock').onclick=()=>$('jlock').classList.toggle('open');
-const SL=[['Kâğıtsız ofis','Siber saldırılar','Zaman yönetimi','Uzaktan çalışma','KVKK','Buharkent'],['Yeni işe başlayan birine','Yatırımcıya','Dedenize','Jüri üyelerine','Zor bir müşteriye','Hiç vakti olmayan müdüre'],['Haber spikeri gibi','Tek bir soruyla başlayarak','Reklam filmi gibi','Hiç slayt kullanmadan','Bir hikâyeyle','Sadece üç cümleyle']];
-const rs=[...document.querySelectorAll('.rs')];rs.forEach((r,i)=>r.innerHTML='<div>'+['Ne?','Kime?','Nasıl?'][i]+'</div>');
-let slB=false;
-$('slgo').onclick=()=>{if(slB)return;slB=true;const pick=SL.map(l=>l[Math.floor(Math.random()*l.length)]);rs.forEach((r,i)=>{const seq=[r.lastElementChild.textContent];for(let k=0;k<14+i*6;k++)seq.push(SL[i][(k*5+Math.floor(Math.random()*3))%SL[i].length]);seq.push(pick[i]);r.style.transition='none';r.style.transform='none';r.innerHTML=seq.map(x=>'<div>'+esc(x)+'</div>').join('');void r.offsetHeight;r.style.transition='transform '+(1.8+i*.7)+'s cubic-bezier(.12,.75,.15,1)';r.style.transform='translateY(-'+(seq.length-1)*210+'px)'});setTimeout(()=>{slB=false;$('slgo').textContent='Bir daha'},3300)};
 
-
+/* one sentence, three deliveries: [text, class, pause before next in ms] */
+const VO=[['Geçen yıl',''],['on müşterimizden',''],['üçünü','k'],['kaybettik.',''],null,['Bu yıl',''],['tek birini bile','k k2'],['kaybetmeyeceğiz.','']];
+const VT=[[60,60,60,60,60,60,60,60],[650,650,900,1500,0,900,900,0],[250,350,900,1300,0,500,1000,0]];
+let voT=[];
+const voP=m=>{voT.forEach(clearTimeout);voT=[];const el=$('vo');el.className='vo r in '+['flat','pau','str'][m];el.innerHTML=VO.map(w=>w?'<span class="'+w[1]+'">'+w[0]+'</span>':(m?'<i class="br"></i>':'')).join('');[...$('vob').children].forEach((b,i)=>b.classList.toggle('on',i===m));let t=300;const sp=[...el.querySelectorAll('span')];let n=0;VO.forEach((w,i)=>{if(!w)return;const x=sp[n++];voT.push(setTimeout(()=>x.classList.add('s'),t));t+=VT[m][i]})};
+[...$('vob').children].forEach((b,i)=>b.onclick=()=>voP(i));
 /* hallucination reveal */
 const hal=$('hal');$('hgo').onclick=()=>{hal.classList.toggle('rev');$('hgo').textContent=hal.classList.contains('rev')?'Gizle':'Doğrusunu göster'};$('hbad').onclick=()=>$('hgo').click();
 
@@ -810,7 +739,7 @@ const hal=$('hal');$('hgo').onclick=()=>{hal.classList.toggle('rev');$('hgo').te
 let swT=null,swStart=0,swAcc=+(LS.get('d2_sw')||0);
 const swFmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const swNow=()=>swAcc+(swT?Date.now()-swStart:0);
-const swR=()=>{const ms=swNow();$('swd').textContent=swFmt(ms);const tg=Math.max(1,+$('swtg').value||30)*60000;$('swbar').style.width=Math.min(100,ms/tg*100)+'%';$('swd').classList.toggle('run',!!swT)};
+const swR=()=>{const ms=swNow();$('swd').textContent=swFmt(ms);const tg=Math.max(1,+$('swtg').value||25)*60000;$('swbar').style.width=Math.min(100,ms/tg*100)+'%';$('swd').classList.toggle('run',!!swT)};
 $('swgo').onclick=()=>{if(swT){swAcc=swNow();clearInterval(swT);swT=null;$('swgo').textContent='Devam et';LS.set('d2_sw',swAcc)}else{swStart=Date.now();swT=setInterval(()=>{swR();LS.set('d2_sw',swNow())},250);$('swgo').textContent='Duraklat'}swR()};
 $('swrs').onclick=()=>{clearInterval(swT);swT=null;swAcc=0;LS.set('d2_sw',0);$('swgo').textContent='Başlat';swR()};
 $('swtg').oninput=swR;swR();if(swAcc)$('swgo').textContent='Devam et';
@@ -818,12 +747,12 @@ const stp=[...$('stp5').children];const stpSet=n=>{stp.forEach((b,i)=>{b.classLi
 $('stp5').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;stpSet(b.classList.contains('now')?i+1:i)};stpSet(+(LS.get('d2_stp')||0));
 
 /* compare */
-const cmpR=()=>{const m=+$('im').value||0,a=+$('ia').value||0;LS.set('d2_im',$('im').value);LS.set('d2_ia',$('ia').value);const mx=Math.max(m,a,1);const bm=$('bm'),ba=$('ba');bm.style.width=(m/mx*100)+'%';ba.style.width=(a/mx*100)+'%';bm.textContent=m?m+' dk':'';ba.textContent=a?a+' dk':'';const p=m&&a?Math.round((m-a)/m*100):0;$('pct').textContent=(p<0?'+%':'%')+Math.abs(p);$('pct').nextElementSibling.textContent=p<0?'daha fazla süre':'daha az süre';$('cmpTxt').innerHTML=m&&a?(p>0?'Yapay zekâyla aynı sunumu <b>'+(m-a)+' dakika</b> daha kısa sürede hazırladınız.':'Yapay zekâyla hazırlamak bu kez daha uzun sürdü. Neden?'):'Ortalama süreleri sağdaki kutulara yazın.'};
+const cmpR=()=>{const m=+$('im').value||0,a=+$('ia').value||0;LS.set('d2_im',$('im').value);LS.set('d2_ia',$('ia').value);const mx=Math.max(m,a,1);const bm=$('bm'),ba=$('ba');bm.style.width=(m/mx*100)+'%';ba.style.width=(a/mx*100)+'%';bm.textContent=m?m+' dk':'';ba.textContent=a?a+' dk':'';const p=m&&a?Math.round((m-a)/m*100):0;$('pct').textContent=(p<0?'+%':'%')+Math.abs(p);$('pct').nextElementSibling.textContent=p<0?'daha fazla süre':'daha az süre';$('cmpTxt').innerHTML=m&&a?(p>0?'Bugün <b>'+(m-a)+' dakika</b> daha kısa sürede hazırladınız.':'Bugün daha uzun sürdü. Neden?'):'Ortalama süreleri sağdaki kutulara yazın.'};
 $('im').value=LS.get('d2_im')||'70';$('ia').value=LS.get('d2_ia')||'';$('im').oninput=cmpR;$('ia').oninput=cmpR;
 [$('im'),$('ia'),$('swtg')].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')el.blur()}));
 
 /* on enter */
-const onEnter=s=>{if(s.contains($('bm'))){$('bm').style.width='0';$('ba').style.width='0';setTimeout(cmpR,450)}if(s.contains($('hal'))){hal.classList.remove('rev');$('hgo').textContent='Doğrusunu göster'}if(s.contains($('jr'))){const a=$('ia').value;$('jv1').textContent=($('im').value||70)+' dk';$('jv2').textContent=a?a+' dk':'Süre bugün belli oluyor';$('jlock').classList.remove('open')}};
+const onEnter=s=>{if(s.contains($('bm'))){$('bm').style.width='0';$('ba').style.width='0';setTimeout(cmpR,450)}if(s.contains($('hal'))){hal.classList.remove('rev');$('hgo').textContent='Doğrusunu göster'}if(s.contains($('vo')))setTimeout(()=>voP(0),500);if(s.contains($('jr'))){const a=$('ia').value;$('jv1').textContent=($('im').value||70)+' dk';$('jv2').textContent=a?a+' dk':'Süre bugün belli oluyor';$('jlock').classList.remove('open')}};
 
 const h=parseInt(location.hash.slice(1),10);
 show(h>0&&h<=S.length?h-1:0,1);
