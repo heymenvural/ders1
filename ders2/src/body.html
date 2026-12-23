@@ -137,6 +137,52 @@
 .lab .card h3{font-size:21px}
 .formbox{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:var(--ink);color:#fff;font:600 17px Inter}
 .formbox b{font:800 20px "JetBrains Mono";color:#7FE0DA}
+
+/* tools */
+.tc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tcard{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -22px rgba(31,42,55,.4)}
+.tcard.bi{transform:translateY(30px) scale(.96)}.tcard.bi.in{transform:none}
+.tcard.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent),0 24px 46px -24px rgba(31,42,55,.45)}
+.th{display:flex;align-items:center;gap:12px}
+.tl{width:50px;height:50px;flex:none;border-radius:14px;background:var(--bg2);display:grid;place-items:center}
+.tl svg{width:30px;height:30px}
+.tl i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 17px Sora;color:#fff;background:#6E56CF}
+.th b{font:800 22px Sora;display:block;line-height:1.1}
+.th small{font:600 13px Inter;color:var(--mute)}
+.tcard dl{margin:0;display:flex;flex-direction:column;gap:4px}
+.tcard dt{font:700 11.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-top:6px}
+.tcard dd{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.tcard dd b,.tcard p b{color:var(--ink)}
+.tcard p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.tw{font-size:13.5px!important;color:var(--mute)!important;border-top:1px dashed var(--line);padding-top:10px;margin-top:auto!important}
+.scn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc{perspective:900px;height:178px;cursor:pointer}
+.sc .in2{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d}
+.sc.flip .in2{transform:rotateY(180deg)}
+.sc .fa,.sc .fb{position:absolute;inset:0;border-radius:18px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;gap:8px}
+.sc .fa{background:#fff;border:1px solid var(--line);box-shadow:0 12px 26px -20px rgba(31,42,55,.4)}
+.sc .fa b{font:700 17px/1.35 Sora;color:var(--ink)}
+.sc .fa span{margin-top:auto;font:600 12px Inter;color:var(--tq2);letter-spacing:.06em}
+.sc .fb{transform:rotateY(180deg);background:linear-gradient(135deg,var(--tq),#1E9C98);color:#fff}
+.sc:nth-child(even) .fb{background:linear-gradient(135deg,#F2786A,#D9564A)}
+.sc .fb b{font:800 24px Sora}
+.sc .fb p{margin:0;font-size:14.5px;line-height:1.45;opacity:.95}
+.cg3{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.grid3>div{padding:11px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px}
+.grid3 .gh{font:800 17px Sora;gap:8px;background:var(--bg2)}
+.grid3 .gh svg{width:22px;height:22px}
+.grid3 .gk{justify-content:flex-start;font-weight:700;color:var(--ink2)}
+.grid3 .gc{cursor:pointer;gap:3px;user-select:none}
+.grid3 .gc i{width:14px;height:14px;border-radius:4px;background:var(--bg2);display:block;transition:background .2s}
+.grid3 .gc i.on{background:var(--tq)}
+.grid3 .gt{font:800 24px Sora;border-bottom:0;background:#FCFAF6}
+.grid3 .gt.win{color:#fff;background:linear-gradient(135deg,var(--tq),var(--co))}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wcol{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.wcol.bi{transform:translateY(30px)}.wcol.bi.in{transform:none}
+.wcol ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16.5px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -182,15 +228,62 @@
 <p class="kick r">Bugünün planı</p>
 <h2 class="r">Önce birlikte, <span class="g">sonra kendi başınıza</span></h2>
 <div class="plan4">
-<div class="card r"><div class="bar"></div><small style="color:var(--tq2)">1. bölüm</small><p class="tm">İş akışı</p><p>Yapay zekâ bir sunumu beş adımda nasıl kurar?</p></div>
-<div class="card r"><div class="bar"></div><small style="color:#C98A14">2. bölüm</small><p class="tm">İyi istem</p><p>Yapay zekâya ne, nasıl söylenir?</p></div>
-<div class="card r"><div class="bar"></div><small style="color:var(--co2)">3. bölüm</small><p class="tm">Canlı demo</p><p>Bir sunumu baştan sona birlikte kuruyoruz.</p></div>
-<div class="card r"><div class="bar"></div><small style="color:var(--ink)">4. bölüm</small><p class="tm">Laboratuvar</p><p>Siz kendi konunuzu yapay zekâyla, süre tutarak hazırlıyorsunuz.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--tq2)">1. bölüm</small><p class="tm">Araçları tanı</p><p>ChatGPT, Claude, Gemini, Canva, Gamma: hangisi ne işe yarar?</p></div>
+<div class="card r"><div class="bar"></div><small style="color:#C98A14">2. bölüm</small><p class="tm">Karşılaştır</p><p>Aynı soruyu üç asistana soruyor, birlikte puanlıyoruz.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--co2)">3. bölüm</small><p class="tm">İstem ve tasarım</p><p>İyi istem yazmak ve taslağı slayta dökmenin üç yolu.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--ink)">4. bölüm</small><p class="tm">Laboratuvar</p><p>Kendi konunuzu yapay zekâyla, süre tutarak hazırlıyorsunuz.</p></div>
 </div>
 </section>
 
 <!-- SEC 01 -->
-<section class="slide sec"><div class="secn">01</div><p class="kick r">Bölüm 01</p><h2 class="r sech">Yapay zekâ bir sunumu nasıl kurar?</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Tek bir araç değil, birbirine bağlanan beş adım.</p><div class="secline"></div></section>
+<section class="slide sec"><div class="secn">01</div><p class="kick r">Bölüm 01</p><h2 class="r sech">Hangi yapay zekâ, ne için?</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Hepsi "yapay zekâ" ama hepsi aynı işi yapmıyor.</p><div class="secline"></div></section>
+
+<!-- T1 ASSISTANTS -->
+<section class="slide build">
+<p class="kick r">Sohbet asistanları</p>
+<h2 class="r">Üç büyük asistan, <span class="g">üç farklı güç</span></h2>
+<div class="tc3">
+<div class="tcard bi" style="--c:#10A37F"><div class="th"><span class="tl">{{L_chatgpt}}</span><div><b>ChatGPT</b><small>OpenAI</small></div></div>
+<dl><dt>Güçlü olduğu</dt><dd>Çok yönlü; metin, görsel üretimi ve sesli sohbet bir arada.</dd><dt>Sunumda</dt><dd>Fikir ve başlık bulma, slayt görselleri, sesli prova.</dd><dt>Dikkat</dt><dd>Ücretsiz sürümde kullanım sınırı var.</dd></dl></div>
+<div class="tcard bi" style="--c:#D97757"><div class="th"><span class="tl">{{L_claude}}</span><div><b>Claude</b><small>Anthropic</small></div></div>
+<dl><dt>Güçlü olduğu</dt><dd>Uzun ve doğal metin yazma, uzun belgeleri okuma, kodla sayfa üretme.</dd><dt>Sunumda</dt><dd>Konuşma metni, sunum taslağı, animasyonlu HTML sunum.</dd><dt>Dikkat</dt><dd>Görsel üretmez; görseli başka araçla yaparsınız.</dd></dl></div>
+<div class="tcard bi" style="--c:#4285F4"><div class="th"><span class="tl">{{L_gemini}}</span><div><b>Gemini</b><small>Google</small></div></div>
+<dl><dt>Güçlü olduğu</dt><dd>Google araması ve Google hesabınızla (Drive, Gmail, Slaytlar) bağlantı.</dd><dt>Sunumda</dt><dd>Güncel araştırma, görsel üretimi, Google Slaytlar içinde destek.</dd><dt>Dikkat</dt><dd>Bulduğu bilginin kaynağını mutlaka açıp kontrol edin.</dd></dl></div>
+</div>
+</section>
+
+<!-- T2 PRESENTATION TOOLS -->
+<section class="slide build">
+<p class="kick r">Sunum araçları</p>
+<h2 class="r">Metinden <span class="g">slayta</span></h2>
+<div class="tc4">
+<div class="tcard bi" style="--c:#6E56CF"><div class="th"><span class="tl"><i>G</i></span><div><b>Gamma</b><small>Metinden sunum</small></div></div><p>Bir konu ya da metin verirsiniz, <b>tüm sunumu dakikalar içinde</b> tasarlar.</p><p class="tw">Ücretsiz sürümde kredi sınırlı, paylaşımda marka işareti çıkar.</p></div>
+<div class="tcard bi" style="--c:#00C4CC"><div class="th"><span class="tl" style="color:#00C4CC">{{L_canva}}</span><div><b>Canva</b><small>Magic Design</small></div></div><p>Hazır şablonlar ve yapay zekâyla düzen; <b>tasarım tamamen sizin kontrolünüzde.</b></p><p class="tw">Yapay zekâ çıktısı yine de elle düzenleme ister.</p></div>
+<div class="tcard bi" style="--c:#B7472A"><div class="th"><span class="tl" style="color:#B7472A">{{L_powerpoint}}</span><div><b>PowerPoint</b><small>Copilot</small></div></div><p>Kurumlarda en yaygın program; Copilot ile <b>PowerPoint'in içinde</b> taslak ve düzen.</p><p class="tw">Copilot özelliklerinin çoğu ücretli lisans ister.</p></div>
+<div class="tcard bi" style="--c:#4285F4"><div class="th"><span class="tl">{{L_gemini}}</span><div><b>Google Slaytlar</b><small>Gemini</small></div></div><p>Google hesabıyla ücretsiz; <b>ortak çalışma</b> için ideal, Gemini ile görsel ve metin desteği.</p><p class="tw">Yapay zekâ özellikleri hesabınızın türüne göre değişir.</p></div>
+</div>
+</section>
+
+<!-- T3 SOURCE IMAGE VOICE -->
+<section class="slide build">
+<p class="kick r">Kaynak, görsel, ses</p>
+<h2 class="r">Sunumu <span class="g">güçlendiren</span> araçlar</h2>
+<div class="tc3">
+<div class="tcard bi" style="--c:#1F2A37"><div class="th"><span class="tl">{{L_notebooklm}}</span><div><b>NotebookLM</b><small>Google</small></div></div>
+<dl><dt>Ne yapar?</dt><dd><b>Sadece sizin verdiğiniz kaynaklardan</b> cevap verir ve kaynağını gösterir.</dd><dt>Sunumda</dt><dd>PDF ve sayfalardan özet; sesli özet, video özet ve hazır slayt seti.</dd></dl></div>
+<div class="tcard bi" style="--c:#E9A93A"><div class="th"><span class="tl">{{L_chatgpt}}</span><div><b>Görsel üretimi</b><small>ChatGPT · Gemini</small></div></div>
+<dl><dt>Ne yapar?</dt><dd>Yazdığınız tarife göre <b>size özel görsel</b> üretir.</dd><dt>Sunumda</dt><dd>Her slayta tek, güçlü bir görsel. Yazıyı görsele değil, slayta koyun.</dd></dl></div>
+<div class="tcard bi" style="--c:#8C7BC2"><div class="th"><span class="tl">{{L_elevenlabs}}</span><div><b>ElevenLabs</b><small>Seslendirme</small></div></div>
+<dl><dt>Ne yapar?</dt><dd>Metni <b>doğal bir insan sesiyle</b> okur.</dd><dt>Sunumda</dt><dd>Video sunumlara seslendirme, kendi konuşmanızı dinleyerek prova.</dd></dl></div>
+</div>
+</section>
+
+<!-- T4 SCENARIOS -->
+<section class="slide">
+<p class="kick r">Hangi işe hangi araç?</p>
+<h2 class="r">Siz olsanız <span class="g">hangisini açardınız?</span></h2>
+<div class="scn r" id="scn"></div>
+</section>
 
 <!-- 6 PIPELINE -->
 <section class="slide build">
@@ -205,18 +298,34 @@
 </div>
 </section>
 
-<!-- SEC 02 -->
-<section class="slide sec"><div class="secn">02</div><p class="kick r">Bölüm 02</p><h2 class="r sech">İyi bir istem yazmak</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Yapay zekâdan aldığınız cevap, sorduğunuz soru kadar iyidir.</p><div class="secline"></div></section>
 
-<!-- 8 BAD VS GOOD -->
-<section class="slide build">
-<p class="kick r">Aynı konu, iki istem</p>
-<h2 class="r">Neden biri işe yarar, <span class="g">diğeri yaramaz?</span></h2>
-<div class="pc">
-<div class="pcb bad r"><span class="tg">Zayıf istem</span><pre class="pq">Kâğıtsız ofis hakkında sunum yap.</pre><div class="out bi"><b>Sonuç:</b> 12 slayt, her slaytta 8 madde, kime anlatıldığı belli değil, kaynaksız rakamlar.</div></div>
-<div class="pcb good r"><span class="tg">Güçlü istem</span><pre class="pq"><em>Sen deneyimli bir sunum tasarımcısısın.</em> Büro Yönetimi öğrencilerine "kâğıtsız ofis" anlatan <em>6 slaytlık</em> bir sunum taslağı hazırla. Her slaytta <em>en fazla 3 madde</em> ve konuşmacı notu olsun. <em>Soruyla aç.</em> Emin olmadığın bilgiyi işaretle.</pre><div class="out bi"><b>Sonuç:</b> 6 sade slayt, hedef kitleye uygun dil, konuşmacı notları hazır, şüpheli bilgiler işaretli.</div></div>
+
+<!-- SEC 02 -->
+<section class="slide sec"><div class="secn">02</div><p class="kick r">Bölüm 02</p><h2 class="r sech">Aynı istem, üç asistan</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Aynı soruyu üçüne de soruyoruz, sonuçları birlikte puanlıyoruz.</p><div class="secline"></div></section>
+
+<!-- T5 COMPARE GRID -->
+<section class="slide">
+<p class="kick r">Canlı karşılaştırma</p>
+<h2 class="r">Hangisi <span class="g">daha iyi cevap verdi?</span></h2>
+<div class="cg3 r">
+<div class="cpw"><pre class="pq" id="cmpP" style="font-size:14.5px">Sen deneyimli bir sunum tasarımcısısın. "Dijital dönüşüm ve kâğıtsız ofis" konusunda, Büro Yönetimi bölümündeki üniversite öğrencilerine yönelik 5 slaytlık bir sunum taslağı hazırla. Her slayt için en fazla 6 kelimelik bir başlık ve en fazla 3 kısa madde yaz. İlk slayt bir soruyla açılsın. Kaynaksız rakam verme. Türkçe yaz.</pre><button class="cpb" data-copy="cmpP">Kopyala</button><p class="edhint" style="margin-top:8px">Hücrelere tıklayarak 1–5 arası puan verin.</p></div>
+<div class="grid3" id="grid3"></div>
 </div>
 </section>
+
+<!-- T6 TAKEAWAY -->
+<section class="slide">
+<p class="kick r">Sonuç</p>
+<h2 class="r">Tek bir "en iyi" yok, <span class="g">işe uygun olan var</span></h2>
+<div class="row c3">
+<div class="card r"><div class="bar"></div><span class="num">1</span><h3>Birini iyi öğrenin</h3><p>Her aracı yüzeysel bilmek yerine bir asistanı derinlemesine kullanmayı öğrenin.</p></div>
+<div class="card r"><div class="bar"></div><span class="num">2</span><h3>Araçları zincirleyin</h3><p>Kaynağı NotebookLM'de, metni asistanda, tasarımı Gamma ya da Canva'da yapın.</p></div>
+<div class="card r"><div class="bar"></div><span class="num">3</span><h3>Karşılaştırın</h3><p>Önemli bir işte aynı soruyu iki araca sorun; farklı cevaplar hatayı yakalatır.</p></div>
+</div>
+</section>
+
+<!-- SEC 03 -->
+<section class="slide sec"><div class="secn">03</div><p class="kick r">Bölüm 03</p><h2 class="r sech">İyi bir istem yazmak</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Hangi aracı seçerseniz seçin, cevap sorduğunuz soru kadar iyidir.</p><div class="secline"></div></section>
 
 <!-- 9 FORMULA -->
 <section class="slide build">
@@ -232,6 +341,7 @@
 </div>
 </section>
 
+
 <!-- 10 BUILDER -->
 <section class="slide">
 <p class="kick r">Birlikte kuralım</p>
@@ -246,70 +356,24 @@
 </div>
 </section>
 
-<!-- SEC 03 -->
-<section class="slide sec"><div class="secn">03</div><p class="kick r">Bölüm 03</p><h2 class="r sech">Canlı demo</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Konu: Dijital dönüşüm ve kâğıtsız ofis. Beş adımı birlikte yapıyoruz.</p><div class="secline"></div></section>
 
-<!-- 12 STEP 1 -->
-<section class="slide" style="--c:#2BB5B0">
-<div class="ds">
-<div class="dsl r"><span class="dsn">01</span><h2>Kaynak</h2><div class="lgs"><span class="lg2">{{L_notebooklm}}NotebookLM</span></div></div>
-<div class="dsr r">
-<ul class="todo"><li data-n="1">Yeni bir not defteri aç, <b>2–3 güvenilir kaynak</b> ekle (web sayfası, PDF).</li><li data-n="2">Aşağıdaki istemi yapıştır.</li><li data-n="3">Çıktıyı kopyala, bir sonraki adımda kullanacağız.</li></ul>
-<div class="cpw"><pre class="pq" id="p1">Bu kaynaklara dayanarak kâğıtsız ofisin bir kurum için en önemli 5 faydasını ve 3 zorluğunu madde madde çıkar. Her maddenin hangi kaynaktan geldiğini belirt.</pre><button class="cpb" data-copy="p1">Kopyala</button></div>
-<p class="tipline"><b>Neden NotebookLM?</b> Sadece sizin verdiğiniz kaynaklardan cevap verir ve her bilginin kaynağını gösterir.</p>
-</div>
-</div>
-</section>
 
-<!-- 13 STEP 2 -->
-<section class="slide" style="--c:#5FB89A">
-<div class="ds">
-<div class="dsl r"><span class="dsn">02</span><h2>Metin</h2><div class="lgs"><span class="lg2">{{L_claude}}Claude</span><span class="lg2">{{L_chatgpt}}ChatGPT</span></div></div>
-<div class="dsr r">
-<div class="cpw"><pre class="pq" id="p2" style="font-size:15px">Sen deneyimli bir sunum tasarımcısısın. Konu: Dijital dönüşüm ve kâğıtsız ofis. Kitle: Büro Yönetimi bölümündeki üniversite öğrencileri. Aşağıdaki notlarla 6 slaytlık bir sunum taslağı hazırla. Her slayt için en fazla 6 kelimelik bir başlık, en fazla 3 kısa madde ve 2–3 cümlelik konuşmacı notu yaz. İlk slayt bir soruyla açılsın, son slayt akılda kalacak tek bir cümleyle bitsin. Emin olmadığın bilgiyi [kontrol et] diye işaretle.
-Notlar: (NotebookLM çıktısını buraya yapıştır)</pre><button class="cpb" data-copy="p2">Kopyala</button></div>
-<p class="tipline"><b>İkinci tur:</b> Çıktı uzun mu? "Daha sade yaz, her maddeyi 6 kelimeye indir" deyin. İlk çıktı bir taslaktır.</p>
-</div>
-</div>
-</section>
+<!-- SEC 04 -->
+<section class="slide sec"><div class="secn">04</div><p class="kick r">Bölüm 04</p><h2 class="r sech">Taslaktan slayta: üç yol</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Aynı taslak, üç farklı sunum aracında.</p><div class="secline"></div></section>
 
-<!-- 14 STEP 3 -->
-<section class="slide" style="--c:#E9A93A">
-<div class="ds">
-<div class="dsl r"><span class="dsn">03</span><h2>Görsel</h2><div class="lgs"><span class="lg2">{{L_chatgpt}}ChatGPT</span><span class="lg2">{{L_gemini}}Gemini</span></div></div>
-<div class="dsr r">
-<p style="font:700 18px Sora;margin:0">Görsel istemi = <span class="g">konu + ortam + stil + renk + oran + "yazı olmasın"</span></p>
-<div class="cpw"><pre class="pq" id="p3">Modern bir ofiste bilgisayar başında çalışan genç bir çalışan, masada hiç kâğıt yok. Aydınlık ve sade; turkuaz ve krem tonları. Gerçekçi fotoğraf, 16:9 yatay. Görselde yazı olmasın.</pre><button class="cpb" data-copy="p3">Kopyala</button></div>
-<p class="tipline"><b>Dikkat:</b> Gerçek kişilerin ya da markaların görselini üretmeyin. Yapay zekâ görsellerindeki yazılar çoğu zaman bozuk çıkar; yazıyı slayta siz ekleyin.</p>
-</div>
-</div>
-</section>
-
-<!-- 15 STEP 4 -->
-<section class="slide" style="--c:#F2786A">
-<div class="ds">
-<div class="dsl r"><span class="dsn">04</span><h2>Slayt</h2><div class="lgs"><span class="lg2"><i>G</i>Gamma</span><span class="lg2">{{L_canva}}Canva</span><span class="lg2">{{L_claude}}Claude</span></div></div>
-<div class="dsr r">
-<ul class="todo"><li data-n="A"><b>Gamma:</b> "Metinden oluştur"a 2. adımın taslağını yapıştır, temayı seç.</li><li data-n="B"><b>Canva:</b> Sunum şablonu seç, başlık ve maddeleri yerleştir, görselleri yükle.</li><li data-n="C"><b>Claude:</b> Taslağı animasyonlu bir HTML sunumuna çevirt (bu dersin sunumu böyle hazırlandı).</li></ul>
-<div class="cpw"><pre class="pq" id="p4">Bu taslağı tek dosyalık, animasyonlu bir HTML sunumuna çevir. Açık renkli ve sade olsun, her slaytta büyük bir başlık olsun, ok tuşlarıyla ilerlesin.</pre><button class="cpb" data-copy="p4">Kopyala</button></div>
-</div>
-</div>
-</section>
-
-<!-- 16 STEP 5 -->
-<section class="slide" style="--c:#8C7BC2">
-<div class="ds">
-<div class="dsl r"><span class="dsn">05</span><h2>Ses</h2><div class="lgs"><span class="lg2">{{L_elevenlabs}}ElevenLabs</span><span class="lg2">{{L_notebooklm}}NotebookLM</span></div></div>
-<div class="dsr r">
-<ul class="todo"><li data-n="1"><b>ElevenLabs:</b> Konuşmacı notlarını yapıştır, bir ses seç, dinle. Video sunumlar için seslendirme hazır.</li><li data-n="2"><b>NotebookLM:</b> "Sesli Özet" ile konunuzu iki kişinin sohbeti gibi dinleyin; prova öncesi konuyu oturtmak için ideal.</li></ul>
-<p class="tipline"><b>İsteğe bağlı adım.</b> Bu hafta zorunlu değil; 3. haftada sunum provasında kullanacağız.</p>
-<p class="tipline"><b>Unutmayın:</b> Kendi sesinizi ya da başkasının sesini izinsiz kopyalamayın.</p>
-</div>
+<!-- T7 THREE WAYS -->
+<section class="slide build">
+<p class="kick r">Canlı demo</p>
+<h2 class="r">Aynı taslağı <span class="g">üç araçta deneyelim</span></h2>
+<div class="w3">
+<div class="wcol bi" style="--c:#6E56CF"><div class="th"><span class="tl"><i>G</i></span><div><b>Gamma</b><small>En hızlı yol</small></div></div><ol><li>"Oluştur" &gt; "Metni yapıştır"</li><li>Asistanın taslağını yapıştır</li><li>Tema seç, "Oluştur"a bas</li></ol><p class="tw">Tasarım hazır; metni sadeleştirin.</p></div>
+<div class="wcol bi" style="--c:#00C4CC"><div class="th"><span class="tl" style="color:#00C4CC">{{L_canva}}</span><div><b>Canva</b><small>En esnek yol</small></div></div><ol><li>"Sunum" şablonu seç</li><li>Başlık ve maddeleri yerleştir</li><li>Görselleri yükle, renkleri ayarla</li></ol><p class="tw">Daha uzun sürer, kontrol sizdedir.</p></div>
+<div class="wcol bi" style="--c:#1F2A37"><div class="th"><span class="tl">{{L_notebooklm}}</span><div><b>NotebookLM</b><small>Kaynaktan yol</small></div></div><ol><li>Kaynaklarını ekle</li><li>Stüdyo'dan "Slayt Seti"ni seç</li><li>Çıkan slaytları gözden geçir</li></ol><p class="tw">Her bilgi sizin kaynağınıza dayanır.</p></div>
 </div>
 </section>
 
 <!-- SEC 04 -->
-<section class="slide sec"><div class="secn">04</div><p class="kick r">Bölüm 04</p><h2 class="r sech">Yapay zekâya güvenmeden önce</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Hızlıdır, kendinden emindir ve bazen yanılır.</p><div class="secline"></div></section>
+<section class="slide sec"><div class="secn">05</div><p class="kick r">Bölüm 05</p><h2 class="r sech">Yapay zekâya güvenmeden önce</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Hızlıdır, kendinden emindir ve bazen yanılır.</p><div class="secline"></div></section>
 
 <!-- 18 HALLUCINATION -->
 <section class="slide">
@@ -336,7 +400,7 @@ Notlar: (NotebookLM çıktısını buraya yapıştır)</pre><button class="cpb" 
 </section>
 
 <!-- SEC 05 -->
-<section class="slide sec"><div class="secn">05</div><p class="kick r">Bölüm 05</p><h2 class="r sech">Laboratuvar: aynı konu, yapay zekâyla</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Geçen haftaki sunumunuzu şimdi yeniden hazırlıyorsunuz.</p><div class="secline"></div></section>
+<section class="slide sec"><div class="secn">06</div><p class="kick r">Bölüm 06</p><h2 class="r sech">Laboratuvar: aynı konu, yapay zekâyla</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Geçen haftaki sunumunuzu şimdi yeniden hazırlıyorsunuz.</p><div class="secline"></div></section>
 
 <!-- 21 LAB RULES -->
 <section class="slide">
@@ -398,11 +462,11 @@ Notlar: (NotebookLM çıktısını buraya yapıştır)</pre><button class="cpb" 
 <!-- 25 NEXT -->
 <section class="slide">
 <p class="kick r">Gelecek hafta</p>
-<h2 class="r" style="font-size:58px">Hazırladınız. <span class="g">Şimdi sunacaksınız.</span></h2>
+<h2 class="r" style="font-size:58px">Hazırladınız. <span class="g">Şimdi anlatma zamanı.</span></h2>
 <div class="row c3">
-<div class="card r"><span class="num">1</span><h3>2 dakikalık sunum</h3><p>Bugünkü sunumunuzu sınıf önünde <b>2 dakikada</b> anlatacaksınız.</p></div>
-<div class="card r"><span class="num">2</span><h3>Ses, beden, göz</h3><p>Etkili konuşmanın tekniklerini ve <b>kamera karşısını</b> çalışacağız.</p></div>
-<div class="card r"><span class="num">3</span><h3>Yapay zekâyla prova</h3><p>Sesli mod ile prova ve <b>zor sorulara</b> hazırlık.</p></div>
+<div class="card r"><span class="num">1</span><h3>Hazırladığınızı anlatmak</h3><p>Bugünkü sunumunuzu <b>dinleyiciye satmanın</b> yollarını konuşacağız.</p></div>
+<div class="card r"><span class="num">2</span><h3>Ses, beden, göz</h3><p>Etkili konuşmanın teknikleri ve <b>kamera karşısı</b>.</p></div>
+<div class="card r"><span class="num">3</span><h3>Yapay zekâyla prova</h3><p>Sesli modla prova ve <b>zor sorulara</b> hazırlık.</p></div>
 </div>
 </section>
 
@@ -438,8 +502,9 @@ const markCur=s=>{const it=biList(s);it.forEach(x=>x.classList.remove('cur'));co
 const show=(i,dir)=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const d=dir||(i>cur?1:-1);stage.style.setProperty('--from',(d*60)+'px');stage.style.setProperty('--to',(-d*60)+'px');const old=S[cur];S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.remove('leave')});if(old){old.classList.add('leave');setTimeout(()=>old.classList.remove('leave'),700)}cur=i;$('cnt').textContent=(cur+1)+' / '+S.length;$('prog').style.width=((cur+1)/S.length*100)+'%';const s=S[cur];if(s.classList.contains('build')){biList(s).forEach(x=>x.classList.toggle('in',d<0));markCur(s)}onEnter(s);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}};
 const step=d=>{const s=S[cur];if(s.classList.contains('build')){const it=biList(s);if(d>0){const nx=it.find(x=>!x.classList.contains('in'));if(nx){nx.classList.add('in');markCur(s);return}}else{const ins=it.filter(x=>x.classList.contains('in'));if(ins.length){ins[ins.length-1].classList.remove('in');markCur(s);return}}}show(cur+d,d)};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2';
-document.addEventListener('click',e=>{if(e.button!==0||e.target.closest(NOCLK))return;if(String(getSelection()||'').trim())return;step(1)});
+const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2,.sc,.grid3';
+const inNo=e=>e.composedPath().some(el=>el.matches&&el.matches(NOCLK));
+document.addEventListener('click',e=>{if(e.button!==0||inNo(e))return;if(String(getSelection()||'').trim())return;step(1)});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.pq,.ed,input'))return;e.preventDefault();if(e.target.closest('.nav,.rot'))return;step(-1)});
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}else if(e.key==='f'||e.key==='F')$('fs').click()});
 let tx=null,ty=null;
@@ -462,6 +527,20 @@ const KD={'Üniversite öğrencileri':'Sade ve günlük bir dil kullan, gençler
 const pbS={T:0,K:0,F:0};
 const pbR=()=>{const t=PB.T[pbS.T],k=PB.K[pbS.K],f=PB.F[pbS.F];$('pbOut').innerHTML='<span class="hl">Rol:</span> Sen deneyimli bir sunum tasarımcısı ve iletişim uzmanısın.\n<span class="hl">Görev:</span> "'+esc(t)+'" konusunda '+esc(FD[f])+'.\n<span class="hl">Kitle:</span> '+esc(k)+'. '+esc(KD[k])+'\n<span class="hl">Bağlam:</span> Aşağıdaki notları kullan: (notlarınızı buraya yapıştırın)\n<span class="hl">Sınır:</span> Kaynaksız rakam verme, emin olmadığın bilgiyi [kontrol et] diye işaretle. Türkçe yaz.'};
 [['T','pbT'],['K','pbK'],['F','pbF']].forEach(([k,id])=>{const el=$(id);el.innerHTML=PB[k].map((x,i)=>'<button data-i="'+i+'">'+esc(x)+'</button>').join('');const sel=i=>{pbS[k]=i;[...el.children].forEach((b,j)=>b.classList.toggle('on',j===i));pbR()};el.onclick=e=>{const b=e.target.closest('button');if(b)sel(+b.dataset.i)};sel(0)});
+
+
+/* scenarios */
+const SCN=[['Hocanın verdiği 3 PDF\'ten sunum hazırlayacağım.','NotebookLM','Sadece o kaynaklardan özet çıkarır, her bilginin kaynağını gösterir.'],['Konuşma metnimi doğal ve akıcı bir dille yazdırmak istiyorum.','Claude','Uzun ve doğal metinde güçlü. ChatGPT de iş görür.'],['Konumla ilgili güncel bir istatistik arıyorum.','Gemini','Google aramasıyla güncel bilgi bulur. Kaynağı açıp kontrol edin.'],['On dakikada tasarımı hazır bir sunum lazım.','Gamma','Metinden tüm sunumu dakikalar içinde tasarlar.'],['Kurumun renkleriyle kendi tasarımımı yapacağım.','Canva','Şablonlar ve serbest tasarım; kontrol sizde.'],['Slaytıma özel bir görsel lazım.','ChatGPT · Gemini','Tarif ettiğiniz görseli üretir. Yazıyı slayta siz ekleyin.'],['Video sunumuma seslendirme ekleyeceğim.','ElevenLabs','Metni doğal bir sesle okur.'],['Sunumdan önce zor sorulara hazırlanmak istiyorum.','ChatGPT · Gemini sesli mod','"Jüri üyesi gibi davran, bana zor sorular sor" deyin.']];
+$('scn').innerHTML=SCN.map(x=>'<div class="sc"><div class="in2"><div class="fa"><b>'+esc(x[0])+'</b><span>Çevirmek için tıklayın</span></div><div class="fb"><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p></div></div></div>').join('');
+$('scn').onclick=e=>{const c=e.target.closest('.sc');if(c)c.classList.toggle('flip')};
+
+/* 3-way scoring */
+const G3C=['Türkçe dili','Yapı ve düzen','Doğruluk','Hız','Kitleye uygunluk'];
+const G3T=[['ChatGPT','{{L_chatgpt}}'],['Claude','{{L_claude}}'],['Gemini','{{L_gemini}}']];
+let g3=[];try{g3=JSON.parse(LS.get('d2_g3')||'[]')}catch(e){g3=[]}
+if(!Array.isArray(g3)||g3.length!==G3C.length)g3=G3C.map(()=>[0,0,0]);
+const g3R=()=>{let h='<div class="gh"></div>'+G3T.map(t=>'<div class="gh">'+t[1]+esc(t[0])+'</div>').join('');G3C.forEach((c,r)=>{h+='<div class="gk">'+esc(c)+'</div>';for(let k=0;k<3;k++){h+='<div class="gc" data-r="'+r+'" data-k="'+k+'">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=g3[r][k]?'on':'')+'"></i>').join('')+'</div>'}});const tot=[0,1,2].map(k=>g3.reduce((a,row)=>a+row[k],0));const mx=Math.max(...tot);h+='<div class="gk gt" style="font:700 15px Inter">Toplam</div>'+tot.map(v=>'<div class="gt'+(mx>0&&v===mx?' win':'')+'">'+v+'</div>').join('');$('grid3').innerHTML=h;LS.set('d2_g3',JSON.stringify(g3))};
+$('grid3').onclick=e=>{const c=e.target.closest('.gc');if(!c)return;const r=+c.dataset.r,k=+c.dataset.k;g3[r][k]=g3[r][k]>=5?0:g3[r][k]+1;g3R()};g3R();
 
 /* hallucination reveal */
 const hal=$('hal');$('hgo').onclick=()=>{hal.classList.toggle('rev');$('hgo').textContent=hal.classList.contains('rev')?'Gizle':'Doğrusunu göster'};$('hbad').onclick=()=>$('hgo').click();
