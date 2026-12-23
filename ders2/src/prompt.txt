@@ -1,0 +1,29 @@
+Sen, kurumlara siber güvenlik eğitimi hazırlayan kıdemli bir eğitmen ve etkileşimli web tasarımcısısın.
+
+GÖREV
+"Siber saldırılar: Bir tıkla ne kaybederiz?" başlıklı, 8 slaytlık, etkileşimli bir sunum hazırla. Çıktı tek bir HTML dosyası olsun: HTML, CSS ve JavaScript aynı dosyada. Dış kütüphane, internet bağlantısı ve hazır görsel kullanma.
+
+KİTLE
+Büro Yönetimi ve Yönetici Asistanlığı okuyan üniversite öğrencileri. Teknik bilgileri yok. Yakında bir kurumda e-posta, evrak ve kişisel veriyle çalışacaklar. Sade konuş, küçümseme.
+
+SLAYTLAR
+1. Açılış: "Bugün kaç bağlantıya tıkladınız?" sorusu. Arka planda kodla çizilmiş, hareket eden bir ağ olsun.
+2. Dört saldırı türü: oltalama, fidye yazılımı, parola saldırısı, sosyal mühendislik. Tıklanınca dönen kartlar; ön yüzde ad ve ikon, arka yüzde ofisten bir örnek.
+3. Bir saldırının anatomisi: hazırlık, yem, tıklama, yayılma, zarar. Adım adım ilerleyen bir zaman çizelgesi.
+4. Fidye yazılımı nasıl yayılır: 12 bilgisayarlık bir ağ şeması. "Başlat" düğmesiyle bulaşma yayılsın, "Ağı kes" düğmesiyle dursun; kurtulan bilgisayar sayısı yazsın.
+5. Parola ölçer: yazılan örnek parolanın gücünü anlık göstersin ve nedenini açıklasın. "Gerçek parolanızı yazmayın" uyarısı olsun; yazılan hiçbir yere kaydedilmesin.
+6. Doğru mu, yanlış mı: dört yaygın inanış. Seçim yapılınca kısa bir açıklama çıksın.
+7. Saldırı anında ilk üç adım: ağdan ayır, bilgi işlemi ara, kimseden gizleme. Büyük ve akılda kalıcı.
+8. Kapanış: tek ve güçlü bir cümle.
+
+TASARIM
+Koyu lacivert zemin, turkuaz vurgu, tehlike için mercan. Büyük tipografi, bol boşluk, slayt başına en fazla 25 kelime. İkonları SVG ile kendin çiz, emoji kullanma. Slayt geçişleri akıcı, animasyonlar anlamlı olsun; süs için animasyon ekleme. Her ekran boyutuna ölçeklensin, hiçbir yazı taşmasın.
+
+KULLANIM
+Ok tuşları, boşluk ve tıklama ile ilerlesin. Üstte ilerleme çubuğu, altta sayfa numarası olsun. F tuşu tam ekran yapsın.
+
+SINIRLAR
+Kaynağını gösteremediğin istatistiği yazma. Saldırı yapmayı öğreten teknik ayrıntı verme; yalnızca korunmayı anlat. Gerçek kurum ve marka adı kullanma. Türkçe karakterler ve yazım kusursuz olsun.
+
+TESLİMDEN ÖNCE KONTROL ET
+Sekiz slaytın hepsi var mı? Bütün düğmeler çalışıyor mu? Taşan yazı var mı? Kodu kısaltma, "devamı buraya gelecek" yazma; doğrudan açılıp çalışan tam dosyayı ver.
