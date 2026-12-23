@@ -1371,24 +1371,6 @@ h2{text-wrap:balance}
 .tps button:hover{border-color:var(--tq)}
 .tps.sel button{opacity:.35}
 .tps.sel button.on{opacity:1;background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.04)}
-.stg{display:grid;grid-template-columns:430px 1fr;gap:44px;align-items:center}
-.cd{width:100%;height:330px;border:0;border-radius:28px;background:var(--ink);color:#fff;font:700 128px "JetBrains Mono";letter-spacing:-.05em;cursor:pointer;transition:background .6s}
-.cd.run{background:#17766F}.cd.end{background:#D9564A}
-.stq{display:flex;flex-direction:column;gap:24px}
-.stq>div{display:grid;grid-template-columns:14px 1fr;column-gap:20px;align-items:center}
-.stq i{width:14px;height:100%;border-radius:7px;grid-row:1/3}
-.stq b{font:800 27px/1.25 Sora}.stq span{font-size:19px;color:var(--ink2)}
-/* voice */
-.vo{height:310px;border-radius:26px;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:6px 16px;padding:0 60px}
-.vo span{font:500 30px/1.3 Inter;opacity:0;transition:opacity .25s,transform .5s cubic-bezier(.16,1,.3,1);transform:translateY(8px)}
-.vo.flat span{font-size:26px;color:#A9B8C6}
-.vo span.s{opacity:1;transform:none}
-.vo.str span.k{font:800 68px/1.1 Sora;color:#7FE0DA}
-.vo.str span.k2{color:#F6C770}
-.vo .br{flex-basis:100%;height:0}
-.vob{display:flex;gap:14px}
-.vob button{font:700 18px Inter;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:13px 28px;cursor:pointer}
-.vob button.on{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -1461,7 +1443,7 @@ h2{text-wrap:balance}
 <div class="card r"><div class="bar"></div><small style="color:var(--tq2)">1. bölüm</small><p class="tm">Araçları tanı</p><p>ChatGPT, Claude, Gemini, Canva: hangisi ne işe yarar?</p></div>
 <div class="card r"><div class="bar"></div><small style="color:#C98A14">2. bölüm</small><p class="tm">Karşılaştır</p><p>Üç yapay zekâya aynı sunumu yaptırıyor, birlikte puanlıyoruz.</p></div>
 <div class="card r"><div class="bar"></div><small style="color:var(--co2)">3. bölüm</small><p class="tm">Hazırla</p><p>Ortak bir konu seçiyoruz. Herkes kendi sunumunu yapıyor.</p></div>
-<div class="card r"><div class="bar"></div><small style="color:var(--ink)">4. bölüm</small><p class="tm">Sun</p><p>Aynı konudan çıkan farklı sunumları birlikte izliyoruz.</p></div>
+<div class="card r"><div class="bar"></div><small style="color:var(--ink)">4. bölüm</small><p class="tm">Değerlendir</p><p>Süreyi ve sonucu ödevinizle karşılaştırıyoruz.</p></div>
 </div>
 </section>
 
@@ -1672,7 +1654,7 @@ Altı slayt da var mı? Bütün düğmeler çalışıyor mu? Taşan yazı var m�
 <!-- TOPIC -->
 <section class="slide">
 <p class="kick r">Ortak konu</p>
-<h2 class="r">Bugün hepimiz <span class="g">hangisini anlatıyoruz?</span></h2>
+<h2 class="r">Bugün hepimiz <span class="g">hangisini hazırlıyoruz?</span></h2>
 <div class="tps r" id="tps"></div>
 </section>
 
@@ -1684,7 +1666,7 @@ Altı slayt da var mı? Bütün düğmeler çalışıyor mu? Taşan yazı var m�
 <div class="card r"><span class="num">1</span><div><h3>Önce ana mesaj</h3><p>Dinleyicinin aklında kalacak tek cümleyi siz yazın.</p></div></div>
 <div class="card r"><span class="num">2</span><div><h3>En fazla 5 slayt</h3><p>Araç serbest: Canva, Claude, ChatGPT, Gemini.</p></div></div>
 <div class="card r"><span class="num">3</span><div><h3>İz bırakmayın</h3><p>Boş alan, eski bilgi, size yazılmış not kalmasın.</p></div></div>
-<div class="card r"><span class="num">4</span><div><h3>2 dakikada anlatın</h3><p>Slaytı okumadan, kendi cümlelerinizle.</p></div></div>
+<div class="card r"><span class="num">4</span><div><h3>Saati yazın</h3><p>Başlama ve bitiş saatinizi not edin.</p></div></div>
 </div>
 <div class="formbox r">Bitince bu forma yükleyin: <b class="ed" contenteditable="true" data-k="d2_form" style="font:800 20px 'JetBrains Mono';min-width:200px">forms.gle/…</b></div>
 </section>
@@ -1697,24 +1679,10 @@ Altı slayt da var mı? Bütün düğmeler çalışıyor mu? Taşan yazı var m�
 <div>
 <div class="swd" id="swd">00:00</div>
 <div class="swbar"><i id="swbar"></i></div>
-<div class="swc"><button class="pri" id="swgo">Başlat</button><button id="swrs">Sıfırla</button><span class="swt">Hedef <input id="swtg" type="number" min="5" max="120" value="25"> dk</span></div>
+<div class="swc"><button class="pri" id="swgo">Başlat</button><button id="swrs">Sıfırla</button><span class="swt">Hedef <input id="swtg" type="number" min="5" max="120" value="35"> dk</span></div>
 </div>
 <div class="stp5" id="stp5">
 <button data-i="0"><b>1</b>Kaynak</button><button data-i="1"><b>2</b>Metin</button><button data-i="2"><b>3</b>Görsel</button><button data-i="3"><b>4</b>Slayt</button><button data-i="4"><b>5</b>Forma yükle</button>
-</div>
-</div>
-</section>
-
-<!-- STAGE -->
-<section class="slide">
-<p class="kick r">Sunumlar</p>
-<h2 class="r">Aynı konu, <span class="g">farklı bakışlar</span></h2>
-<div class="stg">
-<div class="r"><button class="cd" id="cd">2:00</button></div>
-<div class="stq">
-<div class="r"><i style="background:var(--tq)"></i><b>Ana mesaj neydi?</b><span>Tek cümleyle söyleyebiliyor musunuz?</span></div>
-<div class="r"><i style="background:#E9A93A"></i><b>En güçlü slayt hangisiydi?</b><span>Neden o?</span></div>
-<div class="r"><i style="background:var(--co)"></i><b>Siz olsanız neyi değiştirirdiniz?</b><span>Bir öneri yeter.</span></div>
 </div>
 </div>
 </section>
@@ -1759,14 +1727,6 @@ Altı slayt da var mı? Bütün düğmeler çalışıyor mu? Taşan yazı var m�
 <button class="jc r lock" id="jlock"><span class="jd">3</span><span class="jin"><span class="jf"><small>3. hafta</small><em>?</em><span>Yapay zekânın yapamadığı kısım</span></span><span class="jk"><small>3. hafta</small><b>Anlatan sizsiniz</b><span>Ses, bakış, hikâye. Slaytı makine yapar, insanı insan ikna eder.</span></span></span></button>
 <div class="jc r"><span class="jd">4</span><small>4. hafta</small><b>Final</b><p>Üç haftanın hepsi tek sahnede.</p></div>
 </div>
-</section>
-
-<!-- VOICE -->
-<section class="slide">
-<p class="kick r">Gelecek haftanın sorusu</p>
-<h2 class="r">Cümle aynı. <span class="g">Fark nerede?</span></h2>
-<div class="vo r" id="vo"></div>
-<div class="vob r" id="vob"><button>Okuyarak</button><button>Duraklayarak</button><button>Vurgulayarak</button></div>
 </section>
 
 <!-- 26 END -->
@@ -1842,24 +1802,14 @@ const g3R=()=>{let h='<div class="gh"></div>'+G3T.map(t=>'<div class="gh">'+t[1]
 $('grid3').onclick=e=>{const i=e.target.closest('.gc i');if(!i)return;const c=i.parentNode,r=+c.dataset.r,k=+c.dataset.k,n=+i.dataset.n;g3[r][k]=g3[r][k]===n?n-1:n;g3R()};g3R();
 
 /* common topic */
-const TP=['Uzaktan çalışma kalıcı mı?','Kötü giden bir toplantı nasıl kurtarılır?','Dört kuşak aynı ofiste nasıl anlaşır?','Bir kurumun itibarı bir günde nasıl çöker?','İş görüşmesinde ilk beş dakika','Buharkent\'e bir yatırımcı nasıl çağrılır?'];
-const tpS=i=>{const b=[...$('tps').children];$('tps').classList.toggle('sel',i>=0);b.forEach((x,j)=>x.classList.toggle('on',j===i));LS.set('d2_tp',i);$('swT').textContent=i>=0?TP[i]:'Sunumunuzu hazırlayın'};
+const TP=['Kahvenin hikâyesi','Sağlıklı uyku','Türkiye\'de görülecek beş yer','Sosyal medya ve biz','İş görüşmesine hazırlık','İncirin yolculuğu'];
+const tpS=i=>{const b=[...$('tps').children];$('tps').classList.toggle('sel',i>=0);b.forEach((x,j)=>x.classList.toggle('on',j===i));LS.set('d2b_tp',i);$('swT').textContent=i>=0?TP[i]:'Sunumunuzu hazırlayın'};
 $('tps').innerHTML=TP.map((t,i)=>'<button data-i="'+i+'">'+esc(t)+'</button>').join('');
 $('tps').onclick=e=>{const b=e.target.closest('button');if(b)tpS(b.classList.contains('on')?-1:+b.dataset.i)};
-{const v=LS.get('d2_tp');tpS(v===null||v===undefined||v===''?-1:+v)}
-
-/* two minutes on stage */
-{let t=null,left=120;const cd=$('cd'),draw=()=>{cd.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');cd.classList.toggle('run',!!t);cd.classList.toggle('end',left===0)};
-cd.onclick=()=>{if(t){clearInterval(t);t=null;left=120}else{left=120;const end=Date.now()+120000;t=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){clearInterval(t);t=null}draw()},250)}draw()}}
+{const v=LS.get('d2b_tp');tpS(v===null||v===undefined||v===''?-1:+v)}
 
 $('jlock').onclick=()=>$('jlock').classList.toggle('open');
 
-/* one sentence, three deliveries: [text, class, pause before next in ms] */
-const VO=[['Geçen yıl',''],['on müşterimizden',''],['üçünü','k'],['kaybettik.',''],null,['Bu yıl',''],['tek birini bile','k k2'],['kaybetmeyeceğiz.','']];
-const VT=[[60,60,60,60,60,60,60,60],[650,650,900,1500,0,900,900,0],[250,350,900,1300,0,500,1000,0]];
-let voT=[];
-const voP=m=>{voT.forEach(clearTimeout);voT=[];const el=$('vo');el.className='vo r in '+['flat','pau','str'][m];el.innerHTML=VO.map(w=>w?'<span class="'+w[1]+'">'+w[0]+'</span>':(m?'<i class="br"></i>':'')).join('');[...$('vob').children].forEach((b,i)=>b.classList.toggle('on',i===m));let t=300;const sp=[...el.querySelectorAll('span')];let n=0;VO.forEach((w,i)=>{if(!w)return;const x=sp[n++];voT.push(setTimeout(()=>x.classList.add('s'),t));t+=VT[m][i]})};
-[...$('vob').children].forEach((b,i)=>b.onclick=()=>voP(i));
 /* hallucination reveal */
 const hal=$('hal');$('hgo').onclick=()=>{hal.classList.toggle('rev');$('hgo').textContent=hal.classList.contains('rev')?'Gizle':'Doğrusunu göster'};$('hbad').onclick=()=>$('hgo').click();
 
@@ -1867,7 +1817,7 @@ const hal=$('hal');$('hgo').onclick=()=>{hal.classList.toggle('rev');$('hgo').te
 let swT=null,swStart=0,swAcc=+(LS.get('d2_sw')||0);
 const swFmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const swNow=()=>swAcc+(swT?Date.now()-swStart:0);
-const swR=()=>{const ms=swNow();$('swd').textContent=swFmt(ms);const tg=Math.max(1,+$('swtg').value||25)*60000;$('swbar').style.width=Math.min(100,ms/tg*100)+'%';$('swd').classList.toggle('run',!!swT)};
+const swR=()=>{const ms=swNow();$('swd').textContent=swFmt(ms);const tg=Math.max(1,+$('swtg').value||35)*60000;$('swbar').style.width=Math.min(100,ms/tg*100)+'%';$('swd').classList.toggle('run',!!swT)};
 $('swgo').onclick=()=>{if(swT){swAcc=swNow();clearInterval(swT);swT=null;$('swgo').textContent='Devam et';LS.set('d2_sw',swAcc)}else{swStart=Date.now();swT=setInterval(()=>{swR();LS.set('d2_sw',swNow())},250);$('swgo').textContent='Duraklat'}swR()};
 $('swrs').onclick=()=>{clearInterval(swT);swT=null;swAcc=0;LS.set('d2_sw',0);$('swgo').textContent='Başlat';swR()};
 $('swtg').oninput=swR;swR();if(swAcc)$('swgo').textContent='Devam et';
@@ -1880,7 +1830,7 @@ $('im').value=LS.get('d2_im')||'70';$('ia').value=LS.get('d2_ia')||'';$('im').on
 [$('im'),$('ia'),$('swtg')].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')el.blur()}));
 
 /* on enter */
-const onEnter=s=>{if(s.contains($('bm'))){$('bm').style.width='0';$('ba').style.width='0';setTimeout(cmpR,450)}if(s.contains($('hal'))){hal.classList.remove('rev');$('hgo').textContent='Doğrusunu göster'}if(s.contains($('vo')))setTimeout(()=>voP(0),500);if(s.contains($('jr'))){const a=$('ia').value;$('jv1').textContent=($('im').value||70)+' dk';$('jv2').textContent=a?a+' dk':'Süre bugün belli oluyor';$('jlock').classList.remove('open')}};
+const onEnter=s=>{if(s.contains($('bm'))){$('bm').style.width='0';$('ba').style.width='0';setTimeout(cmpR,450)}if(s.contains($('hal'))){hal.classList.remove('rev');$('hgo').textContent='Doğrusunu göster'}if(s.contains($('jr'))){const a=$('ia').value;$('jv1').textContent=($('im').value||70)+' dk';$('jv2').textContent=a?a+' dk':'Süre bugün belli oluyor';$('jlock').classList.remove('open')}};
 
 const h=parseInt(location.hash.slice(1),10);
 show(h>0&&h<=S.length?h-1:0,1);
