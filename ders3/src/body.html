@@ -1,0 +1,591 @@
+<style>
+/* ===== ders 2 ===== */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;margin-top:10px}
+.pipe::before{content:"";position:absolute;left:40px;right:40px;top:44px;height:3px;background:var(--line);z-index:0}
+.pn{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.pn .dot{width:88px;height:88px;border-radius:24px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;box-shadow:0 14px 30px -18px rgba(31,42,55,.4);transition:all .4s}
+.pn .dot b{font:800 30px Sora;color:var(--mute)}
+.pn.in .dot{border-color:var(--c);background:var(--c)}
+.pn.in .dot b{color:#fff}
+.pn.cur .dot{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent),0 18px 36px -18px rgba(31,42,55,.5)}
+.pn h3{font-size:22px}
+.pn p{font-size:15.5px;color:var(--ink2);line-height:1.45;margin:0}
+.lgs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lg2{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 13px Inter}
+.lg2 svg{width:18px;height:18px}
+.lg2 i{font-style:normal;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font:800 11px Sora;color:#fff;background:#6E56CF}
+.pipe .pn.bi{opacity:1;transform:none}
+.pipe .pn:not(.in) h3,.pipe .pn:not(.in) p,.pipe .pn:not(.in) .lgs{opacity:.25}
+.pipe .pn h3,.pipe .pn p,.pipe .pn .lgs{transition:opacity .4s}
+/* prompt compare */
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.pcb{border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line)}
+.pcb.bad{border-color:rgba(242,120,106,.45)}
+.pcb.good{border-color:rgba(43,181,176,.55)}
+.pcb .tg{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase}
+.pcb.bad .tg{color:var(--co2)}.pcb.good .tg{color:var(--tq2)}
+.pq{font:500 16.5px/1.55 "JetBrains Mono",monospace;background:#1F2A37;color:#E8EEF2;border-radius:14px;padding:16px 18px;margin:0;white-space:pre-wrap}
+.pq em{font-style:normal;color:var(--ye)}
+.out{font-size:15.5px;line-height:1.5;color:var(--ink2);border-left:3px solid var(--line);padding-left:14px}
+.pcb.bad .out{border-color:rgba(242,120,106,.5)}.pcb.good .out{border-color:rgba(43,181,176,.6)}
+.out b{color:var(--ink)}
+/* formula */
+.fx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.fxc{border-radius:18px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.fxc b{font:800 22px Sora}
+.fxc span{font-size:14.5px;line-height:1.45;opacity:.95}
+.fxc small{font:500 13px "JetBrains Mono";background:rgba(255,255,255,.2);border-radius:8px;padding:8px;margin-top:auto;line-height:1.4}
+.fx .fxc.bi{transform:translateY(30px) rotate(-3deg)}.fx .fxc.bi.in{transform:none}
+/* prompt builder */
+.pbd{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+.pbd .grp{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.pbd .grp label{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pbd .chips button{font-size:14px;padding:7px 13px}
+.pbd .pq{min-height:330px;font-size:16px}
+.pbd .pq .hl{color:#7FE0DA}
+/* demo step */
+.ds{display:grid;grid-template-columns:330px minmax(0,1fr);gap:30px;align-items:center}
+.dsl{display:flex;flex-direction:column;gap:14px}
+.dsn{font:800 120px/0.9 Sora;letter-spacing:-.05em;-webkit-text-stroke:3px var(--c);color:transparent}
+.dsl h2{font-size:42px}
+.dsl .lgs .lg2{font-size:14px;padding:7px 12px 7px 8px}
+.dsl .lgs .lg2 svg,.dsl .lgs .lg2 i{width:22px;height:22px}
+.dsr{display:flex;flex-direction:column;gap:12px}
+.dsr .todo{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.dsr .todo li{position:relative;padding-left:30px;font-size:17.5px;color:var(--ink2)}
+.dsr .todo li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;background:var(--c);color:#fff;font:800 12px Sora;display:grid;place-items:center}
+.dsr .todo li b{color:var(--ink)}
+.cpw{position:relative}
+.cpw .pq{padding-right:110px}
+.cpb{position:absolute;right:12px;top:12px;font:600 13px Inter;border:0;border-radius:99px;padding:8px 14px;background:var(--tq);color:#fff;cursor:pointer}
+.cpb.ok{background:#5FB89A}
+.tipline{font-size:15px;color:var(--ink2);padding:10px 14px;border-radius:12px;background:var(--bg2)}
+.tipline b{color:var(--co2)}
+/* hallucination */
+.hal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.aib{border-radius:20px;background:#fff;border:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px -26px rgba(31,42,55,.45)}
+.aib .who2{display:flex;align-items:center;gap:10px;font:700 14px Inter;color:var(--mute)}
+.aib .who2 i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--tq),var(--co));display:block}
+.aib p{font-size:18px;line-height:1.6;margin:0}
+.aib .bad2{transition:background .4s,color .4s;border-radius:6px;padding:1px 3px;cursor:pointer}
+.hal.rev .aib .bad2{background:rgba(242,120,106,.2);color:var(--co2);text-decoration:line-through;text-decoration-color:var(--co)}
+.fix{border-radius:20px;padding:22px 24px;background:rgba(43,181,176,.08);border:2px solid rgba(43,181,176,.4);display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.hal.rev .fix{opacity:1;transform:none}
+.fix small{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--tq2)}
+.fix b{font:800 24px/1.3 Sora}
+.fix p{font-size:16px;color:var(--ink2);margin:0}
+/* checklist 6 */
+.ck6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ck6 .card{flex-direction:row;gap:14px;align-items:flex-start}
+.ck6 .card i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;color:#fff;font:800 18px Sora}
+.ck6 .card h3{font-size:19px}
+.ck6 .card p{font-size:15px!important}
+.ck6 .card.bi{transform:translateY(24px) scale(.97)}.ck6 .card.bi.in{transform:none}
+/* stopwatch */
+.sw{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:center}
+.swd{font:800 170px/1 "JetBrains Mono",monospace;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.swd.run{color:var(--tq2)}
+.swbar{height:14px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:14px}
+.swbar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1s linear}
+.swc{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.swc button{font:700 16px Inter;border:0;border-radius:99px;padding:13px 22px;cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.swc button.pri{background:linear-gradient(90deg,var(--tq),var(--co));color:#fff;border:0}
+.stp5{display:flex;flex-direction:column;gap:10px}
+.stp5 button{display:flex;align-items:center;gap:12px;text-align:left;font:600 17px Inter;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink2);transition:all .3s}
+.stp5 button b{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font:800 14px Sora;color:#fff;background:var(--mute)}
+.stp5 button.done{opacity:.55}
+.stp5 button.done b{background:#5FB89A}
+.stp5 button.now{border-color:var(--tq);box-shadow:0 0 0 4px rgba(43,181,176,.15);color:var(--ink)}
+.stp5 button.now b{background:var(--tq)}
+.swt{font:700 18px Inter;color:var(--mute);display:flex;gap:14px;align-items:center}
+.swt input{font:700 18px Inter;width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;text-align:center}
+/* stats editable */
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.st3 .card{gap:8px;padding:26px}
+.ed{font:800 64px/1 Sora;outline:none;border-radius:10px;min-width:60px;display:inline-block;padding:0 6px;margin-left:-6px;transition:background .2s}
+.ed:hover,.ed:focus{background:var(--bg2)}
+.st3 small{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.st3 .u{font:700 22px Sora;color:var(--mute)}
+.edhint{font-size:13px;color:var(--mute)}
+/* compare */
+.cmpw{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:34px;align-items:center}
+.bars2{display:flex;flex-direction:column;gap:22px}
+.br{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center}
+.br label{font:700 18px Sora}
+.br .tr{height:64px;border-radius:16px;background:var(--bg2);position:relative;overflow:hidden}
+.br .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:16px;transition:width 1.2s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;font:800 24px Sora;color:#fff;font-style:normal;white-space:nowrap}
+.cin{display:flex;flex-direction:column;gap:14px}
+.cin .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.cin input{font:800 26px Sora;width:100px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;text-align:center;color:var(--ink)}
+.bigpct{font:800 96px/1 Sora;letter-spacing:-.04em}
+/* plan */
+.plan4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plan4 .card{gap:10px}
+.plan4 .tm{font:800 30px Sora}
+.plan4 small{font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase}
+/* recap */
+.rc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rc3 .card{padding:26px;gap:12px}
+.rc3 .q{font:800 26px/1.25 Sora}
+.dqs{display:flex;flex-direction:column;gap:14px}
+.dq{display:flex;gap:18px;align-items:center;padding:20px 24px;border-radius:20px;background:#fff;border:1px solid var(--line);font:700 26px/1.3 Sora}
+.dq i{flex:none;font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 20px Sora}
+.dq.bi{transform:translateX(-30px)}.dq.bi.in{transform:none}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lab .card{flex-direction:row;gap:16px;align-items:flex-start;padding:22px}
+.lab .card .num{flex:none}
+.lab .card h3{font-size:21px}
+.formbox{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:var(--ink);color:#fff;font:600 17px Inter}
+.formbox b{font:800 20px "JetBrains Mono";color:#7FE0DA}
+
+/* tools */
+.tc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tcard{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -22px rgba(31,42,55,.4)}
+.tcard.bi{transform:translateY(30px) scale(.96)}.tcard.bi.in{transform:none}
+.tcard.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent),0 24px 46px -24px rgba(31,42,55,.45)}
+.th{display:flex;align-items:center;gap:12px}
+.tl{width:50px;height:50px;flex:none;border-radius:14px;background:var(--bg2);display:grid;place-items:center}
+.tl svg{width:30px;height:30px}
+.tl i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 17px Sora;color:#fff;background:#6E56CF}
+.th b{font:800 22px Sora;display:block;line-height:1.1}
+.th small{font:600 13px Inter;color:var(--mute)}
+.tcard dl{margin:0;display:flex;flex-direction:column;gap:4px}
+.tcard dt{font:700 11.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-top:6px}
+.tcard dd{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.tcard dd b,.tcard p b{color:var(--ink)}
+.tcard p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.tw{font-size:13.5px!important;color:var(--mute)!important;border-top:1px dashed var(--line);padding-top:10px;margin-top:auto!important}
+.scn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc{perspective:900px;height:178px;cursor:pointer}
+.sc .in2{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d}
+.sc.flip .in2{transform:rotateY(180deg)}
+.sc .fa,.sc .fb{position:absolute;inset:0;border-radius:18px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;gap:8px}
+.sc .fa{background:#fff;border:1px solid var(--line);box-shadow:0 12px 26px -20px rgba(31,42,55,.4)}
+.sc .fa b{font:700 17px/1.35 Sora;color:var(--ink)}
+.sc .fa span{margin-top:auto;font:600 12px Inter;color:var(--tq2);letter-spacing:.06em}
+.sc .fb{transform:rotateY(180deg);background:linear-gradient(135deg,var(--tq),#1E9C98);color:#fff}
+.sc:nth-child(even) .fb{background:linear-gradient(135deg,#F2786A,#D9564A)}
+.sc .fb b{font:800 24px Sora}
+.sc .fb p{margin:0;font-size:14.5px;line-height:1.45;opacity:.95}
+.cg3{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.grid3>div{padding:11px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px}
+.grid3 .gh{font:800 17px Sora;gap:8px;background:var(--bg2)}
+.grid3 .gh svg{width:22px;height:22px}
+.grid3 .gk{justify-content:flex-start;font-weight:700;color:var(--ink2)}
+.grid3 .gc{cursor:pointer;gap:3px;user-select:none}
+.grid3 .gc i{width:14px;height:14px;border-radius:4px;background:var(--bg2);display:block;transition:background .2s}
+.grid3 .gc i.on{background:var(--tq)}
+.grid3 .gt{font:800 24px Sora;border-bottom:0;background:#FCFAF6}
+.grid3 .gt.win{color:#fff;background:linear-gradient(135deg,var(--tq),var(--co))}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wcol{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.wcol.bi{transform:translateY(30px)}.wcol.bi.in{transform:none}
+.wcol ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16.5px;color:var(--ink2)}
+/* nothing may scroll the stage sideways */
+html,body,#stage,.slide{overflow:clip!important}
+h2{text-wrap:balance}
+/* long prompt */
+.lp{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px}
+.lp .pq{height:446px;overflow:auto;font-size:15px;line-height:1.55;padding:20px 24px;padding-right:120px;scrollbar-color:#4E5D6B transparent}
+.lp .hl{color:#7FE0DA;font-weight:700}
+.lpn{display:flex;flex-direction:column;justify-content:space-between}
+.lpn div{display:grid;grid-template-columns:12px 1fr;column-gap:12px;align-items:center}
+.lpn i{width:12px;height:12px;border-radius:4px}
+.lpn b{font:700 17px Sora}
+.lpn span{grid-column:2;font-size:14.5px;color:var(--ink2);line-height:1.35}
+.grid3.big{grid-template-columns:260px repeat(3,minmax(0,1fr))}
+.grid3.big>div{padding:15px 16px;font-size:17px}
+.grid3.big .gh{font-size:21px;min-height:62px}
+.grid3.big .gh svg{width:28px;height:28px}
+.grid3.big .gc{gap:6px}.grid3.big .gc i{width:22px;height:22px;border-radius:7px}
+/* journey */
+.jr{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:62px;perspective:1200px}
+.jl{position:absolute;left:23px;right:0;top:21px;height:5px;border-radius:5px;background:var(--line)}
+.jl i{display:block;height:100%;width:0;border-radius:5px;background:var(--grad)}
+.slide.on .jl i{animation:jl 1.8s cubic-bezier(.65,0,.35,1) .5s forwards}
+@keyframes jl{to{width:51%}}
+.jc{position:relative;min-height:240px;border-radius:20px;background:#fff;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px;font:inherit;color:inherit;text-align:left}
+.jc small{font:600 15px Inter;color:var(--mute)}
+.jc b{font:800 25px/1.2 Sora}
+.jc p{margin:0;font-size:17px;color:var(--ink2)}
+.jc .jv{margin-top:auto;font:800 30px/1.15 Sora;color:var(--tq2)}
+#jv2{color:var(--co2)}
+.jd{position:absolute;left:0;top:-62px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--line);font:800 18px Sora;color:var(--mute)}
+.jc.done .jd{background:var(--tq);border-color:var(--tq);color:#fff}
+.jc.lock{padding:0;border:0;background:none;cursor:pointer}
+.jc.lock .jd{border-color:var(--co);color:var(--co2)}
+.jin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.lock.open .jin{transform:rotateY(180deg)}
+.jf,.jk{position:absolute;inset:0;border-radius:20px;padding:24px;backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.45}
+.jf{background:var(--ink);color:#fff}
+.jf small,.jk small{color:inherit;opacity:.8}
+.jf em{font:800 100px/1 Sora;font-style:normal;color:#7FE0DA}
+.jk{transform:rotateY(180deg);background:linear-gradient(150deg,#D9564A,#F2786A);color:#fff}
+/* homework */
+.hw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hw3 figure{margin:0;display:flex;flex-direction:column;gap:9px}
+.hwi{height:204px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -26px rgba(31,42,55,.6)}
+.hwi img{width:100%;height:100%;object-fit:cover;display:block}
+.hw3 b{font:800 23px Sora;margin-top:8px}.hw3 span{font-size:17.5px;line-height:1.45;color:var(--ink2)}
+.tz{display:flex;flex-direction:column;gap:11px}
+.tz>div{display:grid;grid-template-columns:470px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 24px 0 0;overflow:hidden;min-height:66px}
+.tz q{quotes:none;align-self:stretch;display:flex;align-items:center;font:600 18px "JetBrains Mono";background:var(--ink);color:#fff;padding:12px 22px}
+.tz p{margin:0;font-size:19px;color:var(--ink)}
+.dts{gap:26px}.dts i{width:24px;height:24px;border-radius:50%;background:#2BB5B0}.dts i:nth-child(2){background:#F6C770}.dts i:nth-child(3){background:#F2786A}.dts i:nth-child(4){background:#8FA7CC}
+.go3{display:flex;flex-direction:column;gap:16px}
+.go3 a{flex:1;display:flex;align-items:center;gap:18px;padding:0 26px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .3s,border-color .3s}
+.go3 a:hover{transform:translateX(-6px);border-color:var(--tq)}
+.go3 svg{width:42px;height:42px}.go3 b{font:800 25px Sora}
+.tps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tps button{min-height:158px;text-align:left;border:1.5px solid var(--line);border-radius:20px;background:#fff;padding:22px 24px;font:700 23px/1.3 Sora;color:var(--ink);cursor:pointer;transition:all .45s cubic-bezier(.16,1,.3,1)}
+.tps button:hover{border-color:var(--tq)}
+.tps.sel button{opacity:.35}
+.tps.sel button.on{opacity:1;background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.04)}
+/* ders 3 */
+.sched{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:stretch}
+.sl{display:flex;flex-direction:column;gap:10px}
+.sl button{display:flex;align-items:center;gap:18px;text-align:left;min-height:66px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:0 22px;font:700 21px Sora;color:var(--ink);cursor:pointer;transition:all .35s}
+.sl button i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 16px Sora;font-style:normal;background:var(--bg2);color:var(--ink)}
+.sl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sl button.on i{background:#7FE0DA}
+.sl button.done{opacity:.42}
+.cd{border:0;border-radius:26px;background:var(--ink);color:#fff;font:700 104px "JetBrains Mono";letter-spacing:-.05em;cursor:pointer;transition:background .6s}
+.cd.run{background:#17766F}.cd.end{background:#D9564A}
+.five{display:flex;flex-direction:column;gap:11px}
+.five div{display:grid;grid-template-columns:56px 1fr;align-items:center;min-height:74px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:0 24px 0 14px;font:700 25px/1.25 Sora}
+.five i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 19px Sora;font-style:normal;background:var(--c)}
+.job{display:grid;grid-template-columns:390px minmax(0,1fr);gap:26px;align-items:stretch}
+.msg{display:flex;flex-direction:column;gap:14px}
+.bubm{background:var(--ink);color:#fff;border-radius:22px 22px 22px 6px;padding:22px 24px;font:600 21px/1.45 Inter}
+.bubm small{display:block;font:700 14px Inter;color:#7FE0DA;margin-bottom:8px}
+.msg a,.msg .fl{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 18px;color:var(--ink);text-decoration:none;font:700 17px Inter;cursor:pointer}
+.msg a:hover{border-color:var(--tq)}
+.msg a svg{width:28px;height:28px;flex:none}
+.msg a span{font:500 14px Inter;color:var(--mute);display:block}
+.job .pq{height:392px;overflow:auto;font-size:15.5px;line-height:1.55;padding:20px 24px;padding-right:118px;scrollbar-color:#4E5D6B transparent}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:stretch}
+.out{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 28px;min-height:400px;box-shadow:0 20px 44px -30px rgba(31,42,55,.5);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.qs{display:flex;flex-direction:column;gap:16px}
+.qs .bi{flex:1;border-radius:22px;padding:22px 24px;color:#fff;display:flex;flex-direction:column;gap:10px;justify-content:center;background:#17766F}
+.qs .bi+.bi{background:#C94F42}
+.qs small{font:600 16px Inter;opacity:.92}
+.qs b{font:700 21px/1.35 Sora}
+.jp{font:500 21px/1.75 "Yu Gothic","Hiragino Sans","Noto Sans CJK JP","MS Gothic",sans-serif;margin:0}
+.out p{margin:0;font-size:17.5px;line-height:1.5}
+.jpk{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.jpk b{font:700 23px "Yu Gothic","Hiragino Sans","Noto Sans CJK JP","MS Gothic",sans-serif}
+.ans{border-left:5px solid var(--tq);padding:4px 0 4px 20px}
+.ans b{display:block;font:800 25px/1.25 Sora;margin-bottom:5px}
+.ans span{font:600 16px "JetBrains Mono";color:var(--tq2)}
+.tt{width:100%;border-collapse:collapse;font-size:17px}
+.tt th{text-align:left;font:700 14.5px Inter;color:var(--mute);padding:0 10px 7px 0}
+.tt td{border-top:1px solid var(--line);padding:8.5px 10px 8.5px 0;line-height:1.35}
+.tt tr.wr td{color:#C94F42;font-weight:700}
+.brs{display:flex;flex-direction:column;gap:9px}
+.brs div{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;font:600 16px Inter}
+.brs i{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;height:29px;border-radius:8px;background:#8FA7CC;color:#fff;font:700 14.5px Inter;font-style:normal;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1)}
+.brs .hot i{background:var(--co2)}
+.fnd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.fnd div{border-radius:14px;background:var(--bg2);padding:12px 16px;font-size:15.5px;line-height:1.4}
+.fnd b{display:block;font:800 22px Sora;color:var(--co2)}
+.day{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.day h3{font:800 19px Sora;margin:0 0 10px}
+.day .tt{font-size:16px}.day .tt td{padding:6.5px 8px 6.5px 0}.day .tt td:last-child{text-align:right}
+.day .pr td:last-child{text-align:left}
+.day .pr td:first-child{font:600 15px "JetBrains Mono";color:var(--tq2);white-space:nowrap}
+.day tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.team{position:relative;height:430px}
+.team svg{position:absolute;inset:0;width:100%;height:100%}
+.team line{stroke:#2BB5B0;stroke-width:3;stroke-dasharray:420;stroke-dashoffset:420}
+.slide.on .team line{animation:tl .9s cubic-bezier(.65,0,.35,1) forwards;animation-delay:calc(var(--n)*.35s + .7s)}
+@keyframes tl{to{stroke-dashoffset:0}}
+.tn{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 16px 34px -22px rgba(31,42,55,.6);padding:14px 22px;text-align:center;font:800 21px Sora;white-space:nowrap}
+.tn span{display:block;font:500 15.5px Inter;color:var(--ink2);margin-top:3px}
+.slide.on .tn{animation:tn .6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--n)*.35s + 1.1s)}
+@keyframes tn{to{opacity:1;transform:translate(-50%,-50%)}}
+.tn.me{background:var(--ink);color:#fff;font-size:34px;padding:26px 44px;border-radius:26px;animation-delay:.3s!important}
+</style>
+</head>
+<body>
+<div class="bgx"></div>
+<div class="prog" id="prog"></div>
+<div class="rot" id="rot">En iyi görünüm için telefonu yan çevir <button id="rotx">Tamam</button></div>
+
+<div class="stage" id="stage">
+
+<!-- 1 COVER -->
+<section class="slide">
+<p class="kick r">Aydın Adnan Menderes Üniversitesi · Buharkent MYO</p>
+<h1 class="r" style="font-size:56px;max-width:22ch">Dijital Çağda Yapay Zekâ Destekli <span class="g">Sunum Stratejileri ve Etkili İletişim</span></h1>
+<div class="wkbadge r"><span>3. Hafta</span><b>Yapamam dediğiniz işler</b></div>
+<div class="who-row r"><div class="ph-s"><img src="{{PHOTO}}" alt="Harun Eymen Vural"></div><div class="who-line"><b>Harun Eymen Vural</b><span>Bilgisayar Mühendisi · BUHARYEG Müdürü</span></div></div>
+</section>
+
+<!-- ROAD -->
+<section class="slide build">
+<p class="kick r">Buraya kadar</p>
+<h2 class="r">İki haftada <span class="g">iki şey öğrendiniz</span></h2>
+<div class="rc3">
+<div class="card bi"><div class="bar"></div><small style="font:700 15px Inter;color:var(--tq2)">1. hafta</small><p class="q">Etkili bir sunum nasıl hazırlanır?</p></div>
+<div class="card bi"><div class="bar"></div><small style="font:700 15px Inter;color:#A8730B">2. hafta</small><p class="q">Yapay zekâyla HTML sunum nasıl yapılır?</p></div>
+<div class="card bi"><div class="bar"></div><small style="font:700 15px Inter;color:var(--co2)">Bugün</small><p class="q">Önce sizin sunumlarınız. Sonra bambaşka bir şey.</p></div>
+</div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="slide" style="gap:18px">
+<p class="kick r">1. sınıfların sunumları</p>
+<h2 class="r" style="font-size:42px">Sahne <span class="g">sizin</span></h2>
+<div class="sched r"><div class="sl" id="sl"><button><i>1</i>Zaman yönetimi ve doğru planlama</button><button><i>2</i>Etkili toplantı nasıl yönetilir?</button><button><i>3</i>Neden erteliyoruz?</button><button><i>4</i>İş hayatında protokol ve nezaket</button><button><i>5</i>Zaman yönetimi</button><button><i>6</i>Mars'ta yaşam mümkün mü?</button></div><button class="cd" id="cd">5:00</button></div>
+</section>
+
+<!-- SEC -->
+<section class="slide sec"><div class="secn">5</div><p class="kick r">İkinci ders</p><h2 class="r sech">Yapamam dediğiniz beş iş</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Hepsi bir ofiste, aynı sabah masanıza geliyor.</p><div class="secline"></div></section>
+
+<!-- FIVE -->
+<section class="slide build" style="gap:18px">
+<p class="kick r">Dürüst olun</p>
+<h2 class="r" style="font-size:42px">Hangisini bugün <span class="g">tek başınıza yapabilirdiniz?</span></h2>
+<div class="five"><div class="bi" style="--c:#2BB5B0"><i>1</i>Hiç bilmediğiniz bir dilde resmî yazı yazmak</div><div class="bi" style="--c:#E9A93A"><i>2</i>39 maddelik bir yönetmeliği okuyup müdüre cevap vermek</div><div class="bi" style="--c:#5FB89A"><i>3</i>Dağınık bir toplantıdan resmî tutanak çıkarmak</div><div class="bi" style="--c:#8C7BC2"><i>4</i>500 satırlık gider tablosunda paranın nereye gittiğini bulmak</div><div class="bi" style="--c:#F2786A"><i>5</i>40 kişilik bir organizasyonu tek başınıza planlamak</div></div>
+</section>
+
+<!-- JOB 1 -->
+<section class="slide" style="gap:18px">
+<p class="kick r">1. iş</p>
+<h2 class="r" style="font-size:42px">Bilmediğiniz dilde <span class="g">resmî yazı</span></h2>
+<div class="job r">
+<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Japonya'dan Tanaka Bey geliyor. Ona Japonca, resmî bir davet yazısı lazım. Bugün çıksın.</div><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
+<div class="cpw"><pre class="pq" id="p1">Sen Japonca iş yazışmalarında deneyimli bir çevirmensin.
+
+Bir kurumun yönetici asistanıyım. Japonya'dan Tanaka Bey, 19 Mart 2027 Cuma günü saat 10.00'da Menderes Eğitim Merkezi'ndeki eğitim günümüze katılacak. Onu müdürümüz Nermin Hanım karşılayacak.
+
+Bana şunları hazırla:
+1. Kibar ve resmî bir Japonca davet yazısı. Yemek alerjisi olup olmadığını da sorsun.
+2. Yazının cümle cümle Türkçesi.
+3. Karşılarken söyleyebileceğimiz tek bir Japonca cümle, Türkçe okunuşuyla.
+4. Karşılamada dikkat etmemiz gereken üç nokta.
+
+Emin olmadığın yeri [kontrol et] diye işaretle.</pre><button class="cpb" data-copy="p1">Kopyala</button></div>
+</div>
+</section>
+
+<!-- RESULT 1 -->
+<section class="slide build" style="gap:18px">
+<p class="kick r">1. iş · Örnek sonuç</p>
+<h2 class="r" style="font-size:42px">Tanaka Bey'e <span class="g">davet yazısı</span></h2>
+<div class="res">
+<div class="out r"><p class="jp">田中様<br>拝啓　時下ますますご清栄のこととお慶び申し上げます。<br>２０２７年３月１９日（金）午前１０時より、当センターにて研修会を開催いたします。ぜひご出席くださいますようお願い申し上げます。<br>食物アレルギーがございましたら、事前にお知らせください。<br>敬具</p><p style="color:var(--ink2)">Sayın Tanaka, 19 Mart 2027 Cuma günü saat 10.00’da merkezimizde düzenlenecek eğitim gününe katılmanızı rica ederiz. Yemek alerjiniz varsa lütfen önceden bildiriniz.</p><div class="jpk"><b>ようこそ</b><p>“Yookoso”, hoş geldiniz.</p></div></div>
+<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Yeminli çevirmen ya da dil bilen biri.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Hitap ve nezaket derecesinde. Göndermeden önce dili bilen birine okutun.</b></div></div>
+</div>
+</section>
+
+<!-- JOB 2 -->
+<section class="slide" style="gap:18px">
+<p class="kick r">2. iş</p>
+<h2 class="r" style="font-size:42px">39 maddelik yönetmelikten <span class="g">iki cevap</span></h2>
+<div class="job r">
+<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Başka bir kurum bizden belge istemiş, süre yazmamış. Kaç günümüz var? Bir de e-imzalı yazıyı çıktı alıp elle imzalatalım mı?</div><a href="https://tkgm.gov.tr/sites/default/files/2020-12/yonetmelik.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#17766F" stroke-width="1.8"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg><div>Resmî Yazışma Yönetmeliği<span>Gerçek belge, 16 sayfa</span></div></a><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
+<div class="cpw"><pre class="pq" id="p2">Ekteki yönetmeliği baştan sona oku. Yalnızca bu belgeye dayanarak cevap ver.
+
+Bir kamu kurumunda yönetici asistanıyım. Müdürüm iki şey soruyor:
+1. Başka bir kurum bizden belge istedi ama süre yazmamış. En geç kaç günde göndermeliyiz?
+2. Güvenli elektronik imzayla imzalanan yazının çıktısını alıp bir de elle imzalatmamız gerekir mi?
+
+Her cevabı tek cümleyle yaz. Altına madde ve fıkra numarasını, ardından ilgili cümleyi aynen ekle. Cevap belgede yoksa "belgede yok" de, tahmin etme.</pre><button class="cpb" data-copy="p2">Kopyala</button></div>
+</div>
+</section>
+
+<!-- RESULT 2 -->
+<section class="slide build" style="gap:18px">
+<p class="kick r">2. iş · Örnek sonuç</p>
+<h2 class="r" style="font-size:42px">Müdüre <span class="g">iki net cevap</span></h2>
+<div class="res">
+<div class="out r"><div class="ans"><b>En geç 5 iş günü içinde göndermeliyiz.</b><p>Süre yazılmamış belge talepleri için geçerli. Bilgi ve görüş taleplerinde süre 15 iş günü.</p><span>Madde 33</span></div><div class="ans" style="margin-top:16px"><b>Hayır, elle imzalatmıyoruz.</b><p>Güvenli elektronik imzalı belgenin çıktısı alınıp ayrıca elle imzalanmaz.</p><span>Madde 4, 1. fıkra</span></div></div>
+<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Hukuk müşaviri ya da yönetmeliği ezbere bilen kıdemli memur.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Belge eski olabilir. Güncel hâlini mevzuat.gov.tr’den, maddeyi de belgeden kontrol edin.</b></div></div>
+</div>
+</section>
+
+<!-- JOB 3 -->
+<section class="slide" style="gap:18px">
+<p class="kick r">3. iş</p>
+<h2 class="r" style="font-size:42px">Dağınık toplantıdan <span class="g">resmî tutanak</span></h2>
+<div class="job r">
+<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Sabahki toplantının tutanağını öğlene kadar herkese gönderir misiniz?</div><a href="{{F_toplanti_dokumu.txt}}" download="toplanti_dokumu.txt"><svg viewBox="0 0 24 24" fill="none" stroke="#17766F" stroke-width="1.8"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg><div>toplanti_dokumu.txt<span>Düzeltilmemiş döküm</span></div></a><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
+<div class="cpw"><pre class="pq" id="p3">Ekteki dosya, düzeltilmemiş bir toplantı dökümü.
+
+Bundan resmî bir toplantı tutanağı hazırla:
+1. Toplantı bilgileri: tarih, saat, katılanlar.
+2. Alınan kararlar. Toplantı sırasında değişen bir karar varsa yalnızca son hâlini yaz ve değiştiğini belirt.
+3. Görev tablosu: görev, sorumlu, son tarih.
+4. Sahibi ya da tarihi belli olmayan işleri ayrı bir başlıkta göster.
+5. Karara bağlanmayan konular.
+
+Dökümde geçmeyen hiçbir şey ekleme.</pre><button class="cpb" data-copy="p3">Kopyala</button></div>
+</div>
+</section>
+
+<!-- RESULT 3 -->
+<section class="slide build" style="gap:18px">
+<p class="kick r">3. iş · Örnek sonuç</p>
+<h2 class="r" style="font-size:42px">Kim, neyi, <span class="g">ne zamana kadar?</span></h2>
+<div class="res">
+<div class="out r"><p><b>Karar:</b> Eğitim günü 19 Mart 2027 Cuma, 10.00–16.00. (12 Mart olarak konuşuldu, sunucu bakımı nedeniyle değişti.)</p><table class="tt"><tr><th>Görev</th><th>Sorumlu</th><th>Son tarih</th></tr><tr><td>Bütçe tablosu</td><td>Filiz Hanım</td><td>22 Ocak</td></tr><tr><td>40 kişilik davet listesi</td><td>Selin Hanım</td><td>29 Ocak</td></tr><tr><td>İnternet kayıt formu</td><td>Orhan Bey</td><td>3 Şubat</td></tr><tr><td>Yemek için üç teklif</td><td>Kadir Bey</td><td>5 Şubat</td></tr><tr class="wr"><td>Ses sisteminin kontrolü</td><td>Belli değil</td><td>Belli değil</td></tr></table></div>
+<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Toplantıda not tutan ve saatlerce temize çeken asistan.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Değişen tarihi kaçırabilir, sahipsiz işi birine yazabilir. Dökümle karşılaştırın.</b></div></div>
+</div>
+</section>
+
+<!-- JOB 4 -->
+<section class="slide" style="gap:18px">
+<p class="kick r">4. iş</p>
+<h2 class="r" style="font-size:42px">500 satırda <span class="g">para nereye gitti?</span></h2>
+<div class="job r">
+<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Bu yıl giderler çok arttı. Nereye gittiğini bana beş dakikada anlatır mısınız?</div><a href="{{F_giderler_2026.xlsx}}" download="giderler_2026.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="#17766F" stroke-width="1.8"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg><div>giderler_2026.xlsx<span>500 satır, örnek veri</span></div></a><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
+<div class="cpw"><pre class="pq" id="p4">Ekteki tabloda bir kurumun 2026 yılı giderleri var.
+
+Müdüre beş dakikada anlatılacak bir özet hazırla:
+1. Toplam gider ve kategorilere dağılımı. Büyükten küçüğe sıralı tek bir grafik çiz.
+2. Yıl içinde olağan dışı artan bir gider var mı? Hangi dönemde ve hangi birimde?
+3. Aynı fatura numarası birden fazla kez geçiyor mu? Varsa hepsini listele.
+4. Müdüre üç cümlelik öneri.
+
+Rakamları tablodan hesapla, yuvarlama. Nasıl hesapladığını kısaca yaz.</pre><button class="cpb" data-copy="p4">Kopyala</button></div>
+</div>
+</section>
+
+<!-- RESULT 4 -->
+<section class="slide build" style="gap:18px">
+<p class="kick r">4. iş · Örnek sonuç</p>
+<h2 class="r" style="font-size:42px">529.700 TL’nin <span class="g">hikâyesi</span></h2>
+<div class="res">
+<div class="out r"><div class="brs"><div>Toner ve yazıcı<i data-w="100.0">119.100</i></div><div>Kırtasiye<i data-w="89.8">106.940</i></div><div>Bakım onarım<i data-w="75.8">90.320</i></div><div>İkram<i data-w="63.6">75.690</i></div><div>Temizlik<i data-w="54.2">64.570</i></div><div class=hot>Kurye ve kargo<i data-w="32.0">38.070</i></div><div>Ulaşım<i data-w="29.4">35.010</i></div></div><div class="fnd"><div><b>26.970 TL</b>Kurye giderinin son üç aydaki kısmı. Yılın tamamı 38.070 TL; artış Muhasebe’de.</div><div><b>9.550 TL</b>Üç fatura aynı numarayla ikişer kez girilmiş.</div></div></div>
+<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Mali analist ya da Excel’i çok iyi bilen biri.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Aynı fatura iki taksit de olabilir. Muhasebeye sormadan “fazla ödendi” demeyin.</b></div></div>
+</div>
+</section>
+
+<!-- JOB 5 -->
+<section class="slide" style="gap:18px">
+<p class="kick r">5. iş</p>
+<h2 class="r" style="font-size:42px">40 kişilik günü <span class="g">tek başına planlamak</span></h2>
+<div class="job r">
+<div class="msg"><div class="bubm"><small>Müdürünüzden</small>19 Mart’taki eğitim günü size emanet. Program, bütçe, her şey. 30.000 lirayı geçmeyelim.</div><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
+<div class="cpw"><pre class="pq" id="p5">Bir eğitim merkezinde yönetici asistanıyım. 19 Mart 2027 Cuma günü 10.00–16.00 arasında 40 kişilik bir eğitim günü düzenliyoruz. Bütçe en fazla 30.000 TL. Salon bizim, öğle yemeği içeride verilecek, bir servis kalkacak, Japonya'dan bir misafirimiz var.
+
+Bana şunları hazırla:
+1. Saat saat günün programı.
+2. Kalem kalem bütçe tablosu. Toplam 30.000 TL'yi geçmesin, içinde yedek pay olsun. Fiyatlar tahminse yanına "tahmin" yaz.
+3. Bugünden 19 Mart'a kadar yapılacaklar listesi.
+4. "Ya bir şey ters giderse?" tablosu: beş sorun, belirtisi ve ne yapacağımız.
+5. Katılımcılara gidecek kısa bir davet metni.</pre><button class="cpb" data-copy="p5">Kopyala</button></div>
+</div>
+</section>
+
+<!-- RESULT 5 -->
+<section class="slide build" style="gap:18px">
+<p class="kick r">5. iş · Örnek sonuç</p>
+<h2 class="r" style="font-size:42px">19 Mart <span class="g">hazır</span></h2>
+<div class="res">
+<div class="out r"><div class="day"><div><h3>Program</h3><table class="tt pr"><tr><td>09.30</td><td>Kayıt ve karşılama</td></tr><tr><td>10.00</td><td>Açılış konuşması</td></tr><tr><td>10.30</td><td>Birinci oturum</td></tr><tr><td>12.00</td><td>Öğle yemeği</td></tr><tr><td>13.15</td><td>İkinci oturum</td></tr><tr><td>14.45</td><td>Çay arası</td></tr><tr><td>15.00</td><td>Misafirin konuşması</td></tr><tr><td>15.45</td><td>Kapanış ve plaket</td></tr></table></div><div><h3>Bütçe</h3><table class="tt"><tr><td>Öğle yemeği (40 × 350)</td><td>14.000</td></tr><tr><td>İkram (40 × 120)</td><td>4.800</td></tr><tr><td>Dosya ve yaka kartı (40 × 100)</td><td>4.000</td></tr><tr><td>Servis</td><td>4.000</td></tr><tr><td>Plaket</td><td>1.200</td></tr><tr><td>Yedek pay</td><td>2.000</td></tr><tr class="tot"><td>Toplam (TL, tahmin)</td><td>30.000</td></tr></table></div></div></div>
+<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Organizasyon şirketi ya da haftalarca uğraşan bir ekip.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Fiyatlar tahmindir. Teklif almadan bu bütçeyle söz vermeyin.</b></div></div>
+</div>
+</section>
+
+<!-- TEAM -->
+<section class="slide" style="gap:14px">
+<p class="kick r">Az önce ne oldu?</p>
+<h2 class="r">Beş kişilik bir ekibi <span class="g">tek kişi yönetti</span></h2>
+<div class="team"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="46" x2="17" y2="20" style="--n:0" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="83" y2="20" style="--n:1" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="12" y2="74" style="--n:2" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="88" y2="74" style="--n:3" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="50" y2="92" style="--n:4" vector-effect="non-scaling-stroke"/></svg><div class="tn me" style="left:50%;top:46%">Siz<span style="color:#C6D3DF">istediniz, kontrol ettiniz, karar verdiniz</span></div><div class="tn" style="left:17%;top:20%;--n:0">Çevirmen<span>yazdı ve çevirdi</span></div><div class="tn" style="left:83%;top:20%;--n:1">Hukukçu<span>maddeyi buldu</span></div><div class="tn" style="left:12%;top:74%;--n:2">Raportör<span>tutanağı çıkardı</span></div><div class="tn" style="left:88%;top:74%;--n:3">Analist<span>tabloyu okudu</span></div><div class="tn" style="left:50%;top:92%;--n:4">Organizatör<span>günü planladı</span></div></div>
+</section>
+
+<!-- HUMAN -->
+<section class="slide build">
+<p class="kick r">Makineye bırakılmayan kısım</p>
+<h2 class="r">Üç soruyu <span class="g">hep siz soracaksınız</span></h2>
+<div class="rc3">
+<div class="card bi"><div class="bar"></div><p class="q">Doğru mu?</p><p>Rakamı, tarihi, maddeyi kaynağından kontrol edin.</p></div>
+<div class="card bi"><div class="bar"></div><p class="q">Uygun mu?</p><p>Bu yazı bu kişiye, bu kurumdan böyle gider mi?</p></div>
+<div class="card bi"><div class="bar"></div><p class="q">Paylaşılabilir mi?</p><p>Kişisel veriyi ve kurumun gizli belgesini yapay zekâya yüklemeyin.</p></div>
+</div>
+</section>
+
+<!-- CLOSE -->
+<section class="slide" style="justify-content:center">
+<p class="endq r" style="font-size:62px;max-width:21ch">İki yıllık mezun olmanız sınırınız değil, <span class="g">başlangıcınız.</span></p>
+</section>
+
+<!-- HOMEWORK -->
+<section class="slide build">
+<p class="kick r">Gelecek haftaya</p>
+<h2 class="r">Ödev: <span class="g">“Ben bunu yapamam”</span></h2>
+<p class="lead r" style="color:var(--ink2);font-weight:500">Grupça, bir ofiste gözünüzü korkutan bir iş seçin ve yapay zekâyla yapın.</p>
+<div class="rc3">
+<div class="card bi"><div class="bar"></div><span class="num">1</span><p class="q">İşin kendisi</p><p>Yazı, tablo, plan, tutanak. Bitmiş hâliyle.</p></div>
+<div class="card bi"><div class="bar"></div><span class="num">2</span><p class="q">Nasıl yaptırdınız?</p><p>Yazdığınız istem ve yaptığınız düzeltmeler.</p></div>
+<div class="card bi"><div class="bar"></div><span class="num">3</span><p class="q">Nerede yanıldı?</p><p>Yapay zekânın en az bir hatası ve sizin çözümünüz.</p></div>
+</div>
+</section>
+
+<!-- END -->
+<section class="slide" style="justify-content:center">
+<p class="endq r">Haftaya <span class="g">sizin işiniz.</span></p>
+<p class="r" style="font:700 22px Sora;margin-top:24px">Harun Eymen Vural</p>
+<p class="r" style="font-size:16px;color:var(--mute);margin-top:-8px">Teşekkürler.</p>
+</section>
+
+</div>
+
+<nav class="nav"><button id="prev" aria-label="Önceki">←</button><span id="cnt">1</span><button id="next" aria-label="Sonraki">→</button><button id="fs" aria-label="Tam ekran">⤢</button></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const stage=$('stage');
+const S=[...stage.querySelectorAll(':scope > section.slide')];
+const fit=()=>stage.style.setProperty('--k',Math.min(innerWidth/1280,innerHeight/720));
+addEventListener('resize',fit);fit();
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+const splitH=h=>{let d=0;const walk=(node,g)=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';const wi=document.createElement('span');wi.className='wi'+(g?' g':'');wi.style.setProperty('--d',d++);wi.textContent=p;w.appendChild(wi);f.appendChild(w)});n.replaceWith(f)}else if(n.nodeType===1&&n.tagName!=='BR'){if(n.classList.contains('g')){walk(n,true);n.replaceWith(...n.childNodes)}else walk(n,g)}})};walk(h,false);h.classList.add('sp')};
+const prep=root=>{root.querySelectorAll('.r').forEach((e,i)=>e.style.setProperty('--i',i));root.querySelectorAll('h1,h2,.endq').forEach(h=>{if(!h.closest('.dsl'))splitH(h)})};
+S.forEach(prep);
+
+/* navigation + build steps */
+let cur=-1;
+const biList=s=>[...s.querySelectorAll('.bi')].map((x,i)=>[x,+(x.dataset.o||i)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+const markCur=s=>{const it=biList(s);it.forEach(x=>x.classList.remove('cur'));const ins=it.filter(x=>x.classList.contains('in'));if(ins.length)ins[ins.length-1].classList.add('cur')};
+const show=(i,dir)=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const d=dir||(i>cur?1:-1);stage.style.setProperty('--from',(d*60)+'px');stage.style.setProperty('--to',(-d*60)+'px');const old=S[cur];S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.remove('leave')});if(old){old.classList.add('leave');setTimeout(()=>old.classList.remove('leave'),700)}cur=i;$('cnt').textContent=(cur+1)+' / '+S.length;$('prog').style.width=((cur+1)/S.length*100)+'%';const s=S[cur];if(s.classList.contains('build')){biList(s).forEach(x=>x.classList.toggle('in',d<0));markCur(s)}onEnter(s);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}};
+const step=d=>{const s=S[cur];if(s.classList.contains('build')){const it=biList(s);if(d>0){const nx=it.find(x=>!x.classList.contains('in'));if(nx){nx.classList.add('in');markCur(s);return}}else{const ins=it.filter(x=>x.classList.contains('in'));if(ins.length){ins[ins.length-1].classList.remove('in');markCur(s);return}}}show(cur+d,d)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2,.sc,.grid3,.cpw,.job a,.sl,.cd';
+const inNo=e=>e.composedPath().some(el=>el.matches&&el.matches(NOCLK));
+document.addEventListener('click',e=>{if(e.button!==0||inNo(e))return;if(String(getSelection()||'').trim())return;step(1)});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.pq,.ed,input'))return;e.preventDefault();if(e.target.closest('.nav,.rot'))return;step(-1)});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}else if(e.key==='f'||e.key==='F')$('fs').click()});
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);tx=null},{passive:true});
+$('fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('rotx').onclick=()=>$('rot').classList.add('x');
+
+/* editable values (remembered in this browser) */
+document.querySelectorAll('.ed[data-k]').forEach(el=>{const v=LS.get(el.dataset.k);if(v)el.textContent=v;el.addEventListener('input',()=>LS.set(el.dataset.k,el.textContent.trim()));el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}})});
+
+/* copy buttons */
+const copyTxt=t=>{try{if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t)}catch(e){}return new Promise((res,rej)=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}ta.remove()})};
+document.querySelectorAll('.cpb').forEach(b=>b.onclick=()=>{copyTxt($(b.dataset.copy).textContent).then(()=>{b.textContent='Kopyalandı';b.classList.add('ok')},()=>{b.textContent='Seçip kopyalayın'}).finally(()=>setTimeout(()=>{b.textContent='Kopyala';b.classList.remove('ok')},1800))});
+
+/* presentations: click a title, five minutes start */
+{let t=null,left=300;const cd=$('cd'),B=[...$('sl').children];const draw=()=>{cd.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');cd.classList.toggle('run',!!t);cd.classList.toggle('end',left===0)};
+const stop=()=>{clearInterval(t);t=null};const go=()=>{stop();left=300;const end=Date.now()+300000;t=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left)stop();draw()},250);draw()};
+cd.onclick=()=>{if(t){stop();left=300;draw()}else go()};
+B.forEach(b=>b.onclick=()=>{if(b.classList.contains('on')){b.classList.remove('on');b.classList.add('done');stop();left=300;draw();return}B.forEach(x=>{if(x.classList.contains('on')){x.classList.remove('on');x.classList.add('done')}});b.classList.remove('done');b.classList.add('on');go()})}
+
+const onEnter=s=>{s.querySelectorAll('.brs i').forEach((x,i)=>{x.style.width='0';setTimeout(()=>x.style.width=x.dataset.w+'%',500+i*110)})};
+const h=parseInt(location.hash.slice(1),10);
+show(h>0&&h<=S.length?h-1:0,1);
+}
+</script>
+</body>
+</html>

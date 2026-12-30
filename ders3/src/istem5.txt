@@ -1,0 +1,8 @@
+Bir eğitim merkezinde yönetici asistanıyım. 19 Mart 2027 Cuma günü 10.00–16.00 arasında 40 kişilik bir eğitim günü düzenliyoruz. Bütçe en fazla 30.000 TL. Salon bizim, öğle yemeği içeride verilecek, bir servis kalkacak, Japonya'dan bir misafirimiz var.
+
+Bana şunları hazırla:
+1. Saat saat günün programı.
+2. Kalem kalem bütçe tablosu. Toplam 30.000 TL'yi geçmesin, içinde yedek pay olsun. Fiyatlar tahminse yanına "tahmin" yaz.
+3. Bugünden 19 Mart'a kadar yapılacaklar listesi.
+4. "Ya bir şey ters giderse?" tablosu: beş sorun, belirtisi ve ne yapacağımız.
+5. Katılımcılara gidecek kısa bir davet metni.

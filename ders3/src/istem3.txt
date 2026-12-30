@@ -1,0 +1,10 @@
+Ekteki dosya, düzeltilmemiş bir toplantı dökümü.
+
+Bundan resmî bir toplantı tutanağı hazırla:
+1. Toplantı bilgileri: tarih, saat, katılanlar.
+2. Alınan kararlar. Toplantı sırasında değişen bir karar varsa yalnızca son hâlini yaz ve değiştiğini belirt.
+3. Görev tablosu: görev, sorumlu, son tarih.
+4. Sahibi ya da tarihi belli olmayan işleri ayrı bir başlıkta göster.
+5. Karara bağlanmayan konular.
+
+Dökümde geçmeyen hiçbir şey ekleme.

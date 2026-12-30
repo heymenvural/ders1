@@ -1,0 +1,9 @@
+Ekteki tabloda bir kurumun 2026 yılı giderleri var.
+
+Müdüre beş dakikada anlatılacak bir özet hazırla:
+1. Toplam gider ve kategorilere dağılımı. Büyükten küçüğe sıralı tek bir grafik çiz.
+2. Yıl içinde olağan dışı artan bir gider var mı? Hangi dönemde ve hangi birimde?
+3. Aynı fatura numarası birden fazla kez geçiyor mu? Varsa hepsini listele.
+4. Müdüre üç cümlelik öneri.
+
+Rakamları tablodan hesapla, yuvarlama. Nasıl hesapladığını kısaca yaz.
