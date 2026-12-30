@@ -1,11 +1,7 @@
-Sen Japonca iş yazışmalarında deneyimli bir çevirmensin.
+Sana bir şirketin karışık klasörünü verdim: gelir, gider, sipariş, personel, toplantı dökümleri, mailler, görev listesi ve proje taslağı.
 
-Bir kurumun yönetici asistanıyım. Japonya'dan Tanaka Bey, 19 Mart 2027 Cuma günü saat 10.00'da Menderes Eğitim Merkezi'ndeki eğitim günümüze katılacak. Onu müdürümüz Nermin Hanım karşılayacak.
-
-Bana şunları hazırla:
-1. Kibar ve resmî bir Japonca davet yazısı. Yemek alerjisi olup olmadığını da sorsun.
-2. Yazının cümle cümle Türkçesi.
-3. Karşılarken söyleyebileceğimiz tek bir Japonca cümle, Türkçe okunuşuyla.
-4. Karşılamada dikkat etmemiz gereken üç nokta.
-
-Emin olmadığın yeri [kontrol et] diye işaretle.
+Henüz sunum yapma. Önce klasörü tanı:
+1. Her dosyada ne olduğunu tek cümleyle yaz. Dosya adına değil içeriğine bak.
+2. Hangi dosyaların birbiriyle ilgili olduğunu söyle.
+3. Birbiriyle çelişen bilgileri bul (tarih, tutar, sorumlu). Hangisinin geçerli olduğunu ve nedenini yaz.
+4. Eksik ya da anlaşılmayan bir şey varsa bana sor.

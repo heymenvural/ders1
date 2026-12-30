@@ -244,68 +244,79 @@ h2{text-wrap:balance}
 .tps.sel button{opacity:.35}
 .tps.sel button.on{opacity:1;background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.04)}
 /* ders 3 */
+h2{font-size:42px}
 .sched{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:stretch}
 .sl{display:flex;flex-direction:column;gap:10px}
 .sl button{display:flex;align-items:center;gap:18px;text-align:left;min-height:66px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:0 22px;font:700 21px Sora;color:var(--ink);cursor:pointer;transition:all .35s}
 .sl button i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 16px Sora;font-style:normal;background:var(--bg2);color:var(--ink)}
-.sl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.sl button.on i{background:#7FE0DA}
-.sl button.done{opacity:.42}
+.sl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.sl button.on i{background:#7FE0DA}.sl button.done{opacity:.42}
 .cd{border:0;border-radius:26px;background:var(--ink);color:#fff;font:700 104px "JetBrains Mono";letter-spacing:-.05em;cursor:pointer;transition:background .6s}
 .cd.run{background:#17766F}.cd.end{background:#D9564A}
-.five{display:flex;flex-direction:column;gap:11px}
-.five div{display:grid;grid-template-columns:56px 1fr;align-items:center;min-height:74px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:0 24px 0 14px;font:700 25px/1.25 Sora}
-.five i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 19px Sora;font-style:normal;background:var(--c)}
-.job{display:grid;grid-template-columns:390px minmax(0,1fr);gap:26px;align-items:stretch}
-.msg{display:flex;flex-direction:column;gap:14px}
-.bubm{background:var(--ink);color:#fff;border-radius:22px 22px 22px 6px;padding:22px 24px;font:600 21px/1.45 Inter}
-.bubm small{display:block;font:700 14px Inter;color:#7FE0DA;margin-bottom:8px}
-.msg a,.msg .fl{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 18px;color:var(--ink);text-decoration:none;font:700 17px Inter;cursor:pointer}
-.msg a:hover{border-color:var(--tq)}
-.msg a svg{width:28px;height:28px;flex:none}
-.msg a span{font:500 14px Inter;color:var(--mute);display:block}
-.job .pq{height:392px;overflow:auto;font-size:15.5px;line-height:1.55;padding:20px 24px;padding-right:118px;scrollbar-color:#4E5D6B transparent}
-.res{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:stretch}
-.out{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 28px;min-height:400px;box-shadow:0 20px 44px -30px rgba(31,42,55,.5);display:flex;flex-direction:column;gap:12px;justify-content:center}
-.qs{display:flex;flex-direction:column;gap:16px}
-.qs .bi{flex:1;border-radius:22px;padding:22px 24px;color:#fff;display:flex;flex-direction:column;gap:10px;justify-content:center;background:#17766F}
-.qs .bi+.bi{background:#C94F42}
-.qs small{font:600 16px Inter;opacity:.92}
-.qs b{font:700 21px/1.35 Sora}
-.jp{font:500 21px/1.75 "Yu Gothic","Hiragino Sans","Noto Sans CJK JP","MS Gothic",sans-serif;margin:0}
-.out p{margin:0;font-size:17.5px;line-height:1.5}
-.jpk{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:12px}
-.jpk b{font:700 23px "Yu Gothic","Hiragino Sans","Noto Sans CJK JP","MS Gothic",sans-serif}
-.ans{border-left:5px solid var(--tq);padding:4px 0 4px 20px}
-.ans b{display:block;font:800 25px/1.25 Sora;margin-bottom:5px}
-.ans span{font:600 16px "JetBrains Mono";color:var(--tq2)}
-.tt{width:100%;border-collapse:collapse;font-size:17px}
-.tt th{text-align:left;font:700 14.5px Inter;color:var(--mute);padding:0 10px 7px 0}
-.tt td{border-top:1px solid var(--line);padding:8.5px 10px 8.5px 0;line-height:1.35}
-.tt tr.wr td{color:#C94F42;font-weight:700}
-.brs{display:flex;flex-direction:column;gap:9px}
-.brs div{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;font:600 16px Inter}
-.brs i{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;height:29px;border-radius:8px;background:#8FA7CC;color:#fff;font:700 14.5px Inter;font-style:normal;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1)}
-.brs .hot i{background:var(--co2)}
-.fnd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
-.fnd div{border-radius:14px;background:var(--bg2);padding:12px 16px;font-size:15.5px;line-height:1.4}
-.fnd b{display:block;font:800 22px Sora;color:var(--co2)}
-.day{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.day h3{font:800 19px Sora;margin:0 0 10px}
-.day .tt{font-size:16px}.day .tt td{padding:6.5px 8px 6.5px 0}.day .tt td:last-child{text-align:right}
-.day .pr td:last-child{text-align:left}
-.day .pr td:first-child{font:600 15px "JetBrains Mono";color:var(--tq2);white-space:nowrap}
-.day tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
-.team{position:relative;height:430px}
-.team svg{position:absolute;inset:0;width:100%;height:100%}
-.team line{stroke:#2BB5B0;stroke-width:3;stroke-dasharray:420;stroke-dashoffset:420}
-.slide.on .team line{animation:tl .9s cubic-bezier(.65,0,.35,1) forwards;animation-delay:calc(var(--n)*.35s + .7s)}
-@keyframes tl{to{stroke-dashoffset:0}}
-.tn{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 16px 34px -22px rgba(31,42,55,.6);padding:14px 22px;text-align:center;font:800 21px Sora;white-space:nowrap}
-.tn span{display:block;font:500 15.5px Inter;color:var(--ink2);margin-top:3px}
-.slide.on .tn{animation:tn .6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--n)*.35s + 1.1s)}
-@keyframes tn{to{opacity:1;transform:translate(-50%,-50%)}}
-.tn.me{background:var(--ink);color:#fff;font-size:34px;padding:26px 44px;border-radius:26px;animation-delay:.3s!important}
+.src3{font:500 15px Inter;color:var(--mute);margin:0}
+.mess{position:relative;height:430px}
+.mf{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 20px;font:700 18px Inter;box-shadow:0 18px 34px -22px rgba(31,42,55,.6);transform:rotate(var(--a));opacity:0}
+.mf i{width:14px;height:34px;border-radius:5px;background:var(--c)}
+.slide.on .mf{animation:drop .7s cubic-bezier(.2,1.2,.4,1) forwards;animation-delay:calc(var(--n)*.11s + .4s)}
+@keyframes drop{from{opacity:0;transform:translateY(-260px) rotate(calc(var(--a)*4))}to{opacity:1;transform:rotate(var(--a))}}
+.dl{display:inline-flex;align-self:flex-start;font:700 17px Inter;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:13px 26px}
+.ask{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:stretch}
+.bubm{background:var(--ink);color:#fff;border-radius:24px 24px 24px 6px;padding:28px 30px;font:600 25px/1.45 Inter;display:flex;flex-direction:column;justify-content:center}
+.bubm small{font:700 15px Inter;color:#7FE0DA;margin-bottom:12px}
+.q8{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q8 div{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:16px 20px;font:700 20px/1.3 Sora;display:flex;align-items:center;min-height:78px}
+.way{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.way div{border-radius:20px;padding:24px 20px;min-height:230px;background:var(--c);color:#fff;display:flex;flex-direction:column;gap:12px}
+.way i{font:800 40px Sora;font-style:normal;opacity:.85}.way b{font:800 24px Sora}.way span{font-size:17px;line-height:1.45}
+.pr2{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px}
+.pr2 .pq{height:450px;overflow:auto;font-size:16px;line-height:1.55;padding:22px 26px;padding-right:118px;scrollbar-color:#4E5D6B transparent}
+.sd{display:flex;flex-direction:column;gap:14px}
+.sd a{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px;color:var(--ink);text-decoration:none;font:800 20px Sora}
+.sd a svg{width:32px;height:32px}
+.sd p{margin:0;font-size:18px;line-height:1.5;color:var(--ink2)}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.k4 div{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:26px 24px;min-height:210px;display:flex;flex-direction:column;gap:10px}
+.k4 b{font:800 42px/1.05 Sora;color:var(--c)}.k4 span{font-size:18px;line-height:1.45}
+.cht{width:100%;height:410px;display:block}
+.cht text{font-family:Inter;fill:var(--ink)}
+.cht .gr{transform-box:fill-box;transform:scaleY(0);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.go .cht .gr{transform:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 28px}
+.pan h3{font:800 21px Sora;margin:0 0 14px}
+.rt{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;margin:16px 0;font:700 19px Inter}
+.rt i{display:flex;align-items:center;justify-content:flex-end;height:58px;width:0;border-radius:12px;background:var(--c);color:#fff;padding-right:16px;font:800 22px Sora;font-style:normal;transition:width 1.1s cubic-bezier(.16,1,.3,1);overflow:hidden;white-space:nowrap}
+.wk{display:grid;grid-template-columns:repeat(24,1fr);gap:7px}
+.wk i{aspect-ratio:1;border-radius:7px;background:#2BB5B0}.wk i.x{background:#E4675A}
+.wkl{display:flex;gap:26px;font:600 16px Inter;margin-top:14px}.wkl i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:8px;vertical-align:-2px}
+.big2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.big2 div{border-radius:20px;background:#fff;border:1px solid var(--line);padding:18px 24px;font-size:17.5px;line-height:1.4}.big2 b{display:block;font:800 38px Sora}
+.tm5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative;padding-top:42px}
+.tm5::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:4px;background:var(--grad)}
+.tm5 div{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-height:220px;font-size:17.5px;line-height:1.45}
+.tm5 div::before{content:"";position:absolute;left:18px;top:-37px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--c)}
+.tm5 b{display:block;font:800 21px/1.25 Sora;margin-bottom:8px;color:var(--c)}
+.tt{width:100%;border-collapse:collapse;font-size:18px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.tt th{text-align:left;font:700 15px Inter;background:var(--ink);color:#fff;padding:11px 16px}
+.tt td{border-top:1px solid var(--line);padding:11px 16px;line-height:1.35}
+.tt.sm{font-size:17px}.tt.sm td{padding:8.5px 16px}
+.tt b{font-weight:700}.pill{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:9px;background:var(--c)}
+.hd{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hd div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;min-height:200px;font-size:18px;line-height:1.45}
+.hd b{display:block;font:800 30px/1.15 Sora;margin-bottom:10px;color:var(--tq2)}
+.org{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 20px}
+.org .top{grid-column:1/-1;justify-self:center;background:var(--ink);color:#fff;border-radius:18px;padding:15px 36px;font:800 21px Sora;text-align:center}
+.org .top span{display:block;font:500 16px Inter;color:#C6D3DF;margin-top:3px}
+.org .tm{border-radius:20px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:260px}
+.org h3{font:800 23px Sora;margin:0}.org p{margin:0;font-size:17.5px;line-height:1.45;color:var(--ink2)}
+.org .pp{display:flex;align-items:center;gap:11px;font:700 18px Inter}.org .pp i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 15px Sora;font-style:normal;color:#fff;background:var(--c)}
+.org .pp small{font:600 14.5px Inter;color:var(--mute)}
+.ans2{display:grid;gap:12px}
+.ans2 div{display:grid;grid-template-columns:130px 1fr 40px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 24px;font-size:19px;line-height:1.4}
+.ans2 b{font:800 21px Sora}.ans2 s{color:var(--mute)}.ans2 em{font-style:normal;font-weight:700;color:#17766F}.ans2 u{text-decoration:none;font:800 26px Sora;color:var(--co2)}
+.co4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.co4 div{border-radius:22px;background:var(--c);color:#fff;padding:26px 22px;min-height:270px;display:flex;flex-direction:column;gap:12px}
+.co4 small{font:600 16px Inter}.co4 b{font:800 25px/1.15 Sora}.co4 span{font-size:18px;line-height:1.45}
+.lead3{font:500 20px/1.5 Inter;color:var(--ink2);margin:0;max-width:75ch}
 </style>
 </head>
 <body>
@@ -319,216 +330,212 @@ h2{text-wrap:balance}
 <section class="slide">
 <p class="kick r">Aydın Adnan Menderes Üniversitesi · Buharkent MYO</p>
 <h1 class="r" style="font-size:56px;max-width:22ch">Dijital Çağda Yapay Zekâ Destekli <span class="g">Sunum Stratejileri ve Etkili İletişim</span></h1>
-<div class="wkbadge r"><span>3. Hafta</span><b>Yapamam dediğiniz işler</b></div>
+<div class="wkbadge r"><span>3. Hafta</span><b>Krizden projeye</b></div>
 <div class="who-row r"><div class="ph-s"><img src="{{PHOTO}}" alt="Harun Eymen Vural"></div><div class="who-line"><b>Harun Eymen Vural</b><span>Bilgisayar Mühendisi · BUHARYEG Müdürü</span></div></div>
 </section>
 
-<!-- ROAD -->
-<section class="slide build">
-<p class="kick r">Buraya kadar</p>
-<h2 class="r">İki haftada <span class="g">iki şey öğrendiniz</span></h2>
-<div class="rc3">
-<div class="card bi"><div class="bar"></div><small style="font:700 15px Inter;color:var(--tq2)">1. hafta</small><p class="q">Etkili bir sunum nasıl hazırlanır?</p></div>
-<div class="card bi"><div class="bar"></div><small style="font:700 15px Inter;color:#A8730B">2. hafta</small><p class="q">Yapay zekâyla HTML sunum nasıl yapılır?</p></div>
-<div class="card bi"><div class="bar"></div><small style="font:700 15px Inter;color:var(--co2)">Bugün</small><p class="q">Önce sizin sunumlarınız. Sonra bambaşka bir şey.</p></div>
-</div>
-</section>
-
-<!-- SCHEDULE -->
-<section class="slide" style="gap:18px">
+<section class="slide " style="gap:20px">
 <p class="kick r">1. sınıfların sunumları</p>
-<h2 class="r" style="font-size:42px">Sahne <span class="g">sizin</span></h2>
+<h2 class="r" style="font-size:42px;max-width:30ch">Sahne <span class="g">sizin</span></h2>
 <div class="sched r"><div class="sl" id="sl"><button><i>1</i>Zaman yönetimi ve doğru planlama</button><button><i>2</i>Etkili toplantı nasıl yönetilir?</button><button><i>3</i>Neden erteliyoruz?</button><button><i>4</i>İş hayatında protokol ve nezaket</button><button><i>5</i>Zaman yönetimi</button><button><i>6</i>Mars'ta yaşam mümkün mü?</button></div><button class="cd" id="cd">5:00</button></div>
 </section>
 
-<!-- SEC -->
-<section class="slide sec"><div class="secn">5</div><p class="kick r">İkinci ders</p><h2 class="r sech">Yapamam dediğiniz beş iş</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Hepsi bir ofiste, aynı sabah masanıza geliyor.</p><div class="secline"></div></section>
+<section class="slide sec"><div class="secn">01</div><p class="kick r">İkinci ders</p><h2 class="r sech">Karışık klasör</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Bir şirket para kaybediyor. Neden olduğunu bu klasör biliyor.</p><div class="secline"></div></section>
 
-<!-- FIVE -->
-<section class="slide build" style="gap:18px">
-<p class="kick r">Dürüst olun</p>
-<h2 class="r" style="font-size:42px">Hangisini bugün <span class="g">tek başınıza yapabilirdiniz?</span></h2>
-<div class="five"><div class="bi" style="--c:#2BB5B0"><i>1</i>Hiç bilmediğiniz bir dilde resmî yazı yazmak</div><div class="bi" style="--c:#E9A93A"><i>2</i>39 maddelik bir yönetmeliği okuyup müdüre cevap vermek</div><div class="bi" style="--c:#5FB89A"><i>3</i>Dağınık bir toplantıdan resmî tutanak çıkarmak</div><div class="bi" style="--c:#8C7BC2"><i>4</i>500 satırlık gider tablosunda paranın nereye gittiğini bulmak</div><div class="bi" style="--c:#F2786A"><i>5</i>40 kişilik bir organizasyonu tek başınıza planlamak</div></div>
+<section class="slide " style="gap:20px">
+<p class="kick r">Defne Ofis Malzemeleri</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Müdürün masanıza bıraktığı <span class="g">10 dosya</span></h2>
+<div class="mess"><div class="mf" style="left:4%;top:6%;--a:-4deg;--c:#3F9A7A;--n:0"><i></i>giderler_son_SON.xlsx</div><div class="mf" style="left:34%;top:2%;--a:3deg;--c:#D9564A;--n:1"><i></i>mailler kopyala yapıştır.txt</div><div class="mf" style="left:70%;top:8%;--a:-3deg;--c:#3F9A7A;--n:2"><i></i>Kitap1.xlsx</div><div class="mf" style="left:60%;top:30%;--a:5deg;--c:#3F9A7A;--n:3"><i></i>siparis dokum (3).xlsx</div><div class="mf" style="left:8%;top:33%;--a:4deg;--c:#D9564A;--n:4"><i></i>ses kaydı 7 aralık.txt</div><div class="mf" style="left:22%;top:55%;--a:-2deg;--c:#3F9A7A;--n:5"><i></i>personel listesi 2025den kalma GUNCEL.xlsx</div><div class="mf" style="left:73%;top:54%;--a:-6deg;--c:#7A68B3;--n:6"><i></i>taslak_v2.pdf</div><div class="mf" style="left:5%;top:78%;--a:-3deg;--c:#D9564A;--n:7"><i></i>ses kaydı 14 aralık.txt</div><div class="mf" style="left:41%;top:80%;--a:3deg;--c:#3F9A7A;--n:8"><i></i>cuma listesi.xlsx</div><div class="mf" style="left:68%;top:79%;--a:-2deg;--c:#3F9A7A;--n:9"><i></i>görevler taslak.xlsx</div></div><a class="dl r" href="{{F_Defne_Ofis_KARISIK.zip}}" download="Defne_Ofis_KARISIK.zip">Klasörü indir</a>
 </section>
 
-<!-- JOB 1 -->
-<section class="slide" style="gap:18px">
-<p class="kick r">1. iş</p>
-<h2 class="r" style="font-size:42px">Bilmediğiniz dilde <span class="g">resmî yazı</span></h2>
-<div class="job r">
-<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Japonya'dan Tanaka Bey geliyor. Ona Japonca, resmî bir davet yazısı lazım. Bugün çıksın.</div><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
-<div class="cpw"><pre class="pq" id="p1">Sen Japonca iş yazışmalarında deneyimli bir çevirmensin.
-
-Bir kurumun yönetici asistanıyım. Japonya'dan Tanaka Bey, 19 Mart 2027 Cuma günü saat 10.00'da Menderes Eğitim Merkezi'ndeki eğitim günümüze katılacak. Onu müdürümüz Nermin Hanım karşılayacak.
-
-Bana şunları hazırla:
-1. Kibar ve resmî bir Japonca davet yazısı. Yemek alerjisi olup olmadığını da sorsun.
-2. Yazının cümle cümle Türkçesi.
-3. Karşılarken söyleyebileceğimiz tek bir Japonca cümle, Türkçe okunuşuyla.
-4. Karşılamada dikkat etmemiz gereken üç nokta.
-
-Emin olmadığın yeri [kontrol et] diye işaretle.</pre><button class="cpb" data-copy="p1">Kopyala</button></div>
-</div>
+<section class="slide build" style="gap:20px">
+<p class="kick r">Beklenti</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Tek bir sunum, <span class="g">sekiz cevap</span></h2>
+<div class="ask"><div class="bubm r"><small>Müdür Nermin Aksoy</small>Bu klasörden bana tek bir sunum çıkarın. Şirketi hiç tanımayan biri bile bakınca her şeyi anlasın.</div><div class="q8"><div class="bi" style="--c:#1E9A95">Ne oldu, ne zaman başladı?</div><div class="bi" style="--c:#1E9A95">Kaç para kaybettik, nerede?</div><div class="bi" style="--c:#1E9A95">Sorun gerçekten kimde ya da nerede?</div><div class="bi" style="--c:#1E9A95">Hangi işler yanlış yapıldı?</div><div class="bi" style="--c:#D9564A">Yeni proje ne, neden gerekli?</div><div class="bi" style="--c:#D9564A">Ekipler kim, başkanları kim?</div><div class="bi" style="--c:#D9564A">Kim neyi hangi tarihe yapacak?</div><div class="bi" style="--c:#D9564A">Bütçe ne kadar, nasıl bölündü?</div></div></div>
 </section>
 
-<!-- RESULT 1 -->
-<section class="slide build" style="gap:18px">
-<p class="kick r">1. iş · Örnek sonuç</p>
-<h2 class="r" style="font-size:42px">Tanaka Bey'e <span class="g">davet yazısı</span></h2>
-<div class="res">
-<div class="out r"><p class="jp">田中様<br>拝啓　時下ますますご清栄のこととお慶び申し上げます。<br>２０２７年３月１９日（金）午前１０時より、当センターにて研修会を開催いたします。ぜひご出席くださいますようお願い申し上げます。<br>食物アレルギーがございましたら、事前にお知らせください。<br>敬具</p><p style="color:var(--ink2)">Sayın Tanaka, 19 Mart 2027 Cuma günü saat 10.00’da merkezimizde düzenlenecek eğitim gününe katılmanızı rica ederiz. Yemek alerjiniz varsa lütfen önceden bildiriniz.</p><div class="jpk"><b>ようこそ</b><p>“Yookoso”, hoş geldiniz.</p></div></div>
-<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Yeminli çevirmen ya da dil bilen biri.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Hitap ve nezaket derecesinde. Göndermeden önce dili bilen birine okutun.</b></div></div>
-</div>
+<section class="slide build" style="gap:20px">
+<p class="kick r">Yöntem</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Hemen “sunum yap” demiyoruz. <span class="g">Önce anlıyoruz</span></h2>
+<div class="way"><div class="bi" style="--c:#1E9A95"><i>1</i><b>Tanı</b><span>Klasörde ne var, neler çelişiyor?</span></div><div class="bi" style="--c:#3F9A7A"><i>2</i><b>Hesapla</b><span>Bozulma hangi ayda, hangi kalemde?</span></div><div class="bi" style="--c:#B97F14"><i>3</i><b>Kanıtla</b><span>Şüphe doğru mu? İş nerede koptu?</span></div><div class="bi" style="--c:#7A68B3"><i>4</i><b>Planla</b><span>Proje, ekip, görev, tarih, bütçe.</span></div><div class="bi" style="--c:#D9564A"><i>5</i><b>Sun</b><span>Tek sunumda baştan sona anlat.</span></div></div>
 </section>
 
-<!-- JOB 2 -->
-<section class="slide" style="gap:18px">
-<p class="kick r">2. iş</p>
-<h2 class="r" style="font-size:42px">39 maddelik yönetmelikten <span class="g">iki cevap</span></h2>
-<div class="job r">
-<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Başka bir kurum bizden belge istemiş, süre yazmamış. Kaç günümüz var? Bir de e-imzalı yazıyı çıktı alıp elle imzalatalım mı?</div><a href="https://tkgm.gov.tr/sites/default/files/2020-12/yonetmelik.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#17766F" stroke-width="1.8"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg><div>Resmî Yazışma Yönetmeliği<span>Gerçek belge, 16 sayfa</span></div></a><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
-<div class="cpw"><pre class="pq" id="p2">Ekteki yönetmeliği baştan sona oku. Yalnızca bu belgeye dayanarak cevap ver.
+<section class="slide " style="gap:20px">
+<p class="kick r">1. istem</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Klasörü <span class="g">tanı</span></h2>
+<div class="pr2 r"><div class="cpw"><pre class="pq" id="p1">Sana bir şirketin karışık klasörünü verdim: gelir, gider, sipariş, personel, toplantı dökümleri, mailler, görev listesi ve proje taslağı.
 
-Bir kamu kurumunda yönetici asistanıyım. Müdürüm iki şey soruyor:
-1. Başka bir kurum bizden belge istedi ama süre yazmamış. En geç kaç günde göndermeliyiz?
-2. Güvenli elektronik imzayla imzalanan yazının çıktısını alıp bir de elle imzalatmamız gerekir mi?
-
-Her cevabı tek cümleyle yaz. Altına madde ve fıkra numarasını, ardından ilgili cümleyi aynen ekle. Cevap belgede yoksa "belgede yok" de, tahmin etme.</pre><button class="cpb" data-copy="p2">Kopyala</button></div>
-</div>
+Henüz sunum yapma. Önce klasörü tanı:
+1. Her dosyada ne olduğunu tek cümleyle yaz. Dosya adına değil içeriğine bak.
+2. Hangi dosyaların birbiriyle ilgili olduğunu söyle.
+3. Birbiriyle çelişen bilgileri bul (tarih, tutar, sorumlu). Hangisinin geçerli olduğunu ve nedenini yaz.
+4. Eksik ya da anlaşılmayan bir şey varsa bana sor.</pre><button class="cpb" data-copy="p1">Kopyala</button></div><div class="sd"><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}Claude’u aç</a><p>Rakam istemiyoruz. Önce neyimiz olduğunu görüyoruz.</p></div></div>
 </section>
 
-<!-- RESULT 2 -->
-<section class="slide build" style="gap:18px">
-<p class="kick r">2. iş · Örnek sonuç</p>
-<h2 class="r" style="font-size:42px">Müdüre <span class="g">iki net cevap</span></h2>
-<div class="res">
-<div class="out r"><div class="ans"><b>En geç 5 iş günü içinde göndermeliyiz.</b><p>Süre yazılmamış belge talepleri için geçerli. Bilgi ve görüş taleplerinde süre 15 iş günü.</p><span>Madde 33</span></div><div class="ans" style="margin-top:16px"><b>Hayır, elle imzalatmıyoruz.</b><p>Güvenli elektronik imzalı belgenin çıktısı alınıp ayrıca elle imzalanmaz.</p><span>Madde 4, 1. fıkra</span></div></div>
-<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Hukuk müşaviri ya da yönetmeliği ezbere bilen kıdemli memur.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Belge eski olabilir. Güncel hâlini mevzuat.gov.tr’den, maddeyi de belgeden kontrol edin.</b></div></div>
-</div>
+<section class="slide " style="gap:20px">
+<p class="kick r">2. istem</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Krizi <span class="g">hesapla</span></h2>
+<div class="pr2 r"><div class="cpw"><pre class="pq" id="p2">Şimdi krizi bul. Bütün rakamları tablolardan hesapla, tahmin etme.
+
+1. Aylara göre gelir, gider ve kâr tablosu çıkar. Bozulma hangi ay başlıyor?
+2. Hangi gider türleri büyümüş? Önceki dönemle karşılaştır.
+3. Aynı belge numarasıyla birden fazla girilmiş kayıt var mı? Listele.
+4. Siparişlerin yüzde kaçı gecikmiş? Bozulmadan önce ve sonra ayrı ayrı hesapla.
+5. Gecikme oranını siparişi hazırlayan kişiye göre de hesapla. Sayıya değil orana bak.
+6. Gecikme nedenleri ile cuma listesini karşılaştır. Aralarında bir bağ var mı?
+
+Her sonucun yanına hangi dosyadan geldiğini yaz.</pre><button class="cpb" data-copy="p2">Kopyala</button></div><div class="sd"><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}Claude’u aç</a><p>Sayı ile oran aynı şey değil. 5. maddeye dikkat.</p></div></div>
 </section>
 
-<!-- JOB 3 -->
-<section class="slide" style="gap:18px">
-<p class="kick r">3. iş</p>
-<h2 class="r" style="font-size:42px">Dağınık toplantıdan <span class="g">resmî tutanak</span></h2>
-<div class="job r">
-<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Sabahki toplantının tutanağını öğlene kadar herkese gönderir misiniz?</div><a href="{{F_toplanti_dokumu.txt}}" download="toplanti_dokumu.txt"><svg viewBox="0 0 24 24" fill="none" stroke="#17766F" stroke-width="1.8"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg><div>toplanti_dokumu.txt<span>Düzeltilmemiş döküm</span></div></a><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
-<div class="cpw"><pre class="pq" id="p3">Ekteki dosya, düzeltilmemiş bir toplantı dökümü.
+<section class="slide " style="gap:20px">
+<p class="kick r">3. istem</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Kanıtla <span class="g">ve planla</span></h2>
+<div class="pr2 r"><div class="cpw"><pre class="pq" id="p3">Toplantı dökümlerini ve mailleri rakamlarla birlikte oku.
 
-Bundan resmî bir toplantı tutanağı hazırla:
-1. Toplantı bilgileri: tarih, saat, katılanlar.
-2. Alınan kararlar. Toplantı sırasında değişen bir karar varsa yalnızca son hâlini yaz ve değiştiğini belirt.
-3. Görev tablosu: görev, sorumlu, son tarih.
-4. Sahibi ya da tarihi belli olmayan işleri ayrı bir başlıkta göster.
-5. Karara bağlanmayan konular.
+A. Kök neden
+1. Önce kimden şüphelenilmiş? Rakamlar bunu doğruluyor mu?
+2. Asıl hangi iş aksamış, ne zaman, neden? Kanıtını göster.
+3. Olayları tarih sırasıyla yaz.
 
-Dökümde geçmeyen hiçbir şey ekleme.</pre><button class="cpb" data-copy="p3">Kopyala</button></div>
-</div>
+B. Proje
+4. Projenin adı, amacı ve ölçülebilir hedefleri.
+5. Ekipler, başkanlar, üyeler.
+6. Kişi kişi görev, başlangıç ve son tarih.
+7. Kalem kalem bütçe ve toplam.
+8. Üç risk ve önlemi.
+
+Çelişkide en son tarihli maili esas al. Kişileri suçlayan bir dil kullanma.</pre><button class="cpb" data-copy="p3">Kopyala</button></div><div class="sd"><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}Claude’u aç</a><p>Çelişkide son tarihli mail geçerli.</p></div></div>
 </section>
 
-<!-- RESULT 3 -->
-<section class="slide build" style="gap:18px">
-<p class="kick r">3. iş · Örnek sonuç</p>
-<h2 class="r" style="font-size:42px">Kim, neyi, <span class="g">ne zamana kadar?</span></h2>
-<div class="res">
-<div class="out r"><p><b>Karar:</b> Eğitim günü 19 Mart 2027 Cuma, 10.00–16.00. (12 Mart olarak konuşuldu, sunucu bakımı nedeniyle değişti.)</p><table class="tt"><tr><th>Görev</th><th>Sorumlu</th><th>Son tarih</th></tr><tr><td>Bütçe tablosu</td><td>Filiz Hanım</td><td>22 Ocak</td></tr><tr><td>40 kişilik davet listesi</td><td>Selin Hanım</td><td>29 Ocak</td></tr><tr><td>İnternet kayıt formu</td><td>Orhan Bey</td><td>3 Şubat</td></tr><tr><td>Yemek için üç teklif</td><td>Kadir Bey</td><td>5 Şubat</td></tr><tr class="wr"><td>Ses sisteminin kontrolü</td><td>Belli değil</td><td>Belli değil</td></tr></table></div>
-<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Toplantıda not tutan ve saatlerce temize çeken asistan.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Değişen tarihi kaçırabilir, sahipsiz işi birine yazabilir. Dökümle karşılaştırın.</b></div></div>
-</div>
+<section class="slide " style="gap:20px">
+<p class="kick r">4. istem</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Sunuma <span class="g">dönüştür</span></h2>
+<div class="pr2 r"><div class="cpw"><pre class="pq" id="p4">Bulduklarını tek dosyalık, animasyonlu bir HTML sunuma dönüştür. Şirketi hiç tanımayan biri bile sunuma bakınca her şeyi anlamalı.
+
+SLAYTLAR
+1. Kapak  2. Tek bakışta dört rakam  3. Aylık kâr grafiği  4. Büyüyen giderler  5. İlk şüphe neden yanlıştı  6. Gerçek neden ve kanıtı  7. Olayların tarih sırası  8. Bulunan hatalar  9. Proje, amaç ve hedefler  10. Ekip şeması  11. Kişi kişi görevler  12. Takvim çizelgesi  13. Bütçe  14. Riskler
+
+TASARIM
+Açık zemin, koyu lacivert yazı, turkuaz ve mercan vurgu. Her slaytta tek mesaj; başlık sonucu söylesin. Grafikleri SVG ile çiz. Dış kütüphane kullanma. Ok tuşlarıyla ilerlesin. Yazı taşmasın.
+
+KONTROL
+Slaytlardaki her rakamı tablolarla yeniden karşılaştır. Rakamın altına küçük harfle kaynağını yaz.</pre><button class="cpb" data-copy="p4">Kopyala</button></div><div class="sd"><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}Claude’u aç</a><p>Başlıklar konu değil, sonuç söylüyor.</p></div></div>
 </section>
 
-<!-- JOB 4 -->
-<section class="slide" style="gap:18px">
-<p class="kick r">4. iş</p>
-<h2 class="r" style="font-size:42px">500 satırda <span class="g">para nereye gitti?</span></h2>
-<div class="job r">
-<div class="msg"><div class="bubm"><small>Müdürünüzden</small>Bu yıl giderler çok arttı. Nereye gittiğini bana beş dakikada anlatır mısınız?</div><a href="{{F_giderler_2026.xlsx}}" download="giderler_2026.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="#17766F" stroke-width="1.8"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg><div>giderler_2026.xlsx<span>500 satır, örnek veri</span></div></a><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
-<div class="cpw"><pre class="pq" id="p4">Ekteki tabloda bir kurumun 2026 yılı giderleri var.
+<section class="slide sec"><div class="secn">02</div><p class="kick r">Ortaya çıkan sunum</p><h2 class="r sech">Defne Ofis: krizden projeye</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Aynı 10 dosyadan çıkan sonuç.</p><div class="secline"></div></section>
 
-Müdüre beş dakikada anlatılacak bir özet hazırla:
-1. Toplam gider ve kategorilere dağılımı. Büyükten küçüğe sıralı tek bir grafik çiz.
-2. Yıl içinde olağan dışı artan bir gider var mı? Hangi dönemde ve hangi birimde?
-3. Aynı fatura numarası birden fazla kez geçiyor mu? Varsa hepsini listele.
-4. Müdüre üç cümlelik öneri.
-
-Rakamları tablodan hesapla, yuvarlama. Nasıl hesapladığını kısaca yaz.</pre><button class="cpb" data-copy="p4">Kopyala</button></div>
-</div>
+<section class="slide build" style="gap:20px">
+<p class="kick r">Tek bakışta</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Ağustosta kâr eden şirket <span class="g">kasımda zararda</span></h2>
+<div class="k4"><div class="bi" style="--c:#D9564A"><b>−115.050 TL</b><span>Kasım zararı. Ağustosta 98.800 TL kâr vardı.</span></div><div class="bi" style="--c:#B97F14"><b>%7 → %51</b><span>Geciken sözleşmeli sipariş oranı, eylül öncesi ve sonrası.</span></div><div class="bi" style="--c:#7A68B3"><b>198.100 TL</b><span>Eylül–Kasım’da acil kuryeye ve geç teslim indirimine giden para.</span></div><div class="bi" style="--c:#1E9A95"><b>10 / 13 hafta</b><span>Eylülden sonra stok listesinin güncellenmediği cuma sayısı.</span></div></div>
+<p class="src3 r">Kaynak: gelir, gider, sipariş ve cuma listesi tabloları</p>
 </section>
 
-<!-- RESULT 4 -->
-<section class="slide build" style="gap:18px">
-<p class="kick r">4. iş · Örnek sonuç</p>
-<h2 class="r" style="font-size:42px">529.700 TL’nin <span class="g">hikâyesi</span></h2>
-<div class="res">
-<div class="out r"><div class="brs"><div>Toner ve yazıcı<i data-w="100.0">119.100</i></div><div>Kırtasiye<i data-w="89.8">106.940</i></div><div>Bakım onarım<i data-w="75.8">90.320</i></div><div>İkram<i data-w="63.6">75.690</i></div><div>Temizlik<i data-w="54.2">64.570</i></div><div class=hot>Kurye ve kargo<i data-w="32.0">38.070</i></div><div>Ulaşım<i data-w="29.4">35.010</i></div></div><div class="fnd"><div><b>26.970 TL</b>Kurye giderinin son üç aydaki kısmı. Yılın tamamı 38.070 TL; artış Muhasebe’de.</div><div><b>9.550 TL</b>Üç fatura aynı numarayla ikişer kez girilmiş.</div></div></div>
-<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Mali analist ya da Excel’i çok iyi bilen biri.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Aynı fatura iki taksit de olabilir. Muhasebeye sormadan “fazla ödendi” demeyin.</b></div></div>
-</div>
+<section class="slide anim" style="gap:20px">
+<p class="kick r">Kriz · Aylık kâr (bin TL)</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Kâr eylülde eridi, <span class="g">ekimde zarar başladı</span></h2>
+<div class="r"><svg class="cht" viewBox="0 0 1180 410"><line x1="0" x2="1180" y1="177.37386018237083" y2="177.37386018237083" stroke="#1F2A37" stroke-width="1.5"/><rect class="gr" style="transition-delay:0ms;transform-origin:50% 100%" x="19.636363636363633" y="98.1" width="68" height="79.3" rx="7" fill="#2BB5B0"/><text x="53.63636363636363" y="89.1" text-anchor="middle" font-size="16" font-weight="700">55</text><text x="53.63636363636363" y="404" text-anchor="middle" font-size="16">Oca</text><rect class="gr" style="transition-delay:70ms;transform-origin:50% 100%" x="126.9090909090909" y="69.4" width="68" height="108.0" rx="7" fill="#2BB5B0"/><text x="160.9090909090909" y="60.4" text-anchor="middle" font-size="16" font-weight="700">75</text><text x="160.9090909090909" y="404" text-anchor="middle" font-size="16">Şub</text><rect class="gr" style="transition-delay:140ms;transform-origin:50% 100%" x="234.1818181818182" y="117.7" width="68" height="59.7" rx="7" fill="#2BB5B0"/><text x="268.1818181818182" y="108.7" text-anchor="middle" font-size="16" font-weight="700">42</text><text x="268.1818181818182" y="404" text-anchor="middle" font-size="16">Mar</text><rect class="gr" style="transition-delay:210ms;transform-origin:50% 100%" x="341.45454545454544" y="62.8" width="68" height="114.5" rx="7" fill="#2BB5B0"/><text x="375.45454545454544" y="53.8" text-anchor="middle" font-size="16" font-weight="700">80</text><text x="375.45454545454544" y="404" text-anchor="middle" font-size="16">Nis</text><rect class="gr" style="transition-delay:280ms;transform-origin:50% 100%" x="448.7272727272727" y="44.2" width="68" height="133.2" rx="7" fill="#2BB5B0"/><text x="482.7272727272727" y="35.2" text-anchor="middle" font-size="16" font-weight="700">93</text><text x="482.7272727272727" y="404" text-anchor="middle" font-size="16">May</text><rect class="gr" style="transition-delay:350ms;transform-origin:50% 100%" x="556.0" y="157.1" width="68" height="20.3" rx="7" fill="#2BB5B0"/><text x="590.0" y="148.1" text-anchor="middle" font-size="16" font-weight="700">14</text><text x="590.0" y="404" text-anchor="middle" font-size="16">Haz</text><rect class="gr" style="transition-delay:420ms;transform-origin:50% 100%" x="663.2727272727273" y="94.5" width="68" height="82.8" rx="7" fill="#2BB5B0"/><text x="697.2727272727273" y="85.5" text-anchor="middle" font-size="16" font-weight="700">58</text><text x="697.2727272727273" y="404" text-anchor="middle" font-size="16">Tem</text><rect class="gr" style="transition-delay:490ms;transform-origin:50% 100%" x="770.5454545454545" y="36.0" width="68" height="141.4" rx="7" fill="#2BB5B0"/><text x="804.5454545454545" y="27.0" text-anchor="middle" font-size="16" font-weight="700">99</text><text x="804.5454545454545" y="404" text-anchor="middle" font-size="16">Ağu</text><rect class="gr" style="transition-delay:560ms;transform-origin:50% 100%" x="877.8181818181818" y="168.9" width="68" height="8.5" rx="7" fill="#2BB5B0"/><text x="911.8181818181818" y="159.9" text-anchor="middle" font-size="16" font-weight="700">6</text><text x="911.8181818181818" y="404" text-anchor="middle" font-size="16">Eyl</text><rect class="gr" style="transition-delay:630ms;transform-origin:50% 0%" x="985.090909090909" y="177.4" width="68" height="101.8" rx="7" fill="#E4675A"/><text x="1019.090909090909" y="300.2" text-anchor="middle" font-size="16" font-weight="700">−71</text><text x="1019.090909090909" y="404" text-anchor="middle" font-size="16">Eki</text><rect class="gr" style="transition-delay:700ms;transform-origin:50% 0%" x="1092.3636363636365" y="177.4" width="68" height="164.6" rx="7" fill="#E4675A"/><text x="1126.3636363636365" y="363.0" text-anchor="middle" font-size="16" font-weight="700">−115</text><text x="1126.3636363636365" y="404" text-anchor="middle" font-size="16">Kas</text></svg></div>
+<p class="src3 r">Kaynak: Kitap1.xlsx (gelir), giderler_son_SON.xlsx</p>
 </section>
 
-<!-- JOB 5 -->
-<section class="slide" style="gap:18px">
-<p class="kick r">5. iş</p>
-<h2 class="r" style="font-size:42px">40 kişilik günü <span class="g">tek başına planlamak</span></h2>
-<div class="job r">
-<div class="msg"><div class="bubm"><small>Müdürünüzden</small>19 Mart’taki eğitim günü size emanet. Program, bütçe, her şey. 30.000 lirayı geçmeyelim.</div><a href="https://claude.ai/new" target="_blank" rel="noopener">{{L_claude}}<div>Claude'u aç</div></a></div>
-<div class="cpw"><pre class="pq" id="p5">Bir eğitim merkezinde yönetici asistanıyım. 19 Mart 2027 Cuma günü 10.00–16.00 arasında 40 kişilik bir eğitim günü düzenliyoruz. Bütçe en fazla 30.000 TL. Salon bizim, öğle yemeği içeride verilecek, bir servis kalkacak, Japonya'dan bir misafirimiz var.
-
-Bana şunları hazırla:
-1. Saat saat günün programı.
-2. Kalem kalem bütçe tablosu. Toplam 30.000 TL'yi geçmesin, içinde yedek pay olsun. Fiyatlar tahminse yanına "tahmin" yaz.
-3. Bugünden 19 Mart'a kadar yapılacaklar listesi.
-4. "Ya bir şey ters giderse?" tablosu: beş sorun, belirtisi ve ne yapacağımız.
-5. Katılımcılara gidecek kısa bir davet metni.</pre><button class="cpb" data-copy="p5">Kopyala</button></div>
-</div>
+<section class="slide anim" style="gap:20px">
+<p class="kick r">Kriz · İki gider (bin TL)</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Maaş ve kira aynı kaldı. <span class="g">Büyüyen iki kalem var</span></h2>
+<div class="r"><svg class="cht" style="height:370px" viewBox="0 0 1180 370"><g class="gr" style="transition-delay:0ms;transform-origin:50% 100%"><rect x="19.636363636363633" y="314.3" width="68" height="21.7" fill="#7A68B3"/><rect x="19.636363636363633" y="292.6" width="68" height="21.7" fill="#E9A93A"/></g><text x="53.63636363636363" y="283.6" text-anchor="middle" font-size="16" font-weight="700">12</text><text x="53.63636363636363" y="364" text-anchor="middle" font-size="16">Oca</text><g class="gr" style="transition-delay:70ms;transform-origin:50% 100%"><rect x="126.9090909090909" y="327.1" width="68" height="8.9" fill="#7A68B3"/><rect x="126.9090909090909" y="327.1" width="68" height="0.0" fill="#E9A93A"/></g><text x="160.9090909090909" y="318.1" text-anchor="middle" font-size="16" font-weight="700">2</text><text x="160.9090909090909" y="364" text-anchor="middle" font-size="16">Şub</text><g class="gr" style="transition-delay:140ms;transform-origin:50% 100%"><rect x="234.1818181818182" y="319.7" width="68" height="16.3" fill="#7A68B3"/><rect x="234.1818181818182" y="306.0" width="68" height="13.7" fill="#E9A93A"/></g><text x="268.1818181818182" y="297.0" text-anchor="middle" font-size="16" font-weight="700">8</text><text x="268.1818181818182" y="364" text-anchor="middle" font-size="16">Mar</text><g class="gr" style="transition-delay:210ms;transform-origin:50% 100%"><rect x="341.45454545454544" y="315.2" width="68" height="20.8" fill="#7A68B3"/><rect x="341.45454545454544" y="315.2" width="68" height="0.0" fill="#E9A93A"/></g><text x="375.45454545454544" y="306.2" text-anchor="middle" font-size="16" font-weight="700">6</text><text x="375.45454545454544" y="364" text-anchor="middle" font-size="16">Nis</text><g class="gr" style="transition-delay:280ms;transform-origin:50% 100%"><rect x="448.7272727272727" y="319.9" width="68" height="16.1" fill="#7A68B3"/><rect x="448.7272727272727" y="303.8" width="68" height="16.1" fill="#E9A93A"/></g><text x="482.7272727272727" y="294.8" text-anchor="middle" font-size="16" font-weight="700">9</text><text x="482.7272727272727" y="364" text-anchor="middle" font-size="16">May</text><g class="gr" style="transition-delay:350ms;transform-origin:50% 100%"><rect x="556.0" y="318.8" width="68" height="17.2" fill="#7A68B3"/><rect x="556.0" y="295.3" width="68" height="23.5" fill="#E9A93A"/></g><text x="590.0" y="286.3" text-anchor="middle" font-size="16" font-weight="700">11</text><text x="590.0" y="364" text-anchor="middle" font-size="16">Haz</text><g class="gr" style="transition-delay:420ms;transform-origin:50% 100%"><rect x="663.2727272727273" y="318.5" width="68" height="17.5" fill="#7A68B3"/><rect x="663.2727272727273" y="318.5" width="68" height="0.0" fill="#E9A93A"/></g><text x="697.2727272727273" y="309.5" text-anchor="middle" font-size="16" font-weight="700">5</text><text x="697.2727272727273" y="364" text-anchor="middle" font-size="16">Tem</text><g class="gr" style="transition-delay:490ms;transform-origin:50% 100%"><rect x="770.5454545454545" y="310.5" width="68" height="25.5" fill="#7A68B3"/><rect x="770.5454545454545" y="289.0" width="68" height="21.5" fill="#E9A93A"/></g><text x="804.5454545454545" y="280.0" text-anchor="middle" font-size="16" font-weight="700">13</text><text x="804.5454545454545" y="364" text-anchor="middle" font-size="16">Ağu</text><g class="gr" style="transition-delay:560ms;transform-origin:50% 100%"><rect x="877.8181818181818" y="238.8" width="68" height="97.2" fill="#7A68B3"/><rect x="877.8181818181818" y="136.9" width="68" height="101.9" fill="#E9A93A"/></g><text x="911.8181818181818" y="127.9" text-anchor="middle" font-size="16" font-weight="700">55</text><text x="911.8181818181818" y="364" text-anchor="middle" font-size="16">Eyl</text><g class="gr" style="transition-delay:630ms;transform-origin:50% 100%"><rect x="985.090909090909" y="225.4" width="68" height="110.6" fill="#7A68B3"/><rect x="985.090909090909" y="113.2" width="68" height="112.2" fill="#E9A93A"/></g><text x="1019.090909090909" y="104.2" text-anchor="middle" font-size="16" font-weight="700">62</text><text x="1019.090909090909" y="364" text-anchor="middle" font-size="16">Eki</text><g class="gr" style="transition-delay:700ms;transform-origin:50% 100%"><rect x="1092.3636363636365" y="197.0" width="68" height="139.0" fill="#7A68B3"/><rect x="1092.3636363636365" y="42.0" width="68" height="155.0" fill="#E9A93A"/></g><text x="1126.3636363636365" y="33.0" text-anchor="middle" font-size="16" font-weight="700">81</text><text x="1126.3636363636365" y="364" text-anchor="middle" font-size="16">Kas</text></svg></div><div class="wkl r" style="margin:0"><span><i style="background:#7A68B3"></i>Acil kurye: Eylül–Kasım 95.950 TL</span><span><i style="background:#E9A93A"></i>Geç teslim indirimi: Eylül–Kasım 102.150 TL</span></div>
+<p class="src3 r">Kaynak: giderler_son_SON.xlsx</p>
 </section>
 
-<!-- RESULT 5 -->
-<section class="slide build" style="gap:18px">
-<p class="kick r">5. iş · Örnek sonuç</p>
-<h2 class="r" style="font-size:42px">19 Mart <span class="g">hazır</span></h2>
-<div class="res">
-<div class="out r"><div class="day"><div><h3>Program</h3><table class="tt pr"><tr><td>09.30</td><td>Kayıt ve karşılama</td></tr><tr><td>10.00</td><td>Açılış konuşması</td></tr><tr><td>10.30</td><td>Birinci oturum</td></tr><tr><td>12.00</td><td>Öğle yemeği</td></tr><tr><td>13.15</td><td>İkinci oturum</td></tr><tr><td>14.45</td><td>Çay arası</td></tr><tr><td>15.00</td><td>Misafirin konuşması</td></tr><tr><td>15.45</td><td>Kapanış ve plaket</td></tr></table></div><div><h3>Bütçe</h3><table class="tt"><tr><td>Öğle yemeği (40 × 350)</td><td>14.000</td></tr><tr><td>İkram (40 × 120)</td><td>4.800</td></tr><tr><td>Dosya ve yaka kartı (40 × 100)</td><td>4.000</td></tr><tr><td>Servis</td><td>4.000</td></tr><tr><td>Plaket</td><td>1.200</td></tr><tr><td>Yedek pay</td><td>2.000</td></tr><tr class="tot"><td>Toplam (TL, tahmin)</td><td>30.000</td></tr></table></div></div></div>
-<div class="qs"><div class="bi"><small>Bunu eskiden kim yapardı?</small><b>Organizasyon şirketi ya da haftalarca uğraşan bir ekip.</b></div><div class="bi"><small>Yapay zekâ nerede yanılabilir?</small><b>Fiyatlar tahmindir. Teklif almadan bu bütçeyle söz vermeyin.</b></div></div>
-</div>
+<section class="slide anim" style="gap:20px">
+<p class="kick r">Kanıt · İlk şüphe</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">“Geciken siparişlerde hep Cem’in adı var.” <span class="g">Peki oran?</span></h2>
+<div class="two r"><div class="pan"><h3>Geciken sipariş sayısı</h3><div class="rt">Cem<i style="--c:#8FA7CC" data-w="100">14</i></div><div class="rt">Derya<i style="--c:#8FA7CC" data-w="50">7</i></div><p style="margin:0;font-size:18px">Cem suçlu gibi görünüyor.</p></div><div class="pan"><h3>Hazırladığı siparişlerin yüzde kaçı gecikti?</h3><div class="rt">Cem<i style="--c:#1E9A95" data-w="83">%48</i></div><div class="rt">Derya<i style="--c:#1E9A95" data-w="100">%58</i></div><p style="margin:0;font-size:18px">Cem 29, Derya 12 sipariş hazırlamış. <b>Sorun kişide değil.</b></p></div></div>
+<p class="src3 r">Kaynak: siparis dokum (3).xlsx, Eylül–Kasım</p>
 </section>
 
-<!-- TEAM -->
-<section class="slide" style="gap:14px">
-<p class="kick r">Az önce ne oldu?</p>
-<h2 class="r">Beş kişilik bir ekibi <span class="g">tek kişi yönetti</span></h2>
-<div class="team"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="46" x2="17" y2="20" style="--n:0" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="83" y2="20" style="--n:1" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="12" y2="74" style="--n:2" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="88" y2="74" style="--n:3" vector-effect="non-scaling-stroke"/><line x1="50" y1="46" x2="50" y2="92" style="--n:4" vector-effect="non-scaling-stroke"/></svg><div class="tn me" style="left:50%;top:46%">Siz<span style="color:#C6D3DF">istediniz, kontrol ettiniz, karar verdiniz</span></div><div class="tn" style="left:17%;top:20%;--n:0">Çevirmen<span>yazdı ve çevirdi</span></div><div class="tn" style="left:83%;top:20%;--n:1">Hukukçu<span>maddeyi buldu</span></div><div class="tn" style="left:12%;top:74%;--n:2">Raportör<span>tutanağı çıkardı</span></div><div class="tn" style="left:88%;top:74%;--n:3">Analist<span>tabloyu okudu</span></div><div class="tn" style="left:50%;top:92%;--n:4">Organizatör<span>günü planladı</span></div></div>
+<section class="slide build" style="gap:20px">
+<p class="kick r">Kanıt · Gerçek neden</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Stok listesi eylülde <span class="g">güncellenmez oldu</span></h2>
+<div class="pan r"><h3>Her kare bir cuma, Ocak–Kasım</h3><div class="wk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i><i class=x></i><i></i><i class=x></i></div><div class="wkl"><span><i style="background:#2BB5B0"></i>Güncellendi</span><span><i style="background:#E4675A"></i>Güncellenmedi</span></div></div><div class="big2"><div class="bi"><b>18 / 21</b>gecikmenin nedeni aynı: “Listede var, rafta yok.”</div><div class="bi"><b>Lale → Burak</b>Görev eylülde el değiştirdi, yazıya dökülmedi.</div><div class="bi"><b>Kök neden</b>Bir kişi değil, belirsiz bir görev devri.</div></div>
+<p class="src3 r">Kaynak: cuma listesi.xlsx, siparis dokum (3).xlsx, mailler</p>
 </section>
 
-<!-- HUMAN -->
-<section class="slide build">
-<p class="kick r">Makineye bırakılmayan kısım</p>
-<h2 class="r">Üç soruyu <span class="g">hep siz soracaksınız</span></h2>
-<div class="rc3">
-<div class="card bi"><div class="bar"></div><p class="q">Doğru mu?</p><p>Rakamı, tarihi, maddeyi kaynağından kontrol edin.</p></div>
-<div class="card bi"><div class="bar"></div><p class="q">Uygun mu?</p><p>Bu yazı bu kişiye, bu kurumdan böyle gider mi?</p></div>
-<div class="card bi"><div class="bar"></div><p class="q">Paylaşılabilir mi?</p><p>Kişisel veriyi ve kurumun gizli belgesini yapay zekâya yüklemeyin.</p></div>
-</div>
+<section class="slide build" style="gap:20px">
+<p class="kick r">Kanıt · Olayların sırası</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Küçük bir belirsizlik <span class="g">üç ayda krize döndü</span></h2>
+<div class="tm5"><div class="bi" style="--c:#1E9A95"><b>31 Ağustos</b>Lale satışa geçiyor. Mailde “yardım lazım olursa bakarsın” yazıyor.</div><div class="bi" style="--c:#B97F14"><b>Eylül</b>Liste güncellenmiyor. Kurye gideri üç katını aşıyor.</div><div class="bi" style="--c:#7A68B3"><b>22 Ekim</b>Vadi Koleji üçüncü geç teslimi yazıyor, ayrılmakla uyarıyor.</div><div class="bi" style="--c:#D9564A"><b>6 Kasım</b>Cem uyarıyor: listede 40 koli, rafta 6. Düzelten yok.</div><div class="bi" style="--c:#1F2A37"><b>7 Aralık</b>Kriz toplantısı. İşin sahipsiz kaldığı ortaya çıkıyor.</div></div>
+<p class="src3 r">Kaynak: mailler, ses kaydı 7 aralık.txt</p>
 </section>
 
-<!-- CLOSE -->
+<section class="slide " style="gap:20px">
+<p class="kick r">Bulunan hatalar</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Yanlış yapılan <span class="g">dört iş</span></h2>
+<table class="tt r"><tr><th>Ne yanlış yapıldı?</th><th>Kanıtı</th><th>Doğrusu</th></tr><tr><td><b>Görev sözle devredildi</b></td><td>31 Ağustos maili</td><td>Yazılı devir, bir asıl ve bir yedek sorumlu</td></tr><tr><td><b>Liste 10 hafta güncellenmedi</b></td><td>cuma listesi.xlsx</td><td>Barkodla kendiliğinden güncellenen stok</td></tr><tr><td><b>Uyarı cevapsız kaldı</b></td><td>6 ve 9 Kasım mailleri</td><td>Haftalık durum notu</td></tr><tr><td><b>İki fatura ikişer kez girildi, 92.700 TL</b></td><td>DF-2058 ve DF-2080</td><td>Muhasebe kontrolü; iki kez ödendi mi, sorulacak</td></tr></table>
+<p class="src3 r">Kaynak: giderler_son_SON.xlsx, mailler, cuma listesi.xlsx</p>
+</section>
+
+<section class="slide build" style="gap:20px">
+<p class="kick r">Proje</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Zamanında <span class="g">Teslim</span></h2>
+<p class="lead3 r">Stok listesini güvenilir hâle getirmek ve siparişleri söz verilen günde teslim etmek. <b>11 Ocak – 26 Şubat 2027.</b></p><div class="hd"><div class="bi"><b>%51 → %5 altı</b>Geciken sipariş oranı</div><div class="bi"><b>38.450 → yaklaşık 5.550 TL</b>Aylık acil kurye gideri, yaz ayları seviyesi</div><div class="bi"><b>Her iş, 2 isim</b>Yazılı bir sorumlu ve bir yedek</div></div>
+<p class="src3 r">Kaynak: taslak_v2.pdf, ses kaydı 14 aralık.txt, 17 Aralık maili</p>
+</section>
+
+<section class="slide build" style="gap:20px">
+<p class="kick r">Proje · Ekipler</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Üç ekip, <span class="g">yedi kişi</span></h2>
+<div class="org"><div class="top r">Nermin Aksoy<span>Müdür, proje sahibi</span></div><div class="tm bi" style="--c:#1E9A95"><h3>Stok Ekibi</h3><div class="pp"><i>DK</i>Derya Kılınç <small>Başkan</small></div><div class="pp"><i>CU</i>Cem Uslu</div><p>Sayım, raf düzeni, etiketleme</p></div><div class="tm bi" style="--c:#7A68B3"><h3>Sistem Ekibi</h3><div class="pp"><i>OE</i>Orhan Eker <small>Başkan</small></div><div class="pp"><i>BŞ</i>Burak Şen</div><p>Stok programı, barkod, eğitim</p></div><div class="tm bi" style="--c:#D9564A"><h3>İletişim ve Takip Ekibi</h3><div class="pp"><i>SM</i>Selin Mert <small>Başkan</small></div><div class="pp"><i>LT</i>Lale Tunç</div><div class="pp"><i>FO</i>Filiz Ova</div><p>Müşteri bilgilendirme, bütçe, haftalık takip</p></div></div>
+<p class="src3 r">Kaynak: ses kaydı 14 aralık.txt, taslak_v2.pdf</p>
+</section>
+
+<section class="slide " style="gap:20px">
+<p class="kick r">Proje · Kişi kişi görevler</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Kim, neyi, <span class="g">ne zamana kadar?</span></h2>
+<table class="tt sm r"><tr><th>Sorumlu</th><th>Görev</th><th>Ekip</th><th>Son tarih</th></tr><tr><td><b>Derya Kılınç</b></td><td>Tam stok sayımı</td><td><span class="pill" style="--c:#1E9A95"></span>Stok Ekibi</td><td><b>20 Ocak</b></td></tr><tr><td><b>Filiz Ova</b></td><td>Çift faturaların kontrolü ve bütçe takibi</td><td><span class="pill" style="--c:#D9564A"></span>İletişim ve Takip Ekibi</td><td><b>26 Şubat</b></td></tr><tr><td><b>Selin Mert</b></td><td>Haftalık durum notu ve kapanış raporu</td><td><span class="pill" style="--c:#D9564A"></span>İletişim ve Takip Ekibi</td><td><b>26 Şubat</b></td></tr><tr><td><b>Lale Tunç</b></td><td>Müşterilere bilgilendirme yazısı</td><td><span class="pill" style="--c:#D9564A"></span>İletişim ve Takip Ekibi</td><td><b>22 Ocak</b></td></tr><tr><td><b>Cem Uslu</b></td><td>Sayım farklarının listelenmesi</td><td><span class="pill" style="--c:#1E9A95"></span>Stok Ekibi</td><td><b>25 Ocak</b></td></tr><tr><td><b>Burak Şen</b></td><td>Barkod okuyucu alımı</td><td><span class="pill" style="--c:#7A68B3"></span>Sistem Ekibi</td><td><b>29 Ocak</b></td></tr><tr><td><b>Orhan Eker</b></td><td>Stok programının kurulması</td><td><span class="pill" style="--c:#7A68B3"></span>Sistem Ekibi</td><td><b>5 Şubat</b></td></tr><tr><td><b>Derya Kılınç</b></td><td>Raf etiketleme</td><td><span class="pill" style="--c:#1E9A95"></span>Stok Ekibi</td><td><b>12 Şubat</b></td></tr><tr><td><b>Orhan Eker</b></td><td>Personel eğitimi</td><td><span class="pill" style="--c:#7A68B3"></span>Sistem Ekibi</td><td><b>17 Şubat</b></td></tr></table>
+<p class="src3 r">Kaynak: görevler taslak.xlsx; raf etiketleme 21 Aralık mailiyle Derya’ya geçti</p>
+</section>
+
+<section class="slide anim" style="gap:20px">
+<p class="kick r">Proje · Takvim</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Sayım bitmeden <span class="g">program kurulmuyor</span></h2>
+<div class="r"><svg class="cht" style="height:420px" viewBox="0 0 1180 420"><line x1="390" x2="390" y1="30" y2="420" stroke="#D9D3C6"/><text x="395" y="19" font-size="15" font-weight="600">11 Oca</text><line x1="508" x2="508" y1="30" y2="420" stroke="#D9D3C6"/><text x="513" y="19" font-size="15" font-weight="600">18 Oca</text><line x1="625" x2="625" y1="30" y2="420" stroke="#D9D3C6"/><text x="630" y="19" font-size="15" font-weight="600">25 Oca</text><line x1="743" x2="743" y1="30" y2="420" stroke="#D9D3C6"/><text x="748" y="19" font-size="15" font-weight="600">1 Şub</text><line x1="861" x2="861" y1="30" y2="420" stroke="#D9D3C6"/><text x="866" y="19" font-size="15" font-weight="600">8 Şub</text><line x1="978" x2="978" y1="30" y2="420" stroke="#D9D3C6"/><text x="983" y="19" font-size="15" font-weight="600">15 Şub</text><line x1="1096" x2="1096" y1="30" y2="420" stroke="#D9D3C6"/><text x="1101" y="19" font-size="15" font-weight="600">22 Şub</text><text x="0" y="60.0" font-size="16.5" font-weight="600">Tam stok sayımı</text><g class="gr" style="transition-delay:0ms;transform-origin:50% 100%"><rect x="390" y="38.0" width="168" height="32" rx="9" fill="#1E9A95"/><text x="398" y="59.5" font-size="14" font-weight="700" style="fill:#fff">Derya</text></g><text x="0" y="102.4" font-size="16.5" font-weight="600">Çift fatura ve bütçe takibi</text><g class="gr" style="transition-delay:90ms;transform-origin:50% 100%"><rect x="390" y="80.4" width="790" height="32" rx="9" fill="#D9564A"/><text x="398" y="101.9" font-size="14" font-weight="700" style="fill:#fff">Filiz</text></g><text x="0" y="144.8" font-size="16.5" font-weight="600">Haftalık durum notu ve kapanış raporu</text><g class="gr" style="transition-delay:180ms;transform-origin:50% 100%"><rect x="457" y="122.8" width="723" height="32" rx="9" fill="#D9564A"/><text x="465" y="144.3" font-size="14" font-weight="700" style="fill:#fff">Selin</text></g><text x="0" y="187.2" font-size="16.5" font-weight="600">Müşterilere bilgilendirme yazısı</text><g class="gr" style="transition-delay:270ms;transform-origin:50% 100%"><rect x="508" y="165.2" width="84" height="32" rx="9" fill="#D9564A"/><text x="516" y="186.7" font-size="14" font-weight="700" style="fill:#fff">Lale</text></g><text x="0" y="229.6" font-size="16.5" font-weight="600">Sayım farklarının listelenmesi</text><g class="gr" style="transition-delay:360ms;transform-origin:50% 100%"><rect x="558" y="207.6" width="84" height="32" rx="9" fill="#1E9A95"/><text x="566" y="229.1" font-size="14" font-weight="700" style="fill:#fff">Cem</text></g><text x="0" y="272.0" font-size="16.5" font-weight="600">Barkod okuyucu alımı</text><g class="gr" style="transition-delay:450ms;transform-origin:50% 100%"><rect x="625" y="250.0" width="84" height="32" rx="9" fill="#7A68B3"/><text x="633" y="271.5" font-size="14" font-weight="700" style="fill:#fff">Burak</text></g><text x="0" y="314.4" font-size="16.5" font-weight="600">Stok programının kurulması</text><g class="gr" style="transition-delay:540ms;transform-origin:50% 100%"><rect x="642" y="292.4" width="185" height="32" rx="9" fill="#7A68B3"/><text x="650" y="313.9" font-size="14" font-weight="700" style="fill:#fff">Orhan</text></g><text x="0" y="356.8" font-size="16.5" font-weight="600">Raf etiketleme</text><g class="gr" style="transition-delay:630ms;transform-origin:50% 100%"><rect x="861" y="334.8" width="84" height="32" rx="9" fill="#1E9A95"/><text x="869" y="356.3" font-size="14" font-weight="700" style="fill:#fff">Derya</text></g><text x="0" y="399.2" font-size="16.5" font-weight="600">Personel eğitimi</text><g class="gr" style="transition-delay:720ms;transform-origin:50% 100%"><rect x="978" y="377.2" width="50" height="32" rx="9" fill="#7A68B3"/><text x="986" y="398.7" font-size="14" font-weight="700" style="fill:#fff">Orhan</text></g></svg></div>
+<p class="src3 r">Kaynak: görevler taslak.xlsx, 17 ve 21 Aralık mailleri</p>
+</section>
+
+<section class="slide anim" style="gap:20px">
+<p class="kick r">Proje · Bütçe</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">109.000 TL, <span class="g">üst sınırın altında</span></h2>
+<div class="two r" style="grid-template-columns:1fr 1.15fr"><div class="pan"><h3>Ekiplere göre</h3><div class="rt" style="grid-template-columns:150px 1fr"><span>Sistem Ekibi</span><i style="--c:#7A68B3;min-width:118px" data-w="100">90.000</i></div><div class="rt" style="grid-template-columns:150px 1fr"><span>Stok Ekibi</span><i style="--c:#1E9A95;min-width:118px" data-w="10">9.000</i></div><div class="rt" style="grid-template-columns:150px 1fr"><span>Ortak</span><i style="--c:#5B6B7A;min-width:118px" data-w="11">10.000</i></div><p style="margin:0;font-size:17.5px">Üst sınır 110.000 TL. Taslakta 105.000 TL yazıyordu.</p></div><table class="tt"><tr><th>Kalem</th><th>TL</th></tr><tr><td>Stok programı, 1 yıl</td><td>42.000</td></tr><tr><td>Barkod okuyucu, 3 adet</td><td>36.000</td></tr><tr><td>Personel eğitimi</td><td>12.000</td></tr><tr><td>Raf etiketleri</td><td>9.000</td></tr><tr><td>Yedek pay</td><td>10.000</td></tr><tr><td><b>Toplam</b></td><td><b>109.000</b></td></tr></table></div>
+<p class="src3 r">Kaynak: taslak_v2.pdf, 18 Aralık maili</p>
+</section>
+
+<section class="slide build" style="gap:20px">
+<p class="kick r">Kontrol</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Dosyalar üç yerde <span class="g">birbiriyle çelişiyordu</span></h2>
+<div class="ans2"><div class="bi"><b>Başlangıç</b><s>4 Ocak (taslak)</s><u>→</u><em>11 Ocak (17 Aralık maili)</em></div><div class="bi"><b>Bütçe</b><s>105.000 TL (taslak)</s><u>→</u><em>109.000 TL (18 Aralık maili)</em></div><div class="bi"><b>Etiketleme</b><s>Cem (görev listesi)</s><u>→</u><em>Derya, Cem izinli (21 Aralık maili)</em></div></div><p class="lead3 r">Yapay zekâ taslağı okuyup geçebilir. <b>Bunu yakalamak sizin işiniz.</b></p>
+</section>
+
+<section class="slide " style="gap:20px">
+<p class="kick r">Riskler</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Proje nerede <span class="g">takılabilir?</span></h2>
+<table class="tt r"><tr><th>Risk</th><th>Belirtisi</th><th>Önlem</th></tr><tr><td><b>Sayım yetişmez</b></td><td>15 Ocak’ta yarısı bitmemişse</td><td>Program kurulumu beklesin, satıştan bir kişi destek versin</td></tr><tr><td><b>Program kullanılmaz</b></td><td>Okutulmayan ürün artıyorsa</td><td>Eğitim ve ilk iki hafta günlük kontrol</td></tr><tr><td><b>Yine sahipsiz iş kalır</b></td><td>Durum notunda boş satır varsa</td><td>Her görevde yazılı yedek isim</td></tr></table>
+</section>
+
+<section class="slide sec"><div class="secn">03</div><p class="kick r">Gelecek haftaya</p><h2 class="r sech">Şimdi sıra sizde</h2><p class="lead r" style="font-size:24px;color:var(--ink2)">Dört şirket, dört kriz, dört proje.</p><div class="secline"></div></section>
+
+<section class="slide build" style="gap:20px">
+<p class="kick r">Ödev</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Her gruba <span class="g">bir klasör</span></h2>
+<div class="co4"><div class="bi" style="--c:#1E9A95"><small>1. dosya</small><b>Karaincir Gıda</b><span>Paketler geri dönüyor. Müşteri ürünü raftan topluyor.</span></div><div class="bi" style="--c:#8A5F0C"><small>2. dosya</small><b>Rotamavi Tur</b><span>En yoğun yaz geçti ama kasada para yok.</span></div><div class="bi" style="--c:#7A68B3"><small>3. dosya</small><b>Dişpınar Polikliniği</b><span>Takvim dolu, gelir düşüyor.</span></div><div class="bi" style="--c:#D9564A"><small>4. dosya</small><b>Meşeli Mobilya</b><span>Satış artıyor, maaşlar krediyle ödeniyor.</span></div></div>
+</section>
+
+<section class="slide build" style="gap:20px">
+<p class="kick r">Teslim</p>
+<h2 class="r" style="font-size:42px;max-width:30ch">Haftaya <span class="g">üç şey istiyorum</span></h2>
+<div class="hd"><div class="bi"><b>HTML sunum</b>10–14 slayt. Krizi, kanıtı, projeyi, ekibi, görevleri ve bütçeyi anlatsın.</div><div class="bi"><b>Müdüre e-posta</b>En fazla 150 kelime. Sorun, öneri ve istediğiniz karar.</div><div class="bi"><b>İki yakalama</b>Yapay zekânın yanıldığı ya da eksik bıraktığı iki yer.</div></div>
+</section>
+
 <section class="slide" style="justify-content:center">
-<p class="endq r" style="font-size:62px;max-width:21ch">İki yıllık mezun olmanız sınırınız değil, <span class="g">başlangıcınız.</span></p>
-</section>
-
-<!-- HOMEWORK -->
-<section class="slide build">
-<p class="kick r">Gelecek haftaya</p>
-<h2 class="r">Ödev: <span class="g">“Ben bunu yapamam”</span></h2>
-<p class="lead r" style="color:var(--ink2);font-weight:500">Grupça, bir ofiste gözünüzü korkutan bir iş seçin ve yapay zekâyla yapın.</p>
-<div class="rc3">
-<div class="card bi"><div class="bar"></div><span class="num">1</span><p class="q">İşin kendisi</p><p>Yazı, tablo, plan, tutanak. Bitmiş hâliyle.</p></div>
-<div class="card bi"><div class="bar"></div><span class="num">2</span><p class="q">Nasıl yaptırdınız?</p><p>Yazdığınız istem ve yaptığınız düzeltmeler.</p></div>
-<div class="card bi"><div class="bar"></div><span class="num">3</span><p class="q">Nerede yanıldı?</p><p>Yapay zekânın en az bir hatası ve sizin çözümünüz.</p></div>
-</div>
-</section>
-
-<!-- END -->
-<section class="slide" style="justify-content:center">
-<p class="endq r">Haftaya <span class="g">sizin işiniz.</span></p>
+<p class="endq r" style="font-size:66px;max-width:20ch">Klasör karışık olabilir. <span class="g">Sizin sunumunuz olmayacak.</span></p>
 <p class="r" style="font:700 22px Sora;margin-top:24px">Harun Eymen Vural</p>
 <p class="r" style="font-size:16px;color:var(--mute);margin-top:-8px">Teşekkürler.</p>
 </section>
@@ -558,7 +565,7 @@ const markCur=s=>{const it=biList(s);it.forEach(x=>x.classList.remove('cur'));co
 const show=(i,dir)=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const d=dir||(i>cur?1:-1);stage.style.setProperty('--from',(d*60)+'px');stage.style.setProperty('--to',(-d*60)+'px');const old=S[cur];S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.remove('leave')});if(old){old.classList.add('leave');setTimeout(()=>old.classList.remove('leave'),700)}cur=i;$('cnt').textContent=(cur+1)+' / '+S.length;$('prog').style.width=((cur+1)/S.length*100)+'%';const s=S[cur];if(s.classList.contains('build')){biList(s).forEach(x=>x.classList.toggle('in',d<0));markCur(s)}onEnter(s);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}};
 const step=d=>{const s=S[cur];if(s.classList.contains('build')){const it=biList(s);if(d>0){const nx=it.find(x=>!x.classList.contains('in'));if(nx){nx.classList.add('in');markCur(s);return}}else{const ins=it.filter(x=>x.classList.contains('in'));if(ins.length){ins[ins.length-1].classList.remove('in');markCur(s);return}}}show(cur+d,d)};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2,.sc,.grid3,.cpw,.job a,.sl,.cd';
+const NOCLK='button,a,input,textarea,select,label,.chips,.nav,.rot,.ed,.pq,.stp5,.bad2,.sc,.grid3,.cpw,.sl,.cd';
 const inNo=e=>e.composedPath().some(el=>el.matches&&el.matches(NOCLK));
 document.addEventListener('click',e=>{if(e.button!==0||inNo(e))return;if(String(getSelection()||'').trim())return;step(1)});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.pq,.ed,input'))return;e.preventDefault();if(e.target.closest('.nav,.rot'))return;step(-1)});
@@ -582,7 +589,7 @@ const stop=()=>{clearInterval(t);t=null};const go=()=>{stop();left=300;const end
 cd.onclick=()=>{if(t){stop();left=300;draw()}else go()};
 B.forEach(b=>b.onclick=()=>{if(b.classList.contains('on')){b.classList.remove('on');b.classList.add('done');stop();left=300;draw();return}B.forEach(x=>{if(x.classList.contains('on')){x.classList.remove('on');x.classList.add('done')}});b.classList.remove('done');b.classList.add('on');go()})}
 
-const onEnter=s=>{s.querySelectorAll('.brs i').forEach((x,i)=>{x.style.width='0';setTimeout(()=>x.style.width=x.dataset.w+'%',500+i*110)})};
+const onEnter=s=>{if(!s.classList.contains('anim'))return;s.classList.remove('go');s.querySelectorAll('.rt i').forEach(x=>x.style.width='0');setTimeout(()=>{s.classList.add('go');s.querySelectorAll('.rt i').forEach(x=>x.style.width=x.dataset.w+'%')},450)};
 const h=parseInt(location.hash.slice(1),10);
 show(h>0&&h<=S.length?h-1:0,1);
 }

@@ -1,9 +1,10 @@
-Ekteki tabloda bir kurumun 2026 yılı giderleri var.
+Bulduklarını tek dosyalık, animasyonlu bir HTML sunuma dönüştür. Şirketi hiç tanımayan biri bile sunuma bakınca her şeyi anlamalı.
 
-Müdüre beş dakikada anlatılacak bir özet hazırla:
-1. Toplam gider ve kategorilere dağılımı. Büyükten küçüğe sıralı tek bir grafik çiz.
-2. Yıl içinde olağan dışı artan bir gider var mı? Hangi dönemde ve hangi birimde?
-3. Aynı fatura numarası birden fazla kez geçiyor mu? Varsa hepsini listele.
-4. Müdüre üç cümlelik öneri.
+SLAYTLAR
+1. Kapak  2. Tek bakışta dört rakam  3. Aylık kâr grafiği  4. Büyüyen giderler  5. İlk şüphe neden yanlıştı  6. Gerçek neden ve kanıtı  7. Olayların tarih sırası  8. Bulunan hatalar  9. Proje, amaç ve hedefler  10. Ekip şeması  11. Kişi kişi görevler  12. Takvim çizelgesi  13. Bütçe  14. Riskler
 
-Rakamları tablodan hesapla, yuvarlama. Nasıl hesapladığını kısaca yaz.
+TASARIM
+Açık zemin, koyu lacivert yazı, turkuaz ve mercan vurgu. Her slaytta tek mesaj; başlık sonucu söylesin. Grafikleri SVG ile çiz. Dış kütüphane kullanma. Ok tuşlarıyla ilerlesin. Yazı taşmasın.
+
+KONTROL
+Slaytlardaki her rakamı tablolarla yeniden karşılaştır. Rakamın altına küçük harfle kaynağını yaz.

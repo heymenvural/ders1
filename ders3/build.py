@@ -1,9 +1,9 @@
 import base64,re,pathlib
 D=pathlib.Path(__file__).resolve().parent; R=D.parent
-s=(R/'ders2/src/head.html').read_text(encoding='utf-8').replace('2. Hafta · Yapay Zekâyla Sunum Kurmak','3. Hafta · Yapamam Dediğiniz Beş İş')+(D/'src/body.html').read_text(encoding='utf-8')
+s=(R/'ders2/src/head.html').read_text(encoding='utf-8').replace('2. Hafta · Yapay Zekâyla Sunum Kurmak','3. Hafta · Krizden Projeye')+(D/'src/body.html').read_text(encoding='utf-8')
 s=s.replace('{{PHOTO}}','data:image/jpeg;base64,'+base64.b64encode((R/'assets/hev.jpg').read_bytes()).decode())
 s=re.sub(r'\{\{IMG_(\w+)\}\}',lambda m:'data:image/jpeg;base64,'+base64.b64encode((R/f'assets/odev/{m.group(1)}.jpg').read_bytes()).decode(),s)
-MT={'txt':'text/plain;charset=utf-8','xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}
+MT={'zip':'application/zip','xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}
 s=re.sub(r'\{\{F_([\w.]+)\}\}',lambda m:'data:'+MT[m.group(1).split('.')[-1]]+';base64,'+base64.b64encode((D/'belgeler'/m.group(1)).read_bytes()).decode(),s)
 def logo(m):
     v=(R/f'assets/logos/{m.group(1)}.svg').read_text(encoding='utf-8')

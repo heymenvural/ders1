@@ -1,10 +1,15 @@
-Ekteki dosya, düzeltilmemiş bir toplantı dökümü.
+Toplantı dökümlerini ve mailleri rakamlarla birlikte oku.
 
-Bundan resmî bir toplantı tutanağı hazırla:
-1. Toplantı bilgileri: tarih, saat, katılanlar.
-2. Alınan kararlar. Toplantı sırasında değişen bir karar varsa yalnızca son hâlini yaz ve değiştiğini belirt.
-3. Görev tablosu: görev, sorumlu, son tarih.
-4. Sahibi ya da tarihi belli olmayan işleri ayrı bir başlıkta göster.
-5. Karara bağlanmayan konular.
+A. Kök neden
+1. Önce kimden şüphelenilmiş? Rakamlar bunu doğruluyor mu?
+2. Asıl hangi iş aksamış, ne zaman, neden? Kanıtını göster.
+3. Olayları tarih sırasıyla yaz.
 
-Dökümde geçmeyen hiçbir şey ekleme.
+B. Proje
+4. Projenin adı, amacı ve ölçülebilir hedefleri.
+5. Ekipler, başkanlar, üyeler.
+6. Kişi kişi görev, başlangıç ve son tarih.
+7. Kalem kalem bütçe ve toplam.
+8. Üç risk ve önlemi.
+
+Çelişkide en son tarihli maili esas al. Kişileri suçlayan bir dil kullanma.

@@ -1,7 +1,10 @@
-Ekteki yönetmeliği baştan sona oku. Yalnızca bu belgeye dayanarak cevap ver.
+Şimdi krizi bul. Bütün rakamları tablolardan hesapla, tahmin etme.
 
-Bir kamu kurumunda yönetici asistanıyım. Müdürüm iki şey soruyor:
-1. Başka bir kurum bizden belge istedi ama süre yazmamış. En geç kaç günde göndermeliyiz?
-2. Güvenli elektronik imzayla imzalanan yazının çıktısını alıp bir de elle imzalatmamız gerekir mi?
+1. Aylara göre gelir, gider ve kâr tablosu çıkar. Bozulma hangi ay başlıyor?
+2. Hangi gider türleri büyümüş? Önceki dönemle karşılaştır.
+3. Aynı belge numarasıyla birden fazla girilmiş kayıt var mı? Listele.
+4. Siparişlerin yüzde kaçı gecikmiş? Bozulmadan önce ve sonra ayrı ayrı hesapla.
+5. Gecikme oranını siparişi hazırlayan kişiye göre de hesapla. Sayıya değil orana bak.
+6. Gecikme nedenleri ile cuma listesini karşılaştır. Aralarında bir bağ var mı?
 
-Her cevabı tek cümleyle yaz. Altına madde ve fıkra numarasını, ardından ilgili cümleyi aynen ekle. Cevap belgede yoksa "belgede yok" de, tahmin etme.
+Her sonucun yanına hangi dosyadan geldiğini yaz.
